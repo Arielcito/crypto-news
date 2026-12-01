@@ -77,10 +77,14 @@ function parseQuotes(data: unknown): Quote[] {
     quotes.push({ id: key, exchange: EXCHANGE_NAMES[key] ?? key, buy, sell });
   }
   if (quotes.length === 0) return quotes;
-  // Descarta cotizaciones a más de 15% de la mediana: suelen ser errores del origen.
-  const sorted = quotes.map(q => q.buy).sort((a, b) => a - b);
-  const median = sorted[Math.floor(sorted.length / 2)];
-  return quotes.filter(q => Math.abs(q.buy / median - 1) < 0.15).sort((a, b) => a.buy - b.buy);
+  // Descarta compras o ventas a más de 8% de la mediana: suelen ser errores del origen
+  // o mercados sin liquidez (por ejemplo, una venta 20% abajo del resto).
+  const median = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+  const midBuy = median(quotes.map(q => q.buy));
+  const midSell = median(quotes.map(q => q.sell));
+  return quotes
+    .filter(q => Math.abs(q.buy / midBuy - 1) < 0.08 && Math.abs(q.sell / midSell - 1) < 0.08)
+    .sort((a, b) => a.buy - b.buy);
 }
 
 const num = (value: unknown) => {

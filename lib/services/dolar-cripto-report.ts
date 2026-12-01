@@ -74,10 +74,11 @@ function parseQuotes(data: unknown): Quote[] {
     if (!Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell <= 0) continue;
     quotes.push({ exchange: EXCHANGE_NAMES[key] ?? key, buy, sell });
   }
-  // Descarta cotizaciones fuera de rango (más de 15% lejos de la mediana): suelen ser errores.
-  const sorted = quotes.map(q => q.buy).sort((a, b) => a - b);
-  const median = sorted[Math.floor(sorted.length / 2)];
-  return quotes.filter(q => Math.abs(q.buy / median - 1) < 0.15);
+  // Descarta compras o ventas a más de 8% de la mediana: suelen ser errores o mercados sin liquidez.
+  const median = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+  const midBuy = median(quotes.map(q => q.buy));
+  const midSell = median(quotes.map(q => q.sell));
+  return quotes.filter(q => Math.abs(q.buy / midBuy - 1) < 0.08 && Math.abs(q.sell / midSell - 1) < 0.08);
 }
 
 function parseMep(data: unknown): number | null {
@@ -130,7 +131,7 @@ export async function publishDolarCriptoReport(now = new Date()): Promise<DolarC
   const excerpt = `El USDT cotiza en promedio a ${pesos(avgBuy)} en ${quotes.length} exchanges argentinos, con una diferencia de ${pct(gap)} entre el más barato y el más caro`;
 
   const rows = byBuy
-    .map(q => `| ${q.exchange} | ${pesos(q.buy)} | ${pesos(q.sell)} | ${pct((q.buy / q.sell - 1) * 100)} |`)
+    .map(q => `| ${q.exchange} | ${pesos(q.buy)} | ${pesos(q.sell)} | ${q.buy > q.sell ? pct((q.buy / q.sell - 1) * 100) : '0%'} |`)
     .join('\n');
 
   const mepParagraph = mep
