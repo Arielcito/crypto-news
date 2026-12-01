@@ -1,0 +1,63 @@
+import { prisma } from '@/lib/prisma';
+
+const DOMAIN = 'bitcoinarg.news';
+const REDACCION_SLUG = 'redaccion-bitcoinarg';
+const DISCLOSURE_MARK = 'con asistencia de inteligencia artificial';
+const DISCLOSURE =
+  '\n\n*Esta nota fue elaborada por la Redacción de BITCOINARG.news con asistencia de inteligencia artificial, a partir de la fuente citada.*';
+
+export interface FixIngestedAuthorsResult {
+  ingestedPosts: number;
+  needFix: number;
+  updated: number;
+  /** Notas con otra firma que no salieron de esta ingesta: para decidir aparte. */
+  otherPostsWithAnotherAuthor: number;
+}
+
+/**
+ * Notas que publicó la ingesta automática: las firma la Redacción (no una persona)
+ * y les agrega el aviso de IA al pie. Solo toca posts registrados en
+ * `ingested_items`, así que nunca cambia una nota escrita a mano. Es idempotente:
+ * una vez corregidas, las corridas siguientes no cambian nada.
+ */
+export async function fixIngestedAuthors({ dryRun = false } = {}): Promise<FixIngestedAuthorsResult | null> {
+  const redaccion = await prisma.author.findFirst({
+    where: { slug: REDACCION_SLUG, domain: DOMAIN, isActive: true },
+    select: { id: true },
+  });
+  if (!redaccion) return null;
+
+  const ingested = await prisma.ingestedItem.findMany({
+    where: { postId: { not: null } },
+    select: { postId: true },
+  });
+  const postIds = ingested.map((i) => i.postId as number);
+
+  const posts = await prisma.post.findMany({
+    where: { id: { in: postIds }, domain: DOMAIN },
+    select: { id: true, content: true, authorRefId: true },
+  });
+  const toFix = posts.filter(
+    (p) => p.authorRefId !== redaccion.id || !p.content.includes(DISCLOSURE_MARK)
+  );
+
+  const otherPostsWithAnotherAuthor = await prisma.post.count({
+    where: { domain: DOMAIN, id: { notIn: postIds }, authorRefId: { not: redaccion.id } },
+  });
+
+  let updated = 0;
+  if (!dryRun) {
+    for (const p of toFix) {
+      await prisma.post.update({
+        where: { id: p.id },
+        data: {
+          authorRefId: redaccion.id,
+          ...(p.content.includes(DISCLOSURE_MARK) ? {} : { content: p.content.trimEnd() + DISCLOSURE }),
+        },
+      });
+      updated++;
+    }
+  }
+
+  return { ingestedPosts: posts.length, needFix: toFix.length, updated, otherPostsWithAnotherAuthor };
+}
