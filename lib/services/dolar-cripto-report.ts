@@ -1,0 +1,171 @@
+import { prisma } from '@/lib/prisma';
+import { createPost } from '@/lib/services/create-post';
+
+/**
+ * Reporte diario "Dólar cripto hoy": cotización del USDT en pesos en los
+ * exchanges argentinos, con datos públicos de CriptoYa. Es contenido propio
+ * (los números se calculan en el momento) y es lo que la gente busca a diario.
+ * No usa IA: el texto se arma con los datos.
+ */
+
+const DOMAIN = 'bitcoinarg.news';
+const STABLECOINS_CATEGORY = 162;
+const TITLE_PREFIX = 'Dólar cripto hoy';
+const USDT_URL = 'https://criptoya.com/api/usdt/ars/100';
+const DOLAR_URL = 'https://criptoya.com/api/dolar';
+const TIMEOUT_MS = 15_000;
+/** Se publica a partir de esta hora argentina, para tener el mercado ya activo. */
+const FROM_HOUR_AR = 9;
+
+interface Quote {
+  exchange: string;
+  /** Pesos que pagás por 1 USDT, con comisiones. */
+  buy: number;
+  /** Pesos que recibís por 1 USDT, con comisiones. */
+  sell: number;
+}
+
+const EXCHANGE_NAMES: Record<string, string> = {
+  belo: 'Belo',
+  lemoncash: 'Lemon',
+  ripio: 'Ripio',
+  ripioexchange: 'Ripio Trade',
+  buenbit: 'Buenbit',
+  binancep2p: 'Binance P2P',
+  binance: 'Binance',
+  bybitp2p: 'Bybit P2P',
+  bybit: 'Bybit',
+  fiwind: 'Fiwind',
+  satoshitango: 'SatoshiTango',
+  letsbit: 'Letsbit',
+  decrypto: 'Decrypto',
+  tiendacrypto: 'TiendaCrypto',
+  cocoscrypto: 'Cocos Crypto',
+  bitsoalpha: 'Bitso Alpha',
+  bitso: 'Bitso',
+  cryptomktpro: 'CryptoMKT',
+  universalcoins: 'Universal Coins',
+  vibrant: 'Vibrant',
+  okexp2p: 'OKX P2P',
+  eluter: 'Eluter',
+  pluscrypto: 'Plus Crypto',
+  wallbit: 'Wallbit',
+  saldo: 'Saldo',
+};
+
+const pesos = (n: number) =>
+  `$${n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const pct = (n: number) => `${n.toLocaleString('es-AR', { maximumFractionDigits: 1 })}%`;
+
+async function getJson(url: string): Promise<unknown> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), cache: 'no-store' });
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  return response.json();
+}
+
+function parseQuotes(data: unknown): Quote[] {
+  if (!data || typeof data !== 'object') return [];
+  const quotes: Quote[] = [];
+  for (const [key, value] of Object.entries(data as Record<string, unknown>)) {
+    if (!value || typeof value !== 'object') continue;
+    const v = value as Record<string, unknown>;
+    const buy = Number(v.totalAsk ?? v.ask);
+    const sell = Number(v.totalBid ?? v.bid);
+    if (!Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell <= 0) continue;
+    quotes.push({ exchange: EXCHANGE_NAMES[key] ?? key, buy, sell });
+  }
+  // Descarta cotizaciones fuera de rango (más de 15% lejos de la mediana): suelen ser errores.
+  const sorted = quotes.map(q => q.buy).sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  return quotes.filter(q => Math.abs(q.buy / median - 1) < 0.15);
+}
+
+function parseMep(data: unknown): number | null {
+  const mep = (data as { mep?: { al30?: { ci?: { price?: unknown } } } })?.mep?.al30?.ci?.price;
+  const value = Number(mep);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+function arDateParts(now: Date) {
+  const ar = new Date(now.getTime() - 3 * 60 * 60 * 1000);
+  const day = String(ar.getUTCDate()).padStart(2, '0');
+  const month = String(ar.getUTCMonth() + 1).padStart(2, '0');
+  const time = `${String(ar.getUTCHours()).padStart(2, '0')}:${String(ar.getUTCMinutes()).padStart(2, '0')}`;
+  const startOfDay = new Date(Date.UTC(ar.getUTCFullYear(), ar.getUTCMonth(), ar.getUTCDate(), 3));
+  return { day, month, year: ar.getUTCFullYear(), time, hour: ar.getUTCHours(), startOfDay };
+}
+
+export type DolarCriptoResult =
+  | { status: 'published'; postId: number; exchanges: number }
+  | { status: 'skipped'; reason: string };
+
+/** Publica el reporte del día si todavía no existe. Nunca lanza: devuelve el motivo. */
+export async function publishDolarCriptoReport(now = new Date()): Promise<DolarCriptoResult> {
+  const { day, month, year, time, hour, startOfDay } = arDateParts(now);
+  if (hour < FROM_HOUR_AR) return { status: 'skipped', reason: 'todavía no son las 9' };
+
+  const existing = await prisma.post.findFirst({
+    where: { domain: DOMAIN, title: { startsWith: TITLE_PREFIX }, date: { gte: startOfDay } },
+    select: { id: true },
+  });
+  if (existing) return { status: 'skipped', reason: 'ya publicado hoy' };
+
+  const [usdtData, dolarData] = await Promise.all([
+    getJson(USDT_URL),
+    getJson(DOLAR_URL).catch(() => null),
+  ]);
+  const quotes = parseQuotes(usdtData);
+  if (quotes.length < 4) return { status: 'skipped', reason: `pocos exchanges (${quotes.length})` };
+
+  const byBuy = [...quotes].sort((a, b) => a.buy - b.buy);
+  const bySell = [...quotes].sort((a, b) => b.sell - a.sell);
+  const cheapest = byBuy[0];
+  const priciest = byBuy[byBuy.length - 1];
+  const bestSell = bySell[0];
+  const avgBuy = quotes.reduce((sum, q) => sum + q.buy, 0) / quotes.length;
+  const gap = (priciest.buy / cheapest.buy - 1) * 100;
+  const mep = dolarData ? parseMep(dolarData) : null;
+
+  const title = `${TITLE_PREFIX}: cuánto cuesta el USDT en los exchanges argentinos (${day}/${month})`;
+  const excerpt = `El USDT cotiza en promedio a ${pesos(avgBuy)} en ${quotes.length} exchanges argentinos, con una diferencia de ${pct(gap)} entre el más barato y el más caro`;
+
+  const rows = byBuy
+    .map(q => `| ${q.exchange} | ${pesos(q.buy)} | ${pesos(q.sell)} | ${pct((q.buy / q.sell - 1) * 100)} |`)
+    .join('\n');
+
+  const mepParagraph = mep
+    ? `El dólar MEP cotiza a ${pesos(mep)}, así que el USDT promedio está ${pct(Math.abs((avgBuy / mep - 1) * 100))} ${avgBuy >= mep ? 'por encima' : 'por debajo'} del MEP.`
+    : '';
+
+  const content = `El USDT se compra hoy a un promedio de **${pesos(avgBuy)}** en ${quotes.length} exchanges y billeteras que operan en Argentina. El más barato para comprar es **${cheapest.exchange}** (${pesos(cheapest.buy)}) y el que más paga al vender es **${bestSell.exchange}** (${pesos(bestSell.sell)}). Entre el exchange más barato y el más caro hay una diferencia de ${pct(gap)}. ${mepParagraph}
+
+## Cotización del USDT en cada exchange
+
+Precios finales por 1 USDT, con comisiones incluidas, para una operación de 100 USDT. Ordenados de menor a mayor precio de compra.
+
+| Exchange | Comprás a | Vendés a | Diferencia compra/venta |
+| --- | --- | --- | --- |
+${rows}
+
+## Cómo leer la tabla
+
+- **Comprás a:** lo que pagás en pesos por cada USDT.
+- **Vendés a:** lo que recibís en pesos por cada USDT que vendés.
+- **Diferencia compra/venta:** cuánto perdés si comprás y vendés en el mismo momento. Cuanto más baja, mejor.
+
+Los precios cambian minuto a minuto y pueden variar según el monto y el medio de pago. Antes de operar, verificá si el exchange está registrado como proveedor de servicios de activos virtuales (PSAV) ante la [CNV](https://www.argentina.gob.ar/cnv).
+
+*Esto no es asesoramiento financiero. Investigá por tu cuenta (DYOR) antes de tomar cualquier decisión.*
+
+*Datos: [CriptoYa](https://criptoya.com), relevados el ${day}/${month}/${year} a las ${time} (hora argentina).*`;
+
+  const { post } = await createPost({
+    title,
+    content,
+    excerpt,
+    domain: DOMAIN,
+    status: 'publish',
+    categories: [STABLECOINS_CATEGORY],
+  });
+  return { status: 'published', postId: post.id, exchanges: quotes.length };
+}
