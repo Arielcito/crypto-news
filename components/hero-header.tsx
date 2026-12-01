@@ -5,6 +5,7 @@ import { useTheme } from '@/lib/theme-provider';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Instagram, Youtube } from 'lucide-react';
@@ -14,6 +15,21 @@ import { MobileNav } from '@/components/nav/mobile-nav';
 
 export function HeroHeader() {
   const { site, isBitcoinArg } = useDomain();
+  const pathname = usePathname() ?? '';
+  // Marca en naranja solo la sección donde está el lector. "regulación" y
+  // "regulacion" son la misma categoría.
+  const normalize = (path: string) => {
+    try {
+      return decodeURIComponent(path).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    } catch {
+      return path.toLowerCase();
+    }
+  };
+  const isActive = (href: string) => {
+    const current = normalize(pathname);
+    const target = normalize(href);
+    return current === target || current.startsWith(`${target}/`);
+  };
   const { theme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -73,21 +89,25 @@ export function HeroHeader() {
           {/* Menú de categorías - Solo visible en desktop */}
           <div className="hidden md:flex flex-col items-center border-t border-b py-2 sm:py-3">
             <div className="flex justify-center gap-2 sm:gap-6 max-w-3xl">
-              {site.categories.map((category) => (
-                <Link 
-                  key={category.href} 
-                  href={`/categories/${category.href.replace(/^\/+/, '')}`}
-                  className="text-xs sm:text-sm font-bold hover:text-primary transition-colors whitespace-nowrap text-center"
+              {[
+                ...site.categories.map((category) => ({
+                  href: `/categories/${category.href.replace(/^\/+/, '')}`,
+                  label: category.label,
+                })),
+                { href: '/dolar-cripto', label: 'Dólar cripto' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  className={cn(
+                    'text-xs sm:text-sm font-bold hover:text-primary transition-colors whitespace-nowrap text-center',
+                    isActive(item.href) && 'text-primary'
+                  )}
                 >
-                  {category.label}
+                  {item.label}
                 </Link>
               ))}
-              <Link
-                href="/dolar-cripto"
-                className="text-xs sm:text-sm font-bold text-primary hover:underline whitespace-nowrap text-center"
-              >
-                Dólar cripto
-              </Link>
             </div>
           </div>
         </div>
