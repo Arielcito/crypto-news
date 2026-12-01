@@ -38,9 +38,12 @@ export function CryptoPriceBanner() {
     return () => clearInterval(interval);
   }, []);
 
+  // Las tres variantes (cargando, sin datos, con datos) miden lo mismo: 45 px fijos.
+  // Antes el banner cambiaba de alto al llegar los precios y empujaba todo el
+  // contenido hacia abajo (PageSpeed: CLS 0,15 en <main>).
   if (isLoading) {
     return (
-      <div className="bg-accent/50 border-b">
+      <div className="bg-accent/50 border-b h-[45px] overflow-hidden">
         <div className="container mx-auto py-2 px-4">
           <div className="animate-pulse flex gap-6 overflow-hidden">
             {[...Array(10)].map((_, i) => (
@@ -52,10 +55,10 @@ export function CryptoPriceBanner() {
     );
   }
 
-  if (!prices.length) return null;
+  if (!prices.length) return <div className="bg-accent/50 border-b h-[45px]" aria-hidden />;
 
   return (
-    <div className="bg-accent/50 border-b w-full">
+    <div className="bg-accent/50 border-b w-full h-[45px] overflow-hidden">
       <div className="w-full">
         <div className="relative overflow-hidden">
           <motion.div
