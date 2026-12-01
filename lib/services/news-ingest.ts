@@ -17,6 +17,7 @@ import {
   type FixIngestedAuthorsResult,
 } from '@/lib/services/fix-ingested-authors';
 import { prisma } from '@/lib/prisma';
+import { NATIONAL_SOURCES, allLinks, nationalItems } from '@/lib/services/national-sources';
 import { publishDolarCriptoReport, type DolarCriptoResult } from '@/lib/services/dolar-cripto-report';
 import { createPost } from '@/lib/services/create-post';
 import { FeedItem, articleText, parseFeed, parseNewsSitemap } from '@/lib/services/rss';
@@ -150,7 +151,8 @@ const RewriteSchema = z.object({
   aporte: z.string(),
 });
 
-type SourcedItem = FeedItem & { source: string; pubDate: Date };
+/** `primary`: viene de una fuente oficial argentina (CNV, BCRA, Boletín Oficial). */
+type SourcedItem = FeedItem & { source: string; pubDate: Date; primary?: boolean };
 type Outcome = 'published' | 'skipped' | 'errors' | 'retried';
 
 export interface IngestSummary {
@@ -181,6 +183,48 @@ const fetchPage = (url: string) =>
 /** Red, timeouts, 408/409/429 y 5xx. Un 400/401/403/404 es nuestro y se repetiría en cada nota. */
 const isTransient = (error: InstanceType<typeof Anthropic.APIError>) =>
   error.status === undefined || error.status >= 500 || [408, 409, 429].includes(error.status);
+
+/**
+ * Sección nacional: avisos y noticias de la CNV, el BCRA y el Boletín Oficial
+ * que tocan temas del sitio. La primera vez que se lee una fuente, todo lo que
+ * ya está publicado se marca como visto, para no inundar el sitio con lo viejo.
+ */
+async function readNational(feedErrors: string[]): Promise<SourcedItem[]> {
+  const now = new Date();
+  const perSource = await Promise.all(
+    NATIONAL_SOURCES.map(async source => {
+      try {
+        const response = await fetchPage(source.url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const html = await response.text();
+        const known = await prisma.ingestedItem.count({ where: { link: { startsWith: source.linkPrefix } } });
+        if (known === 0) {
+          const links = allLinks(source, html);
+          if (links.length) {
+            await prisma.ingestedItem.createMany({
+              data: links.map(l => ({
+                link: l.link,
+                title: l.text.slice(-200) || source.name,
+                status: 'skipped',
+                detail: 'primera lectura de la fuente',
+              })),
+              skipDuplicates: true,
+            });
+          }
+          console.log(`[ingest] ${source.name}: primera lectura, ${links.length} ítems marcados como vistos`);
+          return [];
+        }
+        return nationalItems(source, html, now);
+      } catch (error) {
+        const message = `${source.name}: ${errorMessage(error)}`;
+        console.error('[ingest] No se pudo leer la fuente nacional', message);
+        feedErrors.push(message);
+        return [];
+      }
+    })
+  );
+  return perSource.flat();
+}
 
 async function readFeeds(feedErrors: string[]): Promise<SourcedItem[]> {
   const perFeed = await Promise.all(
@@ -222,6 +266,12 @@ function userMessage(item: SourcedItem, text: string, published: string[]): stri
     `Fecha: ${item.pubDate.toISOString()}`,
     `URL de la fuente: ${item.link}`,
     `Medio: ${item.source}`,
+    ...(item.primary
+      ? [
+          '',
+          'Tipo de fuente: OFICIAL PRIMARIA (organismo argentino). Somos los primeros en contarla: explicá qué dice el documento, a quién afecta, desde cuándo rige y qué cambia para el usuario cripto en Argentina. Si no tiene relación con cripto, stablecoins, billeteras, pagos digitales o el dólar, poné relevancia por debajo de 40.',
+        ]
+      : []),
     '',
     `Resumen del feed: ${item.description}`,
     '',
@@ -358,7 +408,8 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
   // Control de calidad automático: la nota tiene que sumar al menos un dato con link a
   // una fuente distinta de la original. Si no, es la misma nota con otras palabras.
   const extraSources = externalLinks(rewrite.content, item.link);
-  if (!rewrite.aporte.trim() || extraSources.length === 0) {
+  // Una fuente oficial ya es el original: el aporte es contarla primero y explicarla.
+  if (!item.primary && (!rewrite.aporte.trim() || extraSources.length === 0)) {
     console.log('[ingest] Sin aporte propio, no se publica');
     await finish('skipped', { relevancia, detail: 'sin aporte propio (sin fuentes extra con link)' });
     return 'skipped';
@@ -419,7 +470,11 @@ export async function runIngest(): Promise<IngestSummary> {
     console.error('[ingest] Dólar cripto falló:', errorMessage(error));
   }
 
-  const items = await readFeeds(summary.feedErrors);
+  const [mediaItems, national] = await Promise.all([
+    readFeeds(summary.feedErrors),
+    readNational(summary.feedErrors),
+  ]);
+  const items = [...national, ...mediaItems];
   const fresh = items.filter(item => startedAt - item.pubDate.getTime() <= MAX_AGE_MS);
   const seen = new Set(
     (
