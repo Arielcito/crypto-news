@@ -5,8 +5,13 @@
  *
  * wsrv.nl es un proxy de imágenes público y gratuito (con caché en Cloudflare):
  * redimensiona al ancho que pide el navegador y entrega WebP.
- * Los archivos locales (/logos, /favicon) y los SVG pasan sin tocar.
+ * Solo pasan por el proxy las imágenes del almacenamiento propio (Vercel Blob y
+ * Google Cloud Storage): wsrv.nl bloquea algunos hosts (por ejemplo postimg.cc,
+ * que respondía 400 y dejaba la imagen rota). El resto, los archivos locales y los
+ * SVG se sirven tal cual.
  */
+const PROXIED_HOSTS = /(^|\.)(public\.blob\.vercel-storage\.com|storage\.googleapis\.com)$/i;
+
 export default function wsrvLoader({
   src,
   width,
@@ -16,7 +21,13 @@ export default function wsrvLoader({
   width: number;
   quality?: number;
 }): string {
-  if (!/^https?:\/\//i.test(src) || /\.svg(\?|$)/i.test(src) || src.includes('wsrv.nl')) {
+  let host = '';
+  try {
+    host = new URL(src).hostname;
+  } catch {
+    return src;
+  }
+  if (!PROXIED_HOSTS.test(host) || /\.svg(\?|$)/i.test(src)) {
     return src;
   }
   const params = new URLSearchParams({
