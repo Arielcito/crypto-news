@@ -1,6 +1,9 @@
 {
   "crons": [
     { "path": "/api/cron/sync-social", "schedule": "0 9 * * *" },
-    { "path": "/api/cron/task-alerts", "schedule": "0 12 * * *" }
+    { "path": "/api/cron/task-alerts", "schedule": "0 12 * * *" },
+    { "path": "/api/cron/ingest-news?slot=manana", "schedule": "20 12 * * *" },
+    { "path": "/api/cron/ingest-news?slot=tarde", "schedule": "20 17 * * *" },
+    { "path": "/api/cron/ingest-news?slot=noche", "schedule": "20 22 * * *" }
   ]
 }
