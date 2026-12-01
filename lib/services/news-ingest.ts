@@ -18,7 +18,7 @@ import {
 } from '@/lib/services/fix-ingested-authors';
 import { prisma } from '@/lib/prisma';
 import { sponsoredReason, unpublishSponsoredPosts, type SponsoredSweepResult } from '@/lib/services/sponsored';
-import { NATIONAL_SOURCES, allLinks, nationalItems } from '@/lib/services/national-sources';
+import { NATIONAL_SOURCES, allLinks, nationalItems, sourceMarker } from '@/lib/services/national-sources';
 import { publishDolarCriptoReport, type DolarCriptoResult } from '@/lib/services/dolar-cripto-report';
 import { createPost } from '@/lib/services/create-post';
 import { recategorizeBatch, type RecategorizeResult } from '@/lib/services/recategorize';
@@ -201,9 +201,10 @@ export interface IngestSummary {
 
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
-const fetchPage = (url: string) =>
+const fetchPage = (url: string, init: RequestInit = {}) =>
   fetch(url, {
-    headers: { 'User-Agent': USER_AGENT },
+    ...init,
+    headers: { 'User-Agent': USER_AGENT, ...(init.headers as Record<string, string> | undefined) },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     cache: 'no-store',
   });
@@ -213,7 +214,7 @@ const isTransient = (error: InstanceType<typeof Anthropic.APIError>) =>
   error.status === undefined || error.status >= 500 || [408, 409, 429].includes(error.status);
 
 /**
- * Sección nacional: avisos y noticias de la CNV, el BCRA y el Boletín Oficial
+ * Sección nacional: avisos y noticias de la CNV, el BCRA, la UIF, ARCA y el Boletín Oficial
  * que tocan temas del sitio. La primera vez que se lee una fuente, todo lo que
  * ya está publicado se marca como visto, para no inundar el sitio con lo viejo.
  */
@@ -222,23 +223,30 @@ async function readNational(feedErrors: string[]): Promise<SourcedItem[]> {
   const perSource = await Promise.all(
     NATIONAL_SOURCES.map(async source => {
       try {
-        const response = await fetchPage(source.url);
+        const response = await fetchPage(source.url, source.request);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const html = await response.text();
-        const known = await prisma.ingestedItem.count({ where: { link: { startsWith: source.linkPrefix } } });
-        if (known === 0) {
+        const marker = sourceMarker(source);
+        const known =
+          (await prisma.ingestedItem.count({ where: { link: marker } })) > 0 ||
+          (!source.markerOnly &&
+            (await prisma.ingestedItem.count({ where: { link: { startsWith: source.linkPrefix } } })) > 0);
+        if (!known) {
           const links = allLinks(source, html);
-          if (links.length) {
-            await prisma.ingestedItem.createMany({
-              data: links.map(l => ({
+          // Si el listado vino vacío (cambió el formato), no se marca: se reintenta en la próxima corrida.
+          if (!links.length) throw new Error('el listado vino sin ítems');
+          await prisma.ingestedItem.createMany({
+            data: [
+              ...links.map(l => ({
                 link: l.link,
                 title: l.text.slice(-200) || source.name,
                 status: 'skipped',
                 detail: 'primera lectura de la fuente',
               })),
-              skipDuplicates: true,
-            });
-          }
+              { link: marker, title: source.name, status: 'skipped', detail: 'marca de fuente leída' },
+            ],
+            skipDuplicates: true,
+          });
           console.log(`[ingest] ${source.name}: primera lectura, ${links.length} ítems marcados como vistos`);
           return [];
         }
