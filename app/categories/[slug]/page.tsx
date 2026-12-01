@@ -7,6 +7,7 @@ import { PostCard } from "@/app/posts/post-card";
 import { JsonLd } from "@/components/json-ld";
 import { prisma } from "@/lib/prisma";
 import { removeAccents } from "@/lib/utils";
+import { extraPostIdsForCategories } from "@/lib/services/recategorize";
 import {
   absoluteUrl,
   breadcrumbSchema,
@@ -52,12 +53,17 @@ async function resolveCategory(slug: string) {
 }
 
 async function getCategoryPosts(domain: string, categoryIds: number[]): Promise<Post[]> {
+  // Notas a las que la revisión automática les sumó esta categoría (ver recategorize.ts).
+  const extraIds = await extraPostIdsForCategories(categoryIds).catch(() => [] as number[]);
   const posts = await prisma.post.findMany({
     where: {
       domain,
       status: "publish",
       isActive: true,
-      categories: { some: { id: { in: categoryIds } } },
+      OR: [
+        { categories: { some: { id: { in: categoryIds } } } },
+        ...(extraIds.length ? [{ id: { in: extraIds } }] : []),
+      ],
     },
     include: { categories: { select: { id: true, name: true, slug: true } } },
     orderBy: { date: "desc" },
