@@ -1,3 +1,5 @@
+import { hasAffiliateLinks, isAffiliateUrl } from "@/lib/affiliate";
+import { isLowValueAutomatedPost } from "@/lib/services/low-value-posts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -75,11 +77,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     stripMarkdown(post.content);
   const image = post.featuredMedia || absoluteUrl(identity.logo);
   const publishedTime = new Date(post.date).toISOString();
+  // Notas automáticas de relevancia baja: siguen online pero no se indexan.
+  const lowValue = await isLowValueAutomatedPost(post.id).catch(() => false);
 
   return {
     title: post.title,
     description,
     alternates: { canonical: path },
+    ...(lowValue && { robots: { index: false, follow: true } }),
     authors: post.authorRef ? [{ name: post.authorRef.name }] : undefined,
     openGraph: {
       type: "article",
@@ -142,6 +147,8 @@ export default async function PostPage({ params }: PageProps) {
 
   const faqs = extractFaqs(post.content);
   const faqJsonLd = faqPageSchema(faqs);
+
+  const sponsored = hasAffiliateLinks(post.content);
 
   return (
     <Container>
@@ -212,8 +219,49 @@ export default async function PostPage({ params }: PageProps) {
 
               <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                 <div className="lg:col-span-3">
+                  {sponsored && (
+                    <aside
+                      role="note"
+                      className="not-prose mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
+                    >
+                      <p className="font-semibold">Contenido patrocinado</p>
+                      <p className="mt-1">
+                        Esta nota incluye enlaces de afiliado: BITCOINARG.news puede recibir una
+                        comisión si te registrás a través de ellos. Antes de operar con cualquier
+                        plataforma, verificá si está registrada ante la{" "}
+                        <a
+                          href="https://www.argentina.gob.ar/cnv"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline"
+                        >
+                          CNV
+                        </a>
+                        . Operar con productos apalancados implica un alto riesgo de pérdida.
+                      </p>
+                    </aside>
+                  )}
                   <div className="prose prose-lg dark:prose-invert max-w-none">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        a: ({ href, children, title }) =>
+                          isAffiliateUrl(href) ? (
+                            <a
+                              href={href}
+                              title={title}
+                              target="_blank"
+                              rel="sponsored nofollow noopener noreferrer"
+                            >
+                              {children}
+                            </a>
+                          ) : (
+                            <a href={href} title={title}>
+                              {children}
+                            </a>
+                          ),
+                      }}
+                    >
                       {post.content}
                     </ReactMarkdown>
                   </div>
