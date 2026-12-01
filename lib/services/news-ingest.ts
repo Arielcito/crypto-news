@@ -21,6 +21,7 @@ import { sponsoredReason, unpublishSponsoredPosts, type SponsoredSweepResult } f
 import { NATIONAL_SOURCES, allLinks, nationalItems } from '@/lib/services/national-sources';
 import { publishDolarCriptoReport, type DolarCriptoResult } from '@/lib/services/dolar-cripto-report';
 import { createPost } from '@/lib/services/create-post';
+import { recategorizeBatch, type RecategorizeResult } from '@/lib/services/recategorize';
 import { FeedItem, articleText, parseFeed, parseNewsSitemap } from '@/lib/services/rss';
 
 const DOMAIN = 'bitcoinarg.news';
@@ -172,6 +173,8 @@ export interface IngestSummary {
   authorFix?: FixIngestedAuthorsResult | { error: string } | null;
   /** Notas automáticas ya publicadas que eran publicidad ajena y pasaron a borrador. */
   sponsoredSweep?: SponsoredSweepResult | { error: string };
+  /** Revisión de categorías de notas publicadas (tanda por corrida). */
+  recategorize?: RecategorizeResult | { error: string } | { skipped: string };
   /** Reporte diario del dólar cripto (se publica una vez por día, desde las 9). */
   dolarCripto?: DolarCriptoResult | { error: string };
 }
@@ -532,6 +535,19 @@ export async function runIngest(): Promise<IngestSummary> {
     const outcome = await ingestItem(client, item);
     if (outcome !== 'taken') summary[outcome]++;
     if (outcome === 'published') today++;
+  }
+
+  // Con tiempo de sobra, una tanda de la revisión de categorías (Haiku, barato).
+  if (Date.now() - startedAt < 170_000) {
+    try {
+      summary.recategorize = await recategorizeBatch(client);
+      console.log('[ingest] Categorías:', JSON.stringify(summary.recategorize));
+    } catch (error) {
+      summary.recategorize = { error: errorMessage(error) };
+      console.error('[ingest] Revisión de categorías falló:', errorMessage(error));
+    }
+  } else {
+    summary.recategorize = { skipped: 'sin tiempo en esta corrida' };
   }
 
   console.log('[ingest] Fin:', JSON.stringify(summary));
