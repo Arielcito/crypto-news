@@ -12,6 +12,10 @@ import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';
+import {
+  fixIngestedAuthors,
+  type FixIngestedAuthorsResult,
+} from '@/lib/services/fix-ingested-authors';
 import { prisma } from '@/lib/prisma';
 import { createPost } from '@/lib/services/create-post';
 import { FeedItem, articleText, parseFeed, parseNewsSitemap } from '@/lib/services/rss';
@@ -107,6 +111,8 @@ export interface IngestSummary {
   /** Notas nuevas que no entraron en el tiempo de esta corrida. */
   pending: number;
   feedErrors: string[];
+  /** Corrección de firma y aviso de IA en notas automáticas viejas (ver fix-ingested-authors). */
+  authorFix?: FixIngestedAuthorsResult | { error: string } | null;
 }
 
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
@@ -290,6 +296,16 @@ export async function runIngest(): Promise<IngestSummary> {
   // Sin reintentos del SDK: la próxima corrida es el reintento, y así el tiempo no se va en esperas.
   const client = new Anthropic({ apiKey, timeout: 100_000, maxRetries: 0 });
   const summary: IngestSummary = { published: 0, skipped: 0, errors: 0, retried: 0, pending: 0, feedErrors: [] };
+
+  // Barato e idempotente: después de la primera corrida no encuentra nada para cambiar.
+  // Nunca hace fallar la ingesta.
+  try {
+    summary.authorFix = await fixIngestedAuthors();
+    console.log('[ingest] Corrección de autoría:', JSON.stringify(summary.authorFix));
+  } catch (error) {
+    summary.authorFix = { error: errorMessage(error) };
+    console.error('[ingest] Corrección de autoría falló:', errorMessage(error));
+  }
 
   const items = await readFeeds(summary.feedErrors);
   const fresh = items.filter(item => startedAt - item.pubDate.getTime() <= MAX_AGE_MS);
