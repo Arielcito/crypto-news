@@ -16,7 +16,7 @@ export function Footer() {
   return (
     <footer>
       <Section>
-        <Container className="grid md:grid-cols-[1.5fr_0.7fr_0.5fr_1fr] gap-12 h-full">
+        <Container className="grid md:grid-cols-[1.4fr_0.7fr_0.8fr_0.5fr_1fr] gap-10 h-full">
           <div className="flex flex-col gap-6 not-prose">
             <Link href="/" className="flex items-center gap-4">
               <Image
@@ -43,6 +43,15 @@ export function Footer() {
             </Link>
             <Link href="/contacto" className="text-muted-foreground hover:text-primary transition-colors">
               Contacto
+            </Link>
+          </nav>
+          <nav aria-label="Cotizaciones" className="flex flex-col gap-3 text-sm">
+            <h5 className="font-medium text-base">Cotizaciones en vivo</h5>
+            <Link href="/dolar-cripto" className="text-muted-foreground hover:text-primary transition-colors">
+              Dólar cripto hoy
+            </Link>
+            <Link href="/precio-bitcoin" className="text-muted-foreground hover:text-primary transition-colors">
+              Precio de bitcoin en pesos
             </Link>
           </nav>
           <div className="flex flex-col gap-4 text-sm">

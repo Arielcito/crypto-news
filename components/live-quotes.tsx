@@ -1,0 +1,90 @@
+import Link from "next/link";
+import type { Quote } from "@/lib/criptoya";
+import { pesos, pct } from "@/lib/criptoya";
+
+/** Tabla de cotizaciones por exchange, de más barato a más caro para comprar. */
+export function QuotesTable({ quotes, unit }: { quotes: Quote[]; unit: string }) {
+  const bestSell = Math.max(...quotes.map((q) => q.sell));
+  return (
+    <div className="not-prose overflow-x-auto rounded-lg border">
+      <table className="w-full text-sm">
+        <thead className="bg-muted/50 text-left">
+          <tr>
+            <th className="px-4 py-3 font-semibold">Exchange</th>
+            <th className="px-4 py-3 text-right font-semibold">Comprás 1 {unit} a</th>
+            <th className="px-4 py-3 text-right font-semibold">Vendés 1 {unit} a</th>
+            <th className="px-4 py-3 text-right font-semibold">Diferencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          {quotes.map((q, i) => (
+            <tr key={q.id} className="border-t">
+              <td className="px-4 py-3 font-medium">
+                {q.exchange}
+                {i === 0 && (
+                  <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-xs text-primary">
+                    más barato
+                  </span>
+                )}
+                {q.sell === bestSell && (
+                  <span className="ml-2 rounded-full bg-green-500/10 px-2 py-0.5 text-xs text-green-700 dark:text-green-400">
+                    mejor venta
+                  </span>
+                )}
+              </td>
+              <td className="px-4 py-3 text-right tabular-nums">{pesos(q.buy)}</td>
+              <td className="px-4 py-3 text-right tabular-nums">{pesos(q.sell)}</td>
+              <td className="px-4 py-3 text-right tabular-nums text-muted-foreground">
+                {pct((q.buy / q.sell - 1) * 100)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Tarjetas con cifras destacadas. */
+export function StatCards({ items }: { items: { label: string; value: string; note?: string }[] }) {
+  return (
+    <div className="not-prose grid grid-cols-2 gap-3 md:grid-cols-4">
+      {items.map((item) => (
+        <div key={item.label} className="rounded-lg border p-4">
+          <p className="text-xs uppercase tracking-wide text-muted-foreground">{item.label}</p>
+          <p className="mt-1 text-xl font-bold tabular-nums">{item.value}</p>
+          {item.note && <p className="mt-1 text-xs text-muted-foreground">{item.note}</p>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function CnvNotice() {
+  return (
+    <p className="text-sm text-muted-foreground">
+      Antes de operar, verificá si el exchange está registrado como proveedor de servicios de
+      activos virtuales (PSAV) ante la{" "}
+      <a href="https://www.argentina.gob.ar/cnv" target="_blank" rel="noopener noreferrer">
+        CNV
+      </a>
+      . <em>Esto no es asesoramiento financiero. Investigá por tu cuenta (DYOR).</em> Datos:{" "}
+      <a href="https://criptoya.com" target="_blank" rel="noopener noreferrer">
+        CriptoYa
+      </a>
+      .
+    </p>
+  );
+}
+
+export function RelatedLinks({ links }: { links: { href: string; label: string }[] }) {
+  return (
+    <ul>
+      {links.map((l) => (
+        <li key={l.href}>
+          <Link href={l.href}>{l.label}</Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
