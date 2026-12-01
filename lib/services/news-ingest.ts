@@ -31,7 +31,12 @@ const DOMAIN = 'bitcoinarg.news';
  */
 const DIARIOBITCOIN_SECTIONS =
   /^https:\/\/www\.diariobitcoin\.com\/(criptomonedas|exchanges|blockchain|mineria|stablecoin|mercados|regulacion)\//;
-const FEEDS: { name: string; url: string; parse: (xml: string) => FeedItem[] }[] = [
+/**
+ * `summaryOnly`: el feed trae solo un resumen y el medio puede bloquear la lectura
+ * de la nota. Si no se puede leer, se escribe desde el resumen y Claude busca la
+ * nota original y otras coberturas con la búsqueda web.
+ */
+const FEEDS: { name: string; url: string; parse: (xml: string) => FeedItem[]; summaryOnly?: boolean }[] = [
   { name: 'CriptoNoticias', url: 'https://www.criptonoticias.com/feed/', parse: parseFeed },
   { name: 'BeInCrypto', url: 'https://es.beincrypto.com/feed/', parse: parseFeed },
   // Su robots.txt prohíbe /feed/ pero publica este sitemap, y las notas se pueden leer.
@@ -40,6 +45,11 @@ const FEEDS: { name: string; url: string; parse: (xml: string) => FeedItem[] }[]
     url: 'https://www.diariobitcoin.com/sitemap-news.xml',
     parse: xml => parseNewsSitemap(xml).filter(item => DIARIOBITCOIN_SECTIONS.test(item.link)),
   },
+  // Medios en inglés: ahí nacen las noticias globales que los medios en español
+  // traducen después. Leerlos directo permite publicar en español antes que ellos.
+  { name: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', parse: parseFeed, summaryOnly: true },
+  { name: 'The Block', url: 'https://www.theblock.co/rss.xml', parse: parseFeed, summaryOnly: true },
+  { name: 'Decrypt', url: 'https://decrypt.co/feed', parse: parseFeed, summaryOnly: true },
 ];
 /** UA honesto: si un medio no nos deja leer, queda anotado y se respeta. */
 const USER_AGENT = 'bitcoinarg.news-ingest/1.0 (+https://www.bitcoinarg.news)';
@@ -156,7 +166,7 @@ const RewriteSchema = z.object({
 });
 
 /** `primary`: viene de una fuente oficial argentina (CNV, BCRA, Boletín Oficial). */
-type SourcedItem = FeedItem & { source: string; pubDate: Date; primary?: boolean };
+type SourcedItem = FeedItem & { source: string; pubDate: Date; primary?: boolean; summaryOnly?: boolean };
 type Outcome = 'published' | 'skipped' | 'errors' | 'retried';
 
 export interface IngestSummary {
@@ -241,7 +251,7 @@ async function readFeeds(feedErrors: string[]): Promise<SourcedItem[]> {
         const response = await fetchPage(feed.url);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return feed.parse(await response.text()).flatMap(item =>
-          item.pubDate ? [{ ...item, pubDate: item.pubDate, source: feed.name }] : []
+          item.pubDate ? [{ ...item, pubDate: item.pubDate, source: feed.name, summaryOnly: feed.summaryOnly }] : []
         );
       } catch (error) {
         const message = `${feed.name}: ${errorMessage(error)}`;
@@ -270,6 +280,15 @@ function userMessage(item: SourcedItem, text: string, published: string[]): stri
     'Notas ya publicadas en el sitio (últimas 48 h):',
     ...(published.length ? published.map(title => `- ${title}`) : ['(ninguna)']),
     '',
+    ...(item.summaryOnly
+      ? [
+          'La fuente está en inglés: escribí en español rioplatense y traducí las citas textuales, aclarando que la traducción es propia.',
+          ...(text.length < MIN_TEXT_CHARS
+            ? ['Solo tenés el resumen del medio: antes de escribir, buscá con la búsqueda web la nota original, la fuente primaria y otras coberturas, y escribí solo con lo que encuentres ahí.']
+            : []),
+          '',
+        ]
+      : []),
     `Título original: ${item.title}`,
     `Fecha: ${item.pubDate.toISOString()}`,
     `URL de la fuente: ${item.link}`,
@@ -343,14 +362,23 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
         await release();
         return 'retried';
       }
-      // 403/404: el medio no deja leer la nota. Se anota y no se insiste cada hora.
-      console.warn(`[ingest] La nota respondió HTTP ${response.status}, se saltea`);
-      await finish('skipped', { detail: `nota HTTP ${response.status}` });
-      return 'skipped';
+      if (!item.summaryOnly) {
+        // 403/404: el medio no deja leer la nota. Se anota y no se insiste cada hora.
+        console.warn(`[ingest] La nota respondió HTTP ${response.status}, se saltea`);
+        await finish('skipped', { detail: `nota HTTP ${response.status}` });
+        return 'skipped';
+      }
+    } else {
+      text = articleText(await response.text());
     }
-    text = articleText(await response.text());
   }
-  if (text.length < MIN_TEXT_CHARS) {
+  // Medio en inglés que no deja leer la nota: se trabaja desde el resumen y la búsqueda web.
+  let fromSummary = false;
+  if (text.length < MIN_TEXT_CHARS && item.summaryOnly && (item.description ?? '').length >= 80) {
+    text = `${item.title}\n\n${item.description}`;
+    fromSummary = true;
+  }
+  if (!fromSummary && text.length < MIN_TEXT_CHARS) {
     await finish('skipped', { detail: `texto corto (${text.length} caracteres)` });
     return 'skipped';
   }
