@@ -35,7 +35,8 @@ export function QuotesTable({ quotes, unit }: { quotes: Quote[]; unit: string })
               <td className="px-4 py-3 text-right tabular-nums">{pesos(q.buy)}</td>
               <td className="px-4 py-3 text-right tabular-nums">{pesos(q.sell)}</td>
               <td className="px-4 py-3 text-right tabular-nums text-muted-foreground">
-                {pct((q.buy / q.sell - 1) * 100)}
+                {/* En P2P la venta puede quedar apenas arriba de la compra: no hay pérdida. */}
+                {q.buy > q.sell ? pct((q.buy / q.sell - 1) * 100) : "0%"}
               </td>
             </tr>
           ))}
