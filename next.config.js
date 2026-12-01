@@ -9,9 +9,11 @@ const nextConfig = {
   reactStrictMode: true,
   images: {
     // El optimizador de Vercel Hobby agotó la cuota y respondía 402 a cada
-    // imagen. Se sirven directo desde Blob/GCS. No sumar sharp para comprimir:
-    // con Next 14.0.4 rompe "Collecting build traces" (Maximum call stack).
-    unoptimized: true,
+    // imagen, y sharp rompe "Collecting build traces" con Next 14.0.4. Las
+    // imágenes se redimensionan y pasan a WebP con un proxy externo: ver
+    // lib/image-loader.ts.
+    loader: 'custom',
+    loaderFile: './lib/image-loader.ts',
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
