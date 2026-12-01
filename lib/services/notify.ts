@@ -3,6 +3,8 @@ import { ADMIN_DOMAIN } from '@/lib/constants';
 import { notifyDiscord, type NotifiablePost } from '@/lib/services/discord';
 import { notifyTelegram } from '@/lib/services/telegram';
 import { notifyX } from '@/lib/services/x';
+import { sendCarouselToAdmins } from '@/lib/services/instagram-carousel';
+import { buildPostUrl } from '@/lib/services/discord';
 
 const RETRY_WINDOW_MS = 48 * 60 * 60 * 1000;
 
@@ -37,5 +39,13 @@ export async function notifyPostPublished(post: NotifiablePost): Promise<void> {
     return;
   }
 
-  await Promise.all([notifyDiscord(post), notifyTelegram(post), notifyX(post)]);
+  await Promise.all([
+    notifyDiscord(post),
+    notifyTelegram(post),
+    notifyX(post),
+    // Solo la primera vez que se publica (sin stamp de Telegram todavía): no repetir el carrusel en reintentos.
+    post.telegramPostedAt
+      ? Promise.resolve(0)
+      : sendCarouselToAdmins({ title: post.title, excerpt: post.excerpt, content: post.content, url: buildPostUrl(post) }),
+  ]);
 }
