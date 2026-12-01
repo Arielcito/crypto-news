@@ -17,6 +17,7 @@ import {
   type FixIngestedAuthorsResult,
 } from '@/lib/services/fix-ingested-authors';
 import { prisma } from '@/lib/prisma';
+import { publishDolarCriptoReport, type DolarCriptoResult } from '@/lib/services/dolar-cripto-report';
 import { createPost } from '@/lib/services/create-post';
 import { FeedItem, articleText, parseFeed, parseNewsSitemap } from '@/lib/services/rss';
 
@@ -48,7 +49,16 @@ const MIN_RELEVANCIA = 60;
  * Pasado esto no se arranca otra nota. Una nota tarda hasta ~160 s (Claude 100
  * + portada 45 + avisos) y la función corta a los 300.
  */
-const START_BUDGET_MS = 100_000;
+const START_BUDGET_MS = 60_000;
+/** Con búsqueda web una nota tarda más: se deja margen dentro de los 300 s de la función. */
+const CLAUDE_TIMEOUT_MS = 150_000;
+/** Búsquedas web por nota: fuente primaria, otra cobertura y el dato argentino. */
+const WEB_SEARCH_MAX_USES = 4;
+/**
+ * Tope de notas automáticas por día (hora argentina). Menos volumen y más
+ * relevancia es lo que saca al sitio del patrón de contenido a escala.
+ */
+const DAILY_CAP = 5;
 /** Menos que esto es un copete, no una nota: Claude tendría que inventar. */
 const MIN_TEXT_CHARS = 600;
 const MAX_TEXT_CHARS = 9000;
@@ -57,12 +67,17 @@ const MODEL = 'claude-sonnet-5-5';
  * Por defecto la ingesta deja BORRADORES para que alguien los revise, edite y
  * publique desde el admin (al publicar salen los avisos a redes). Publicar solo,
  * cada hora y sin revisión es el patrón que Google trata como contenido a escala.
- * `INGEST_AUTOPUBLISH=true` vuelve al comportamiento anterior.
+ * Desde el 8/12/2026 (o `INGEST_AUTOPUBLISH_FROM`) publica sola, porque la nota
+ * pasa el control de calidad de abajo (aporte propio con links) y hay tope diario.
+ * `INGEST_AUTOPUBLISH=true|false` fuerza un modo.
  */
-const AUTOPUBLISH = process.env.INGEST_AUTOPUBLISH === 'true';
+const AUTOPUBLISH_FROM = Date.parse(process.env.INGEST_AUTOPUBLISH_FROM ?? '2026-12-08T03:00:00Z');
+const autopublish = () =>
+  process.env.INGEST_AUTOPUBLISH === 'true' ||
+  (process.env.INGEST_AUTOPUBLISH !== 'false' && Date.now() >= AUTOPUBLISH_FROM);
 /** Aviso al pie: Google pide decir cómo se usó la automatización. */
 const AI_DISCLOSURE =
-  '\n\n*Esta nota fue elaborada por la Redacción de BITCOINARG.news con asistencia de inteligencia artificial, a partir de la fuente citada.*';
+  '\n\n*Esta nota fue elaborada por la Redacción de BITCOINARG.news con asistencia de inteligencia artificial, a partir de la fuente citada y las fuentes enlazadas en el texto.*';
 const CATEGORIES: Record<number, string> = {
   176: 'Adopción',
   174: 'Regulación',
@@ -75,21 +90,48 @@ const CATEGORIES: Record<number, string> = {
 };
 const FALLBACK_CATEGORY = 173;
 
-const SYSTEM = `Sos el editor de bitcoinarg.news, un medio argentino de noticias sobre Bitcoin y cripto. Recibís una noticia de una fuente externa y la reescribís para el sitio.
+const SYSTEM = `Sos el editor de bitcoinarg.news, el medio de Bitcoin Argentina (@bitcoin_argentina en Instagram). Recibís una noticia de una fuente externa y escribís una nota propia que tiene que aportar más que la original.
 
-Reglas de redacción:
-- Reescribí la noticia con tus palabras. Nunca copies frases textuales de la fuente, salvo declaraciones entre comillas, que van textuales y atribuidas.
-- El aporte propio es lo que justifica la nota: incluí una sección "## Qué significa para Argentina" que explique el impacto concreto para el lector argentino (regulación local, pesos, exchanges que operan en el país, impuestos, acceso). Basala solo en el material recibido y en hechos del contexto argentino que conozcas con certeza. Si el impacto local es nulo, decilo en una oración y bajá la relevancia.
-- title: título propio en español rioplatense, 55-75 caracteres, sin clickbait y sin comillas.
-- content: el cuerpo en Markdown, 350-550 palabras, con 3 a 5 subtítulos de nivel "## ". Agregá contexto para el lector argentino/LATAM cuando aplique. Cerrá con una línea final con este formato exacto: *Fuente: [nombre del medio](URL de la fuente).*
+Paso 1, investigar (usá la herramienta de búsqueda web, 2 a 4 búsquedas):
+- Buscá la fuente primaria del hecho: comunicado oficial, norma publicada (CNV, BCRA, Boletín Oficial, SEC), blog o cuenta oficial verificada de la empresa o la persona.
+- Buscá 1 o 2 coberturas más del mismo hecho en medios reconocidos para cruzar datos.
+- Si la noticia toca a Argentina, buscá el dato local: cotización en pesos, si una empresa está registrada como PSAV en la CNV, la norma argentina relacionada.
+- Priorizá sitios oficiales y medios reconocidos. Nunca uses como fuente cuentas anónimas, foros ni rumores.
+- Si dos fuentes se contradicen en un dato, contá las dos versiones con su fuente o dejá el dato afuera.
+
+Paso 2, escribir con la voz de Bitcoin Argentina:
+- Español rioplatense neutro e informativo, como los textos de @bitcoin_argentina: oraciones claras, datos concretos (cifras, porcentajes, fechas, montos en dólares y en pesos) y cero relleno.
+- Arrancá con el hecho y su dato más fuerte en la primera oración. Nada de introducciones del tipo "En un mundo cada vez más...".
+- Contexto en pocas palabras: qué significa el dato comparado con antes (récord anterior, mes pasado, otras veces que pasó).
+- Si una fuente es informal o no está confirmada, decilo ("según cinco ejecutivos citados por...", "hasta ahora no hay confirmación oficial").
+- Reescribí con tus palabras. Las declaraciones entre comillas van textuales y atribuidas, con link a donde se dijeron.
+- Cada dato que no estaba en el texto de la fuente original lleva un link Markdown a la página donde lo encontraste.
+
+Estructura de content (Markdown, 450-700 palabras):
+1. 2 o 3 párrafos con el hecho y los datos, sin subtítulo arriba.
+2. 1 o 2 secciones "## " con desarrollo y contexto.
+3. "## Qué significa para Argentina": impacto concreto para el lector argentino (regulación local, pesos, exchanges que operan en el país, impuestos, acceso). Si el impacto local es nulo, decilo en una oración y bajá la relevancia.
+4. "## La mirada de BitcoinArg": 3 a 5 oraciones con la postura editorial del medio, basada en los datos de la nota. Es la opinión de la Redacción, no de un especialista ni de una persona: nunca te presentes como asesor, analista ni experto, y nunca atribuyas opiniones a la comunidad, a lectores ni a terceros que no estén citados con fuente.
+5. Esta línea, exacta: *Esto no es asesoramiento financiero. Investigá por tu cuenta (DYOR) antes de tomar cualquier decisión.*
+6. Última línea, exacta: *Fuente: [nombre del medio](URL de la fuente).*
+
+Reglas legales, sin excepción:
+- Nunca recomiendes comprar, vender, mantener ni invertir en ningún activo, y nunca digas que algo "conviene".
+- Nunca presentes una predicción de precio como segura. Si citás una proyección, atribuila con su fuente.
+- Si la nota menciona un exchange, billetera o bróker, recordá verificar si está registrado ante la CNV.
+- No inventes datos, cifras ni declaraciones: todo sale del material recibido o de lo que encontraste con su link.
+
+Campos:
+- title: título propio en español rioplatense, 55-75 caracteres, con el dato o el hecho principal, sin clickbait y sin comillas.
 - excerpt: copete de 140-180 caracteres, una sola oración, sin punto final.
 - category: UN solo id de este listado. ${Object.entries(CATEGORIES)
   .map(([id, name]) => `${id} ${name}`)
   .join(', ')}. Si dudás, usá ${FALLBACK_CATEGORY}.
 - repetida: true si la noticia es la misma historia que alguna de las "Notas ya publicadas en el sitio" (misma empresa, persona o hecho), aunque venga de otro medio, con otro ángulo u otro dato del mismo anuncio. false si es un hecho distinto, o un hecho nuevo que cambia la historia (por ejemplo, se confirma lo que antes era un rumor).
-- relevancia: entero de 0 a 100 según esta escala. 80-100: impacta directo al lector argentino (regulación o impuestos en Argentina, pesos y stablecoins en el país, exchanges locales, adopción local). 60-79: noticia global de peso que mueve al mercado (ETF, Fed, halving, movimientos fuertes de BTC o ETH, hackeos grandes, regulación de EE.UU. o la UE). 40-59: industria cripto de interés medio, sin impacto local claro. 20-39: altcoins menores, precio de corto plazo, noticias de otros mercados. 0-19: publicidad, promociones, contenido patrocinado o irrelevante. Usá toda la escala: si la noticia es global y relevante, ponele 60 o más.
+- relevancia: entero de 0 a 100 según esta escala. 80-100: impacta directo al lector argentino (regulación o impuestos en Argentina, pesos y stablecoins en el país, exchanges locales, adopción local). 60-79: noticia global de peso que mueve al mercado (ETF, Fed, halving, movimientos fuertes de BTC o ETH, hackeos grandes, regulación de EE.UU. o la UE). 40-59: industria cripto de interés medio, sin impacto local claro. 20-39: altcoins menores, precio de corto plazo, noticias de otros mercados. 0-19: publicidad, promociones, contenido patrocinado o irrelevante. Usá toda la escala: si la noticia es global y relevante, ponele 60 o más. En Instagram, las noticias argentinas generan entre 2 y 8 veces más interacción que las globales: priorizalas.
+- aporte: una oración que diga qué dato nuevo, que no estaba en la fuente original, agrega esta nota y de dónde sale. Si no encontraste nada nuevo, dejalo vacío.
 
-No inventes datos, cifras ni declaraciones que no estén en el material recibido.`;
+`;
 
 const RewriteSchema = z.object({
   title: z.string(),
@@ -98,6 +140,7 @@ const RewriteSchema = z.object({
   category: z.number().int(),
   relevancia: z.number().int(),
   repetida: z.boolean(),
+  aporte: z.string(),
 });
 
 type SourcedItem = FeedItem & { source: string; pubDate: Date };
@@ -115,6 +158,8 @@ export interface IngestSummary {
   feedErrors: string[];
   /** Corrección de firma y aviso de IA en notas automáticas viejas (ver fix-ingested-authors). */
   authorFix?: FixIngestedAuthorsResult | { error: string } | null;
+  /** Reporte diario del dólar cripto (se publica una vez por día, desde las 9). */
+  dolarCripto?: DolarCriptoResult | { error: string };
 }
 
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
@@ -178,6 +223,28 @@ function userMessage(item: SourcedItem, text: string, published: string[]): stri
   ].join('\n');
 }
 
+/** Hosts de los links Markdown del texto que no son la fuente original ni el propio sitio. */
+function externalLinks(markdown: string, sourceUrl: string): string[] {
+  const host = (url: string) => {
+    try {
+      return new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+    } catch {
+      return '';
+    }
+  };
+  const sourceHost = host(sourceUrl);
+  const hosts = Array.from(markdown.matchAll(/\]\((https?:\/\/[^\s)]+)\)/g), m => host(m[1]));
+  return Array.from(new Set(hosts.filter(h => h && h !== sourceHost && !h.endsWith(DOMAIN))));
+}
+
+/** Notas que la ingesta ya creó hoy, en hora argentina (UTC-3). */
+async function createdToday(): Promise<number> {
+  const now = new Date();
+  const ar = new Date(now.getTime() - 3 * 60 * 60 * 1000);
+  const startOfDay = new Date(Date.UTC(ar.getUTCFullYear(), ar.getUTCMonth(), ar.getUTCDate(), 3));
+  return prisma.ingestedItem.count({ where: { status: 'published', updatedAt: { gte: startOfDay } } });
+}
+
 // ponytail: si la función muere a mitad de una nota (timeout de Vercel), la fila queda en
 // `claimed` y esa nota no se vuelve a intentar. Si pasa seguido, barrer `claimed` viejos al arrancar.
 async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome | 'taken'> {
@@ -225,13 +292,26 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
 
   let rewrite: z.infer<typeof RewriteSchema>;
   try {
-    const response = await client.messages.parse({
+    const request = {
       model: MODEL,
-      max_tokens: 8000,
+      max_tokens: 12000,
       system: SYSTEM,
-      messages: [{ role: 'user', content: userMessage(item, text, await recentTitles()) }],
-      output_config: { effort: 'medium', format: zodOutputFormat(RewriteSchema) },
-    });
+      messages: [{ role: 'user' as const, content: userMessage(item, text, await recentTitles()) }],
+      output_config: { effort: 'medium' as const, format: zodOutputFormat(RewriteSchema) },
+    };
+    let response;
+    try {
+      response = await client.messages.parse({
+        ...request,
+        tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: WEB_SEARCH_MAX_USES }],
+      });
+    } catch (error) {
+      // Si la cuenta no tiene habilitada la búsqueda web, se escribe igual sin ella:
+      // el control de aporte de abajo decide si la nota alcanza.
+      if (!(error instanceof Anthropic.APIError) || error.status !== 400) throw error;
+      console.warn('[ingest] Búsqueda web no disponible, sigue sin ella:', errorMessage(error));
+      response = await client.messages.parse(request);
+    }
     if (response.stop_reason === 'refusal') {
       await finish('skipped', { detail: `Claude rechazó (${response.stop_details?.category ?? 'sin categoría'})` });
       return 'skipped';
@@ -268,20 +348,34 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
     return 'skipped';
   }
 
+  // Control de calidad automático: la nota tiene que sumar al menos un dato con link a
+  // una fuente distinta de la original. Si no, es la misma nota con otras palabras.
+  const extraSources = externalLinks(rewrite.content, item.link);
+  if (!rewrite.aporte.trim() || extraSources.length === 0) {
+    console.log('[ingest] Sin aporte propio, no se publica');
+    await finish('skipped', { relevancia, detail: 'sin aporte propio (sin fuentes extra con link)' });
+    return 'skipped';
+  }
+
   const category = rewrite.category in CATEGORIES ? rewrite.category : FALLBACK_CATEGORY;
+  const publishNow = autopublish();
   try {
     const { post, cover } = await createPost({
       title: rewrite.title,
       content: rewrite.content.trimEnd() + AI_DISCLOSURE,
       excerpt: rewrite.excerpt,
       domain: DOMAIN,
-      status: AUTOPUBLISH ? 'publish' : 'draft',
+      status: publishNow ? 'publish' : 'draft',
       categories: [category],
     });
     console.log(
-      `[ingest] ${AUTOPUBLISH ? 'Publicada' : 'Borrador para revisar'} (relevancia ${relevancia}): post ${post.id}`
+      `[ingest] ${publishNow ? 'Publicada' : 'Borrador para revisar'} (relevancia ${relevancia}): post ${post.id}`
     );
-    await finish('published', { relevancia, postId: post.id, detail: `portada: ${cover}`.slice(0, 500) });
+    await finish('published', {
+      relevancia,
+      postId: post.id,
+      detail: `aporte: ${rewrite.aporte} | fuentes extra: ${extraSources.length} | portada: ${cover}`.slice(0, 500),
+    });
     return 'published';
   } catch (error) {
     console.error('[ingest] No se pudo publicar:', errorMessage(error));
@@ -296,7 +390,7 @@ export async function runIngest(): Promise<IngestSummary> {
   if (!apiKey) throw new Error('Falta ANTHROPIC_API_KEY');
 
   // Sin reintentos del SDK: la próxima corrida es el reintento, y así el tiempo no se va en esperas.
-  const client = new Anthropic({ apiKey, timeout: 100_000, maxRetries: 0 });
+  const client = new Anthropic({ apiKey, timeout: CLAUDE_TIMEOUT_MS, maxRetries: 0 });
   const summary: IngestSummary = { published: 0, skipped: 0, errors: 0, retried: 0, pending: 0, feedErrors: [] };
 
   // Barato e idempotente: después de la primera corrida no encuentra nada para cambiar.
@@ -307,6 +401,15 @@ export async function runIngest(): Promise<IngestSummary> {
   } catch (error) {
     summary.authorFix = { error: errorMessage(error) };
     console.error('[ingest] Corrección de autoría falló:', errorMessage(error));
+  }
+
+  // Reporte diario con datos propios: no depende de los feeds ni de Claude.
+  try {
+    summary.dolarCripto = await publishDolarCriptoReport();
+    console.log('[ingest] Dólar cripto:', JSON.stringify(summary.dolarCripto));
+  } catch (error) {
+    summary.dolarCripto = { error: errorMessage(error) };
+    console.error('[ingest] Dólar cripto falló:', errorMessage(error));
   }
 
   const items = await readFeeds(summary.feedErrors);
@@ -327,13 +430,20 @@ export async function runIngest(): Promise<IngestSummary> {
 
   console.log(`[ingest] ${items.length} notas en los feeds, ${queue.length} nuevas`);
 
+  let today = await createdToday();
   for (const [index, item] of Array.from(queue.entries())) {
+    if (today >= DAILY_CAP) {
+      console.log(`[ingest] Tope diario de ${DAILY_CAP} notas alcanzado`);
+      summary.pending = queue.length - index;
+      break;
+    }
     if (Date.now() - startedAt > START_BUDGET_MS) {
       summary.pending = queue.length - index;
       break;
     }
     const outcome = await ingestItem(client, item);
     if (outcome !== 'taken') summary[outcome]++;
+    if (outcome === 'published') today++;
   }
 
   console.log('[ingest] Fin:', JSON.stringify(summary));
