@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Section, Container, Prose } from "@/components/craft";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
-import { CnvNotice, QuotesTable, RelatedLinks, StatCards } from "@/components/live-quotes";
+import { CnvNotice, QuotesByKind, RelatedLinks, StatCards } from "@/components/live-quotes";
 import { arDate, arTime, fetchDollars, fetchQuotes, pct, pesos, summarize } from "@/lib/criptoya";
 import {
   absoluteUrl,
@@ -77,10 +77,12 @@ export default async function DolarCriptoPage() {
   const now = new Date();
   const hasData = quotes.length >= 3;
   const s = hasData ? summarize(quotes) : null;
+  // Las cotizaciones vienen ordenadas de más barata a más cara.
+  const bestWallet = quotes.find((q) => q.kind === "billetera");
 
   const cards = s
     ? [
-        { label: "Dólar cripto (promedio)", value: pesos(s.avgBuy), note: `${quotes.length} exchanges` },
+        { label: "Dólar cripto (promedio)", value: pesos(s.avgBuy), note: `${quotes.length} plataformas` },
         ...(dollars.mep
           ? [{ label: "Dólar MEP", value: pesos(dollars.mep), note: `cripto ${s.avgBuy >= dollars.mep ? "+" : ""}${pct((s.avgBuy / dollars.mep - 1) * 100)}` }]
           : []),
@@ -95,7 +97,7 @@ export default async function DolarCriptoPage() {
         data={webPageSchema({
           url,
           headline: "Dólar cripto hoy en Argentina",
-          description: "Precio del USDT en pesos en los exchanges argentinos, actualizado cada pocos minutos.",
+          description: "Precio del USDT en pesos en los exchanges y billeteras argentinas, actualizado cada pocos minutos.",
         })}
         id="ld-webpage"
       />
@@ -121,10 +123,16 @@ export default async function DolarCriptoPage() {
           {s ? (
             <p className="lead">
               El USDT se compra hoy a un promedio de <strong>{pesos(s.avgBuy)}</strong> en{" "}
-              {quotes.length} exchanges argentinos. El más barato para comprar es{" "}
+              {quotes.length} exchanges y billeteras argentinas. El más barato para comprar es{" "}
               <strong>{s.cheapest.exchange}</strong> ({pesos(s.cheapest.buy)}) y el que más paga al
               vender es <strong>{s.bestSell.exchange}</strong> ({pesos(s.bestSell.sell)}). Entre el más
               barato y el más caro hay {pct(s.gap)} de diferencia.
+              {bestWallet && (
+                <>
+                  {" "}Entre las billeteras, la más barata para comprar es{" "}
+                  <strong>{bestWallet.exchange}</strong> ({pesos(bestWallet.buy)}).
+                </>
+              )}
             </p>
           ) : (
             <p className="lead">
@@ -138,7 +146,7 @@ export default async function DolarCriptoPage() {
         </Prose>
 
         {s && <StatCards items={cards} />}
-        {hasData && <QuotesTable quotes={quotes} unit="USDT" />}
+        {hasData && <QuotesByKind quotes={quotes} unit="USDT" />}
 
         <Prose>
           <CnvNotice />

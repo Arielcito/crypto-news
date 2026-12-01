@@ -7,6 +7,7 @@
 export interface Quote {
   /** Id de CriptoYa, por ejemplo `belo`. */
   id: string;
+  kind: QuoteKind;
   exchange: string;
   /** Pesos que pagás por 1 unidad, con comisiones. */
   buy: number;
@@ -24,33 +25,68 @@ export interface Dollars {
 
 const TIMEOUT_MS = 15_000;
 
-export const EXCHANGE_NAMES: Record<string, string> = {
-  belo: 'Belo',
-  lemoncash: 'Lemon',
-  ripio: 'Ripio',
-  ripioexchange: 'Ripio Trade',
-  buenbit: 'Buenbit',
-  binancep2p: 'Binance P2P',
-  binance: 'Binance',
-  bybitp2p: 'Bybit P2P',
-  bybit: 'Bybit',
-  fiwind: 'Fiwind',
-  satoshitango: 'SatoshiTango',
-  letsbit: 'Letsbit',
-  decrypto: 'Decrypto',
-  tiendacrypto: 'TiendaCrypto',
-  cocoscrypto: 'Cocos Crypto',
-  bitsoalpha: 'Bitso Alpha',
-  bitso: 'Bitso',
-  cryptomktpro: 'CryptoMKT',
-  universalcoins: 'Universal Coins',
-  vibrant: 'Vibrant',
-  okexp2p: 'OKX P2P',
-  eluter: 'Eluter',
-  pluscrypto: 'Plus Crypto',
-  wallbit: 'Wallbit',
-  saldo: 'Saldo',
+export type QuoteKind = 'billetera' | 'exchange' | 'p2p';
+
+/** Nombre visible y tipo de cada plataforma de CriptoYa. Las que no estén acá se muestran con su id. */
+export const PLATFORMS: Record<string, { name: string; kind: QuoteKind }> = {
+  // Billeteras y apps: se compra y vende desde el celular, sin libro de órdenes.
+  belo: { name: 'Belo', kind: 'billetera' },
+  lemoncash: { name: 'Lemon', kind: 'billetera' },
+  ripio: { name: 'Ripio', kind: 'billetera' },
+  buenbit: { name: 'Buenbit', kind: 'billetera' },
+  fiwind: { name: 'Fiwind', kind: 'billetera' },
+  cocoscrypto: { name: 'Cocos Crypto', kind: 'billetera' },
+  saldo: { name: 'Saldo', kind: 'billetera' },
+  vitawallet: { name: 'Vita Wallet', kind: 'billetera' },
+  astropay: { name: 'AstroPay', kind: 'billetera' },
+  takenos: { name: 'Takenos', kind: 'billetera' },
+  wallbit: { name: 'Wallbit', kind: 'billetera' },
+  peanut: { name: 'Peanut', kind: 'billetera' },
+  nexo: { name: 'Nexo', kind: 'billetera' },
+  universalcoins: { name: 'Universal Coins', kind: 'billetera' },
+  tiendacrypto: { name: 'TiendaCrypto', kind: 'billetera' },
+  satoshitango: { name: 'SatoshiTango', kind: 'billetera' },
+  letsbit: { name: 'Letsbit', kind: 'billetera' },
+  // Exchanges: libro de órdenes, comisión de trading.
+  binance: { name: 'Binance', kind: 'exchange' },
+  bybit: { name: 'Bybit', kind: 'exchange' },
+  bitso: { name: 'Bitso', kind: 'exchange' },
+  bitsoalpha: { name: 'Bitso Alpha', kind: 'exchange' },
+  ripioexchange: { name: 'Ripio Trade', kind: 'exchange' },
+  cryptomktpro: { name: 'CryptoMKT', kind: 'exchange' },
+  decrypto: { name: 'Decrypto', kind: 'exchange' },
+  mexc: { name: 'MEXC', kind: 'exchange' },
+  okex: { name: 'OKX', kind: 'exchange' },
+  kucoin: { name: 'KuCoin', kind: 'exchange' },
+  // P2P: se opera con otra persona dentro de la plataforma.
+  binancep2p: { name: 'Binance P2P', kind: 'p2p' },
+  bybitp2p: { name: 'Bybit P2P', kind: 'p2p' },
+  okexp2p: { name: 'OKX P2P', kind: 'p2p' },
+  bitgetp2p: { name: 'Bitget P2P', kind: 'p2p' },
+  mexcp2p: { name: 'MEXC P2P', kind: 'p2p' },
+  bingxp2p: { name: 'BingX P2P', kind: 'p2p' },
+  kucoinp2p: { name: 'KuCoin P2P', kind: 'p2p' },
+  huobip2p: { name: 'HTX P2P', kind: 'p2p' },
+  weexp2p: { name: 'WEEX P2P', kind: 'p2p' },
+  eldoradop2p: { name: 'El Dorado P2P', kind: 'p2p' },
+  lemoncashp2p: { name: 'Lemon P2P', kind: 'p2p' },
 };
+
+/** Compatibilidad: nombre visible por id. */
+export const EXCHANGE_NAMES: Record<string, string> = Object.fromEntries(
+  Object.entries(PLATFORMS).map(([id, p]) => [id, p.name])
+);
+
+export const KIND_LABELS: Record<QuoteKind, string> = {
+  billetera: 'Billeteras y apps',
+  exchange: 'Exchanges',
+  p2p: 'P2P',
+};
+
+/** Tipo de una plataforma; las desconocidas con "p2p" en el id son P2P, el resto exchange. */
+export function kindOf(id: string): QuoteKind {
+  return PLATFORMS[id]?.kind ?? (/p2p$/i.test(id) ? 'p2p' : 'exchange');
+}
 
 export const pesos = (n: number, decimals = 2) =>
   `$${n.toLocaleString('es-AR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
@@ -74,7 +110,7 @@ function parseQuotes(data: unknown): Quote[] {
     const buy = Number(v.totalAsk ?? v.ask);
     const sell = Number(v.totalBid ?? v.bid);
     if (!Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell <= 0) continue;
-    quotes.push({ id: key, exchange: EXCHANGE_NAMES[key] ?? key, buy, sell });
+    quotes.push({ id: key, kind: kindOf(key), exchange: PLATFORMS[key]?.name ?? key, buy, sell });
   }
   if (quotes.length === 0) return quotes;
   // Descarta compras o ventas a más de 8% de la mediana: suelen ser errores del origen

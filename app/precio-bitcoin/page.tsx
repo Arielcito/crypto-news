@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Section, Container, Prose } from "@/components/craft";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
-import { CnvNotice, QuotesTable, RelatedLinks, StatCards } from "@/components/live-quotes";
+import { CnvNotice, QuotesByKind, RelatedLinks, StatCards } from "@/components/live-quotes";
 import { arDate, arTime, fetchQuotes, pct, pesos, summarize } from "@/lib/criptoya";
 import {
   absoluteUrl,
@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const identity = getSiteIdentity();
   const title = "Precio de bitcoin hoy en pesos argentinos, exchange por exchange";
   const description =
-    "Cuánto vale bitcoin hoy en pesos en los exchanges argentinos: precio de compra y venta con comisiones en Belo, Lemon, Ripio, Binance y más, y su valor en dólares.";
+    "Cuánto vale bitcoin hoy en pesos en los exchanges y billeteras argentinas: precio de compra y venta con comisiones en Belo, Lemon, Ripio, Binance y más, y su valor en dólares.";
   return {
     title,
     description,
@@ -72,12 +72,14 @@ export default async function PrecioBitcoinPage() {
   const now = new Date();
   const hasData = quotes.length >= 3;
   const s = hasData ? summarize(quotes) : null;
+  // Las cotizaciones vienen ordenadas de más barata a más cara.
+  const bestWallet = quotes.find((q) => q.kind === "billetera");
 
   const usdtAvg = usdt.length >= 3 ? summarize(usdt).avgBuy : null;
   const usd = (n: number) => `US$${Math.round(n).toLocaleString("es-AR")}`;
   const cards = s
     ? [
-        { label: "Bitcoin (promedio)", value: pesos(s.avgBuy, 0), note: `${quotes.length} exchanges` },
+        { label: "Bitcoin (promedio)", value: pesos(s.avgBuy, 0), note: `${quotes.length} plataformas` },
         ...(usdtAvg ? [{ label: "En dólares cripto", value: usd(s.avgBuy / usdtAvg), note: "precio en pesos ÷ USDT" }] : []),
         { label: "Más barato", value: pesos(s.cheapest.buy, 0), note: s.cheapest.exchange },
         { label: "Mejor venta", value: pesos(s.bestSell.sell, 0), note: s.bestSell.exchange },
@@ -90,7 +92,7 @@ export default async function PrecioBitcoinPage() {
         data={webPageSchema({
           url,
           headline: "Precio de bitcoin hoy en pesos",
-          description: "Precio de bitcoin en pesos en los exchanges argentinos, actualizado cada pocos minutos.",
+          description: "Precio de bitcoin en pesos en los exchanges y billeteras argentinas, actualizado cada pocos minutos.",
         })}
         id="ld-webpage"
       />
@@ -116,10 +118,16 @@ export default async function PrecioBitcoinPage() {
           {s ? (
             <p className="lead">
               Un bitcoin cuesta hoy en promedio <strong>{pesos(s.avgBuy, 0)}</strong> en{" "}
-              {quotes.length} exchanges argentinos. El más barato para comprar es{" "}
+              {quotes.length} exchanges y billeteras argentinas. El más barato para comprar es{" "}
               <strong>{s.cheapest.exchange}</strong> ({pesos(s.cheapest.buy, 0)}) y el que más paga
               al vender es <strong>{s.bestSell.exchange}</strong> ({pesos(s.bestSell.sell, 0)}). Entre
               el más barato y el más caro hay {pct(s.gap)} de diferencia.
+              {bestWallet && (
+                <>
+                  {" "}Entre las billeteras, la más barata para comprar es{" "}
+                  <strong>{bestWallet.exchange}</strong> ({pesos(bestWallet.buy, 0)}).
+                </>
+              )}
             </p>
           ) : (
             <p className="lead">
@@ -133,7 +141,7 @@ export default async function PrecioBitcoinPage() {
         </Prose>
 
         {s && <StatCards items={cards} />}
-        {hasData && <QuotesTable quotes={quotes} unit="BTC" />}
+        {hasData && <QuotesByKind quotes={quotes} unit="BTC" />}
 
         <Prose>
           <CnvNotice />

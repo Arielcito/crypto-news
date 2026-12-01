@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { createPost } from '@/lib/services/create-post';
+import { PLATFORMS } from '@/lib/criptoya';
 
 /**
  * Reporte diario "Dólar cripto hoy": cotización del USDT en pesos en los
@@ -25,33 +26,7 @@ interface Quote {
   sell: number;
 }
 
-const EXCHANGE_NAMES: Record<string, string> = {
-  belo: 'Belo',
-  lemoncash: 'Lemon',
-  ripio: 'Ripio',
-  ripioexchange: 'Ripio Trade',
-  buenbit: 'Buenbit',
-  binancep2p: 'Binance P2P',
-  binance: 'Binance',
-  bybitp2p: 'Bybit P2P',
-  bybit: 'Bybit',
-  fiwind: 'Fiwind',
-  satoshitango: 'SatoshiTango',
-  letsbit: 'Letsbit',
-  decrypto: 'Decrypto',
-  tiendacrypto: 'TiendaCrypto',
-  cocoscrypto: 'Cocos Crypto',
-  bitsoalpha: 'Bitso Alpha',
-  bitso: 'Bitso',
-  cryptomktpro: 'CryptoMKT',
-  universalcoins: 'Universal Coins',
-  vibrant: 'Vibrant',
-  okexp2p: 'OKX P2P',
-  eluter: 'Eluter',
-  pluscrypto: 'Plus Crypto',
-  wallbit: 'Wallbit',
-  saldo: 'Saldo',
-};
+// Nombres visibles: ver PLATFORMS en lib/criptoya.ts.
 
 const pesos = (n: number) =>
   `$${n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -72,7 +47,7 @@ function parseQuotes(data: unknown): Quote[] {
     const buy = Number(v.totalAsk ?? v.ask);
     const sell = Number(v.totalBid ?? v.bid);
     if (!Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell <= 0) continue;
-    quotes.push({ exchange: EXCHANGE_NAMES[key] ?? key, buy, sell });
+    quotes.push({ exchange: PLATFORMS[key]?.name ?? key, buy, sell });
   }
   // Descarta compras o ventas a más de 8% de la mediana: suelen ser errores o mercados sin liquidez.
   const median = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];

@@ -1,6 +1,34 @@
 import Link from "next/link";
-import type { Quote } from "@/lib/criptoya";
-import { pesos, pct } from "@/lib/criptoya";
+import type { Quote, QuoteKind } from "@/lib/criptoya";
+import { KIND_LABELS, pesos, pct } from "@/lib/criptoya";
+
+const KIND_HELP: Record<QuoteKind, string> = {
+  billetera: "Apps y billeteras donde comprás y vendés al instante desde el celular.",
+  exchange: "Plataformas con libro de órdenes: suelen tener mejor precio, pero hay que operar en el mercado.",
+  p2p: "Operás con otra persona dentro de la plataforma. Precio competitivo, pero depende de la contraparte.",
+};
+
+/** Una tabla por tipo de plataforma: billeteras, exchanges y P2P. */
+export function QuotesByKind({ quotes, unit }: { quotes: Quote[]; unit: string }) {
+  const kinds: QuoteKind[] = ["billetera", "exchange", "p2p"];
+  return (
+    <div className="space-y-8">
+      {kinds.map((kind) => {
+        const group = quotes.filter((q) => q.kind === kind);
+        if (group.length === 0) return null;
+        return (
+          <section key={kind} className="space-y-3">
+            <div>
+              <h2 className="text-xl font-bold">{KIND_LABELS[kind]}</h2>
+              <p className="text-sm text-muted-foreground">{KIND_HELP[kind]}</p>
+            </div>
+            <QuotesTable quotes={group} unit={unit} />
+          </section>
+        );
+      })}
+    </div>
+  );
+}
 
 /** Tabla de cotizaciones por exchange, de más barato a más caro para comprar. */
 export function QuotesTable({ quotes, unit }: { quotes: Quote[]; unit: string }) {
@@ -10,7 +38,7 @@ export function QuotesTable({ quotes, unit }: { quotes: Quote[]; unit: string })
       <table className="w-full text-sm">
         <thead className="bg-muted/50 text-left">
           <tr>
-            <th className="px-4 py-3 font-semibold">Exchange</th>
+            <th className="px-4 py-3 font-semibold">Plataforma</th>
             <th className="px-4 py-3 text-right font-semibold">Comprás 1 {unit} a</th>
             <th className="px-4 py-3 text-right font-semibold">Vendés 1 {unit} a</th>
             <th className="px-4 py-3 text-right font-semibold">Diferencia</th>
