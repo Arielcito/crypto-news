@@ -42,7 +42,8 @@ const USER_AGENT = 'bitcoinarg.news-ingest/1.0 (+https://www.bitcoinarg.news)';
 const FETCH_TIMEOUT_MS = 15_000;
 const MAX_AGE_MS = 48 * 60 * 60 * 1000;
 /** El mismo corte que usaba el publicador de Make. */
-const MIN_RELEVANCIA = 40;
+// Igual a LOW_VALUE_RELEVANCIA: debajo de 60 la nota no aporta al lector argentino.
+const MIN_RELEVANCIA = 60;
 /**
  * Pasado esto no se arranca otra nota. Una nota tarda hasta ~160 s (Claude 100
  * + portada 45 + avisos) y la función corta a los 300.
@@ -77,7 +78,8 @@ const FALLBACK_CATEGORY = 173;
 const SYSTEM = `Sos el editor de bitcoinarg.news, un medio argentino de noticias sobre Bitcoin y cripto. Recibís una noticia de una fuente externa y la reescribís para el sitio.
 
 Reglas de redacción:
-- Reescribí la noticia con tus palabras. Nunca copies frases textuales de la fuente.
+- Reescribí la noticia con tus palabras. Nunca copies frases textuales de la fuente, salvo declaraciones entre comillas, que van textuales y atribuidas.
+- El aporte propio es lo que justifica la nota: incluí una sección "## Qué significa para Argentina" que explique el impacto concreto para el lector argentino (regulación local, pesos, exchanges que operan en el país, impuestos, acceso). Basala solo en el material recibido y en hechos del contexto argentino que conozcas con certeza. Si el impacto local es nulo, decilo en una oración y bajá la relevancia.
 - title: título propio en español rioplatense, 55-75 caracteres, sin clickbait y sin comillas.
 - content: el cuerpo en Markdown, 350-550 palabras, con 3 a 5 subtítulos de nivel "## ". Agregá contexto para el lector argentino/LATAM cuando aplique. Cerrá con una línea final con este formato exacto: *Fuente: [nombre del medio](URL de la fuente).*
 - excerpt: copete de 140-180 caracteres, una sola oración, sin punto final.
