@@ -82,6 +82,12 @@ export function HeroHeader() {
                   {category.label}
                 </Link>
               ))}
+              <Link
+                href="/dolar-cripto"
+                className="text-xs sm:text-sm font-bold text-primary hover:underline whitespace-nowrap text-center"
+              >
+                Dólar cripto
+              </Link>
             </div>
           </div>
         </div>
