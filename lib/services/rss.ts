@@ -13,6 +13,8 @@ export interface FeedItem {
   description: string;
   /** Nota completa en texto plano, si el feed la trae (`content:encoded`). */
   content: string | null;
+  /** Categorías y etiquetas del feed (`<category>`). Sirven para detectar notas patrocinadas. */
+  categories?: string[];
 }
 
 const NAMED_ENTITIES: Record<string, string> = {
@@ -81,6 +83,9 @@ export function parseFeed(xml: string): FeedItem[] {
       pubDate: readDate(raw, 'pubDate'),
       description: htmlToText(readTag(raw, 'description') ?? ''),
       content: encoded ? htmlToText(encoded) : null,
+      categories: Array.from(raw.matchAll(/<category\b[^>]*>([\s\S]*?)<\/category>/gi), m =>
+        decodeEntities(m[1].replace(/^<!\[CDATA\[|\]\]>$/g, '')).trim()
+      ).filter(Boolean),
     });
   }
   return items;

@@ -17,6 +17,7 @@ import {
   type FixIngestedAuthorsResult,
 } from '@/lib/services/fix-ingested-authors';
 import { prisma } from '@/lib/prisma';
+import { sponsoredReason, unpublishSponsoredPosts, type SponsoredSweepResult } from '@/lib/services/sponsored';
 import { NATIONAL_SOURCES, allLinks, nationalItems } from '@/lib/services/national-sources';
 import { publishDolarCriptoReport, type DolarCriptoResult } from '@/lib/services/dolar-cripto-report';
 import { createPost } from '@/lib/services/create-post';
@@ -137,6 +138,7 @@ Campos:
   20-39: altcoins de nicho (por ejemplo, Monero: 82 likes), precio de corto plazo sin hito, noticias de otros mercados.
   0-19: publicidad, promociones, contenido patrocinado o irrelevante.
   Usá toda la escala.
+- publicidad: true si la nota de origen es publicidad de una empresa y no una noticia: nota patrocinada o paga, comunicado de prensa reproducido tal cual, lanzamiento o promoción de un producto, airdrop, bono, sorteo, código de referido, preventa de un token, "cómo usar" o reseña elogiosa de una plataforma, o texto que invita a registrarse u operar en un servicio. false si es un hecho con interés periodístico aunque involucre a una empresa (hackeo, sanción, resultados, adquisición, regulación, una decisión que afecta a usuarios). Ante la duda entre noticia y promoción, true.
 - aporte: una oración que diga qué dato nuevo, que no estaba en la fuente original, agrega esta nota y de dónde sale. Si no encontraste nada nuevo, dejalo vacío.
 
 `;
@@ -149,6 +151,7 @@ const RewriteSchema = z.object({
   relevancia: z.number().int(),
   repetida: z.boolean(),
   aporte: z.string(),
+  publicidad: z.boolean(),
 });
 
 /** `primary`: viene de una fuente oficial argentina (CNV, BCRA, Boletín Oficial). */
@@ -167,6 +170,8 @@ export interface IngestSummary {
   feedErrors: string[];
   /** Corrección de firma y aviso de IA en notas automáticas viejas (ver fix-ingested-authors). */
   authorFix?: FixIngestedAuthorsResult | { error: string } | null;
+  /** Notas automáticas ya publicadas que eran publicidad ajena y pasaron a borrador. */
+  sponsoredSweep?: SponsoredSweepResult | { error: string };
   /** Reporte diario del dólar cripto (se publica una vez por día, desde las 9). */
   dolarCripto?: DolarCriptoResult | { error: string };
 }
@@ -347,6 +352,14 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
     return 'skipped';
   }
 
+  // Publicidad ajena: se descarta antes de gastar Claude. Promocionar marcas en el sitio tiene costo.
+  const adReason = sponsoredReason({ ...item, text });
+  if (adReason) {
+    console.log(`[ingest] Publicidad ajena, se descarta: ${adReason}`);
+    await finish('skipped', { detail: `publicidad: ${adReason}`.slice(0, 500) });
+    return 'skipped';
+  }
+
   let rewrite: z.infer<typeof RewriteSchema>;
   try {
     const request = {
@@ -394,6 +407,11 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
   const { relevancia } = rewrite;
   // ponytail: la repetida se detecta después de pagar la reescritura. Si pesa en la factura,
   // un chequeo previo con Haiku solo contra los títulos.
+  if (rewrite.publicidad) {
+    console.log('[ingest] Claude la marcó como publicidad, no se publica');
+    await finish('skipped', { relevancia, detail: 'publicidad (detectada al leerla)' });
+    return 'skipped';
+  }
   if (rewrite.repetida) {
     console.log('[ingest] Repetida, no se publica');
     await finish('skipped', { relevancia, detail: 'repetida' });
@@ -459,6 +477,14 @@ export async function runIngest(): Promise<IngestSummary> {
   } catch (error) {
     summary.authorFix = { error: errorMessage(error) };
     console.error('[ingest] Corrección de autoría falló:', errorMessage(error));
+  }
+
+  try {
+    summary.sponsoredSweep = await unpublishSponsoredPosts();
+    console.log('[ingest] Barrido de publicidad:', JSON.stringify(summary.sponsoredSweep));
+  } catch (error) {
+    summary.sponsoredSweep = { error: errorMessage(error) };
+    console.error('[ingest] Barrido de publicidad falló:', errorMessage(error));
   }
 
   // Reporte diario con datos propios: no depende de los feeds ni de Claude.
