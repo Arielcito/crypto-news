@@ -176,6 +176,7 @@ export default async function DolarCriptoPage() {
           <h2>Seguí leyendo</h2>
           <RelatedLinks
             links={[
+              { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
               { href: "/precio-bitcoin", label: "Precio de bitcoin hoy en pesos" },
               { href: "/categories/stablecoins", label: "Noticias sobre stablecoins" },
               { href: "/categories/regulacion", label: "Regulación cripto en Argentina" },

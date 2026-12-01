@@ -53,6 +53,16 @@ export function Footer() {
             <Link href="/precio-bitcoin" className="text-muted-foreground hover:text-primary transition-colors">
               Precio de bitcoin en pesos
             </Link>
+            <h5 className="font-medium text-base mt-2">Guías</h5>
+            <Link href="/guias/como-comprar-bitcoin-en-argentina" className="text-muted-foreground hover:text-primary transition-colors">
+              Cómo comprar bitcoin
+            </Link>
+            <Link href="/guias/exchanges-registrados-cnv" className="text-muted-foreground hover:text-primary transition-colors">
+              Exchanges registrados en la CNV
+            </Link>
+            <Link href="/guias/como-declarar-cripto-arca" className="text-muted-foreground hover:text-primary transition-colors">
+              Cómo declarar cripto ante ARCA
+            </Link>
           </nav>
           <div className="flex flex-col gap-4 text-sm">
             <h5 className="font-medium text-base">Social</h5>

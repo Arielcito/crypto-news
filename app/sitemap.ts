@@ -1,3 +1,4 @@
+import { GUIDES } from "@/lib/guides";
 import { lowValueAutomatedPostIds } from "@/lib/services/low-value-posts";
 import { removeAccents } from "@/lib/utils";
 import type { MetadataRoute } from "next";
@@ -118,6 +119,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "hourly",
       priority: 0.9,
     },
+    {
+      url: `${base}/guias`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    ...GUIDES.map((g) => ({
+      url: `${base}/guias/${g.slug}`,
+      lastModified: new Date(`${g.updated}T12:00:00-03:00`),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${base}/about`,
       lastModified: now,
