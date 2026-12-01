@@ -94,10 +94,10 @@ export function CnvNotice() {
     <p className="text-sm text-muted-foreground">
       Antes de operar, verificá si el exchange está registrado como proveedor de servicios de
       activos virtuales (PSAV) ante la{" "}
-      <a href="https://www.argentina.gob.ar/cnv" target="_blank" rel="noopener noreferrer">
+      <a href="https://www.cnv.gov.ar/SitioWeb/ProveedoresServiciosActivosVirtuales/RegistrosPSAV" target="_blank" rel="noopener noreferrer">
         CNV
-      </a>
-      . <em>Esto no es asesoramiento financiero. Investigá por tu cuenta (DYOR).</em> Datos:{" "}
+      </a>{" "}
+      (<Link href="/guias/exchanges-registrados-cnv">cómo verificarlo</Link>). <em>Esto no es asesoramiento financiero. Investigá por tu cuenta (DYOR).</em> Datos:{" "}
       <a href="https://criptoya.com" target="_blank" rel="noopener noreferrer">
         CriptoYa
       </a>

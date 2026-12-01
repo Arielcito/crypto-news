@@ -171,6 +171,8 @@ export default async function PrecioBitcoinPage() {
           <h2>Seguí leyendo</h2>
           <RelatedLinks
             links={[
+              { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina paso a paso" },
+              { href: "/guias/como-declarar-cripto-arca", label: "Cómo declarar cripto ante ARCA" },
               { href: "/dolar-cripto", label: "Dólar cripto hoy: precio del USDT en pesos" },
               { href: "/categories/bitcoin", label: "Noticias sobre Bitcoin" },
               { href: "/categories/regulacion", label: "Regulación cripto en Argentina" },
