@@ -191,6 +191,7 @@ export function AllPostsPaginated({ initialData }: { initialData?: PaginatedPost
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
+                href={page > 2 ? `/noticias?page=${page - 1}` : '/noticias'}
                 onClick={(e) => { e.preventDefault(); prevPage(); }}
                 className={`cursor-pointer select-none transition-opacity duration-200 ${!hasPrevPage ? 'pointer-events-none opacity-40' : 'hover:bg-accent'}`}
               />
@@ -205,6 +206,7 @@ export function AllPostsPaginated({ initialData }: { initialData?: PaginatedPost
                 <PaginationItem key={p}>
                   <PaginationLink
                     isActive={p === page}
+                    href={p > 1 ? `/noticias?page=${p}` : '/noticias'}
                     onClick={(e) => { e.preventDefault(); goToPage(p); }}
                     className="cursor-pointer select-none"
                   >
@@ -216,6 +218,7 @@ export function AllPostsPaginated({ initialData }: { initialData?: PaginatedPost
 
             <PaginationItem>
               <PaginationNext
+                href={`/noticias?page=${Math.min(page + 1, totalPages)}`}
                 onClick={(e) => { e.preventDefault(); nextPage(); }}
                 className={`cursor-pointer select-none transition-opacity duration-200 ${!hasNextPage ? 'pointer-events-none opacity-40' : 'hover:bg-accent'}`}
               />
