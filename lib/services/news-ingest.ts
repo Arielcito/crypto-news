@@ -72,6 +72,11 @@ const WEB_SEARCH_MAX_USES = 4;
  * relevancia es lo que saca al sitio del patrón de contenido a escala.
  */
 const DAILY_CAP = 5;
+/**
+ * Pasado el tope, las fuentes oficiales argentinas (BCRA, CNV, UIF, ARCA, Boletín
+ * Oficial) igual entran hasta este número: son las primicias que más rinden y son pocas.
+ */
+const DAILY_CAP_OFFICIAL = 8;
 /** Menos que esto es un copete, no una nota: Claude tendría que inventar. */
 const MIN_TEXT_CHARS = 600;
 const MAX_TEXT_CHARS = 9000;
@@ -569,10 +574,16 @@ export async function runIngest(): Promise<IngestSummary> {
 
   let today = await createdToday();
   for (const [index, item] of Array.from(queue.entries())) {
-    if (today >= DAILY_CAP) {
-      console.log(`[ingest] Tope diario de ${DAILY_CAP} notas alcanzado`);
+    if (today >= DAILY_CAP_OFFICIAL) {
+      console.log(`[ingest] Tope diario de ${DAILY_CAP_OFFICIAL} notas alcanzado`);
       summary.pending = queue.length - index;
       break;
+    }
+    // Pasado el tope general, solo siguen las fuentes oficiales; el resto queda para mañana
+    // (o sale de la ventana de 48 h sin gastar Claude).
+    if (today >= DAILY_CAP && !item.primary) {
+      summary.pending++;
+      continue;
     }
     if (Date.now() - startedAt > START_BUDGET_MS) {
       summary.pending = queue.length - index;
