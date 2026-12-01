@@ -120,6 +120,14 @@ Paso 2, escribir con la voz de Bitcoin Argentina:
 - Reescribí con tus palabras. Las declaraciones entre comillas van textuales y atribuidas, con link a donde se dijeron.
 - Cada dato que no estaba en el texto de la fuente original lleva un link Markdown a la página donde lo encontraste.
 
+Paso 3, posicionamiento en Google (SEO), sin escribir para robots:
+- Elegí la palabra clave principal: cómo buscaría esta noticia un argentino en Google (por ejemplo "precio bitcoin hoy", "dólar cripto", "Ripio CNV", "impuesto cripto ARCA", "ETF de bitcoin"). Usá el nombre que la gente busca: la empresa, el organismo, la moneda.
+- La palabra clave va al principio del título, en la primera oración del texto y en el copete, de forma natural.
+- Los subtítulos "## " (salvo los dos fijos) responden preguntas que la gente busca sobre el tema: "¿Qué cambia para los usuarios?", "¿Cuánto vale bitcoin en pesos?", "¿Desde cuándo rige?".
+- Usá sinónimos y términos relacionados que un buscador espera ver juntos (por ejemplo bitcoin, BTC, precio, cotización, pesos, dólar).
+- Enlaces internos, solo cuando el tema lo justifica: si hablás del precio de bitcoin en pesos, enlazá [precio de bitcoin hoy](https://bitcoinarg.news/precio-bitcoin); si hablás del dólar cripto, el USDT o las stablecoins en Argentina, enlazá [dólar cripto hoy](https://bitcoinarg.news/dolar-cripto). Como máximo uno de cada uno.
+- Párrafos de 2 a 4 oraciones, para leer rápido en el celular.
+
 Estructura de content (Markdown, 450-700 palabras):
 1. 2 o 3 párrafos con el hecho y los datos, sin subtítulo arriba.
 2. 1 o 2 secciones "## " con desarrollo y contexto.
@@ -136,7 +144,8 @@ Reglas legales, sin excepción:
 
 Campos:
 - title: título propio en español rioplatense, 55-75 caracteres, sin clickbait y sin comillas. Seguí el formato de los posteos que mejor funcionaron: quién + qué hizo + el número ("El bitcoin cayó por debajo de los US$58.000", "El BCRA pidió a billeteras que desalienten las operaciones con USDT y dólar MEP"). Verbos concretos (cayó, superó, pidió, prohibió, aprobó, demandó), nada de preguntas ni de "lo que tenés que saber".
-- excerpt: copete de 140-180 caracteres, una sola oración, sin punto final.
+- excerpt: copete de 140-160 caracteres, una sola oración, sin punto final. Es la descripción que muestra Google: incluí la palabra clave y el dato principal.
+- palabra_clave: la palabra clave principal que elegiste, en minúsculas.
 - category: UN solo id de este listado. ${Object.entries(CATEGORIES)
   .map(([id, name]) => `${id} ${name}`)
   .join(', ')}. Si dudás, usá ${FALLBACK_CATEGORY}.
@@ -163,6 +172,7 @@ const RewriteSchema = z.object({
   repetida: z.boolean(),
   aporte: z.string(),
   publicidad: z.boolean(),
+  palabra_clave: z.string(),
 });
 
 /** `primary`: viene de una fuente oficial argentina (CNV, BCRA, Boletín Oficial). */
@@ -481,7 +491,7 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
     await finish('published', {
       relevancia,
       postId: post.id,
-      detail: `aporte: ${rewrite.aporte} | fuentes extra: ${extraSources.length} | portada: ${cover}`.slice(0, 500),
+      detail: `clave: ${rewrite.palabra_clave} | aporte: ${rewrite.aporte} | fuentes extra: ${extraSources.length} | portada: ${cover}`.slice(0, 500),
     });
     return 'published';
   } catch (error) {

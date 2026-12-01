@@ -1,6 +1,8 @@
 import { prisma } from '@/lib/prisma';
 
 const DOMAIN = 'bitcoinarg.news';
+/** Firma por defecto anterior (hasta el 27/11/2026). */
+const LEGACY_DEFAULT_AUTHOR_SLUG = 'franco-villabona';
 const REDACCION_SLUG = 'redaccion-bitcoinarg';
 const DISCLOSURE_MARK = 'con asistencia de inteligencia artificial';
 const DISCLOSURE =
@@ -56,6 +58,23 @@ export async function fixIngestedAuthors({ dryRun = false } = {}): Promise<FixIn
         },
       });
       updated++;
+    }
+  }
+
+  // Notas viejas (de antes de la ingesta, por ejemplo de Make) firmadas por el autor
+  // que era la firma por defecto: el dueño del sitio confirmó (1/12/2026) que pasan a
+  // la Redacción. Las de otros autores no se tocan.
+  if (!dryRun) {
+    const legacy = await prisma.author.findFirst({
+      where: { slug: LEGACY_DEFAULT_AUTHOR_SLUG, domain: DOMAIN },
+      select: { id: true },
+    });
+    if (legacy) {
+      const moved = await prisma.post.updateMany({
+        where: { domain: DOMAIN, authorRefId: legacy.id },
+        data: { authorRefId: redaccion.id },
+      });
+      updated += moved.count;
     }
   }
 
