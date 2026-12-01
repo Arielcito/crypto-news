@@ -122,13 +122,20 @@ Reglas legales, sin excepción:
 - No inventes datos, cifras ni declaraciones: todo sale del material recibido o de lo que encontraste con su link.
 
 Campos:
-- title: título propio en español rioplatense, 55-75 caracteres, con el dato o el hecho principal, sin clickbait y sin comillas.
+- title: título propio en español rioplatense, 55-75 caracteres, sin clickbait y sin comillas. Seguí el formato de los posteos que mejor funcionaron: quién + qué hizo + el número ("El bitcoin cayó por debajo de los US$58.000", "El BCRA pidió a billeteras que desalienten las operaciones con USDT y dólar MEP"). Verbos concretos (cayó, superó, pidió, prohibió, aprobó, demandó), nada de preguntas ni de "lo que tenés que saber".
 - excerpt: copete de 140-180 caracteres, una sola oración, sin punto final.
 - category: UN solo id de este listado. ${Object.entries(CATEGORIES)
   .map(([id, name]) => `${id} ${name}`)
   .join(', ')}. Si dudás, usá ${FALLBACK_CATEGORY}.
 - repetida: true si la noticia es la misma historia que alguna de las "Notas ya publicadas en el sitio" (misma empresa, persona o hecho), aunque venga de otro medio, con otro ángulo u otro dato del mismo anuncio. false si es un hecho distinto, o un hecho nuevo que cambia la historia (por ejemplo, se confirma lo que antes era un rumor).
-- relevancia: entero de 0 a 100 según esta escala. 80-100: impacta directo al lector argentino (regulación o impuestos en Argentina, pesos y stablecoins en el país, exchanges locales, adopción local). 60-79: noticia global de peso que mueve al mercado (ETF, Fed, halving, movimientos fuertes de BTC o ETH, hackeos grandes, regulación de EE.UU. o la UE). 40-59: industria cripto de interés medio, sin impacto local claro. 20-39: altcoins menores, precio de corto plazo, noticias de otros mercados. 0-19: publicidad, promociones, contenido patrocinado o irrelevante. Usá toda la escala: si la noticia es global y relevante, ponele 60 o más. En Instagram, las noticias argentinas generan entre 2 y 8 veces más interacción que las globales: priorizalas.
+- relevancia: entero de 0 a 100. Está calibrada con lo que más interacción tuvo en @bitcoin_argentina (26 posteos de noviembre de 2026):
+  85-100: Argentina + dólar, USDT o pesos: medidas o presiones del BCRA, la CNV o ARCA sobre cripto, brecha USDT/MEP, billeteras y exchanges locales. Es lo que más comentarios genera, por lejos (el BCRA y el USDT: 513 likes y 60 comentarios).
+  70-84: movimientos fuertes de Bitcoin que cruzan un número redondo ("cayó por debajo de US$58.000", "superó los US$64.000"), y gobiernos o grandes instituciones que adoptan o atacan a Bitcoin (reservas estratégicas, Wall Street, Tether, demandas del Departamento de Justicia). Rondan 200 a 460 likes.
+  60-69: noticia global de peso con dato concreto, sin impacto local directo.
+  40-59: flujos de ETF, datos de mercado sin movimiento de precio, industria de interés medio. Rinden poco (el récord de salidas de ETF: 66 likes).
+  20-39: altcoins de nicho (por ejemplo, Monero: 82 likes), precio de corto plazo sin hito, noticias de otros mercados.
+  0-19: publicidad, promociones, contenido patrocinado o irrelevante.
+  Usá toda la escala.
 - aporte: una oración que diga qué dato nuevo, que no estaba en la fuente original, agrega esta nota y de dónde sale. Si no encontraste nada nuevo, dejalo vacío.
 
 `;
