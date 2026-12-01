@@ -49,6 +49,25 @@ export async function middleware(request: NextRequest) {
   const origin = request.headers.get('origin') || '';
   const { pathname } = request.nextUrl;
 
+  // URLs viejas con mayúsculas (por ejemplo /Adopci%C3%B3n/...): 301 a la versión en
+  // minúsculas, que es la canónica. Así Google junta las señales en una sola URL.
+  // Se compara decodificado: %C3%B3 y %c3%b3 son la misma letra y no ameritan redirect.
+  let decodedPath = pathname;
+  try {
+    decodedPath = decodeURIComponent(pathname);
+  } catch {
+    // Un % suelto: se deja tal cual.
+  }
+  if (
+    decodedPath !== decodedPath.toLowerCase() &&
+    !/^\/(api|_next|admin|reporte)(\/|$)/.test(pathname) &&
+    !/\.[a-z0-9]{2,5}$/i.test(pathname)
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = encodeURI(decodedPath.toLowerCase());
+    return NextResponse.redirect(url, 301);
+  }
+
   if (pathname.startsWith('/admin') && !publicAdminPaths.includes(pathname)) {
     const cookie = request.cookies.get(sessionOptions.cookieName)?.value;
     let session: AdminSessionData | null = null;
