@@ -13,6 +13,7 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { TableOfContents } from "@/components/table-of-contents";
 import { JsonLd } from "@/components/json-ld";
 import { AuthorBio } from "@/components/author-bio";
+import { seoOverrideFor } from "@/lib/services/seo-agent";
 import {
   getPostBySlugServer,
   getRecentPostsForRecommendations,
@@ -79,18 +80,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const publishedTime = new Date(post.date).toISOString();
   // Notas automáticas de relevancia baja: siguen online pero no se indexan.
   const lowValue = await isLowValueAutomatedPost(post.id).catch(() => false);
+  // Título y descripción para Google que dejó el agente SEO (el título visible no cambia).
+  const seo = await seoOverrideFor(post.id).catch(() => null);
+  const seoTitle = seo?.title || post.title;
+  const seoDescription = seo?.description || description;
 
   return {
-    title: post.title,
-    description,
+    title: seoTitle,
+    description: seoDescription,
     alternates: { canonical: path },
     ...(lowValue && { robots: { index: false, follow: true } }),
     authors: post.authorRef ? [{ name: post.authorRef.name }] : undefined,
     openGraph: {
       type: "article",
       url,
-      title: post.title,
-      description,
+      title: seoTitle,
+      description: seoDescription,
       siteName: identity.name,
       locale: identity.locale,
       images: [{ url: image, alt: post.title }],
