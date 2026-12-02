@@ -95,11 +95,12 @@ const MODEL = 'claude-sonnet-5-5';
  * Por defecto la ingesta deja BORRADORES para que alguien los revise, edite y
  * publique desde el admin (al publicar salen los avisos a redes). Publicar solo,
  * cada hora y sin revisión es el patrón que Google trata como contenido a escala.
- * Desde el 8/12/2026 (o `INGEST_AUTOPUBLISH_FROM`) publica sola, porque la nota
+ * Desde el 2/12/2026 14:30 AR (o `INGEST_AUTOPUBLISH_FROM`) publica sola, a pedido del
+ * dueño del sitio, porque la nota
  * pasa el control de calidad de abajo (aporte propio con links) y hay tope diario.
  * `INGEST_AUTOPUBLISH=true|false` fuerza un modo.
  */
-const AUTOPUBLISH_FROM = Date.parse(process.env.INGEST_AUTOPUBLISH_FROM ?? '2026-12-08T03:00:00Z');
+const AUTOPUBLISH_FROM = Date.parse(process.env.INGEST_AUTOPUBLISH_FROM ?? '2026-12-02T17:30:00Z');
 const autopublish = () =>
   process.env.INGEST_AUTOPUBLISH === 'true' ||
   (process.env.INGEST_AUTOPUBLISH !== 'false' && Date.now() >= AUTOPUBLISH_FROM);
