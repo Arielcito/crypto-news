@@ -9,7 +9,7 @@ import { absoluteUrl, breadcrumbSchema, getSiteIdentity, webPageSchema } from "@
 
 const TITLE = "Guías de bitcoin y cripto para Argentina";
 const DESCRIPTION =
-  "Guías prácticas para operar cripto en Argentina: cómo comprar bitcoin, cómo verificar exchanges registrados en la CNV y cómo declarar criptomonedas ante ARCA.";
+  "Guías prácticas para operar cripto en Argentina: cómo comprar bitcoin y USDT, cómo verificar exchanges registrados en la CNV y cómo declarar criptomonedas ante ARCA.";
 
 export function generateMetadata(): Metadata {
   const identity = getSiteIdentity();

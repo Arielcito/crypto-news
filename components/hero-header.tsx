@@ -95,6 +95,7 @@ export function HeroHeader() {
                   label: category.label,
                 })),
                 { href: '/dolar-cripto', label: 'Dólar cripto' },
+                { href: '/guias', label: 'Guías' },
               ].map((item) => (
                 <Link
                   key={item.href}
