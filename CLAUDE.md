@@ -21,13 +21,11 @@ ANALYZE=true npm run build  # Bundle analysis
 
 ### Multi-Domain News Platform
 
-Single Next.js 14 (App Router) codebase serving three crypto news sites:
+Single Next.js 14 (App Router) codebase for one crypto news site (the multi-domain plumbing remains, but only bitcoinarg.news is live; tendenciascripto.com and ultimahoracripto.com were retired in Dec 2026):
 
 | Domain | Focus | Primary Color |
 |---|---|---|
 | `bitcoinarg.news` | Argentina/LATAM Bitcoin | #F7931A (orange) |
-| `tendenciascripto.com` | Blockchain/DeFi/Web3 analysis | #2979FF (electric blue) |
-| `ultimahoracripto.com` | Breaking crypto news | #D32F2F (red) |
 
 Localhost defaults to bitcoinarg.news colors in development.
 
@@ -41,7 +39,7 @@ Request → middleware.ts (detect domain from host/origin headers, set CORS, inj
        → lib/theme-provider.tsx (applies --primary/--secondary/--tertiary CSS variables)
 ```
 
-Key: `useDomain()` returns `{ domain, setDomain, colors, site, isBitcoinArg, isTendenciasCrypto, isUltimaHoraCrypto }`. Use this hook in any component that needs domain context.
+Key: `useDomain()` returns `{ domain, setDomain, colors, site, isBitcoinArg }`. Use this hook in any component that needs domain context.
 
 ### Database (Prisma + PostgreSQL)
 
@@ -98,8 +96,6 @@ Footer and TelegramChannel are lazy-loaded via `next/dynamic`.
 
 Google Analytics 4 per domain (`lib/use-analytics.ts`):
 - `NEXT_PUBLIC_GA_ID_BITCOINARG`
-- `NEXT_PUBLIC_GA_ID_TENDENCIAS`
-- `NEXT_PUBLIC_GA_ID_ULTIMAHORA`
 
 Only active in production. Component: `components/analytics.tsx` uses `@next/third-parties`.
 
@@ -112,8 +108,6 @@ NEXT_PUBLIC_DOMAIN                # Domain override (also falls back to VERCEL_U
 WORDPRESS_USERNAME                # Basic auth for write API routes
 WORDPRESS_PASSWORD                # Basic auth for write API routes
 NEXT_PUBLIC_GA_ID_BITCOINARG      # GA4 measurement ID
-NEXT_PUBLIC_GA_ID_TENDENCIAS      # GA4 measurement ID
-NEXT_PUBLIC_GA_ID_ULTIMAHORA      # GA4 measurement ID
 ```
 
 ## Development Guidelines
