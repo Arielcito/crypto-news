@@ -19,6 +19,15 @@ import {
 // Se cachea y se regenera cada 300 s (antes se armaba en cada visita).
 export const revalidate = 300;
 
+/**
+ * Lista vacía a propósito: no se arma nada en el build, pero con esto Next
+ * cachea cada página la primera vez que alguien la pide (ISR) en vez de
+ * armarla en cada visita.
+ */
+export async function generateStaticParams() {
+  return [];
+}
+
 const POSTS_PER_PAGE = 30;
 
 /** "Regulación", "regulacion" y "regulaci%C3%B3n" son la misma categoría. */
