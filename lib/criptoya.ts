@@ -20,6 +20,7 @@ export interface Dollars {
   blue: number | null;
   mep: number | null;
   ccl: number | null;
+  tarjeta: number | null;
   cripto: number | null;
 }
 
@@ -48,13 +49,17 @@ export const PLATFORMS: Record<string, { name: string; kind: QuoteKind }> = {
   satoshitango: { name: 'SatoshiTango', kind: 'billetera' },
   letsbit: { name: 'Letsbit', kind: 'billetera' },
   arq: { name: 'ARQ', kind: 'billetera' },
+  dolarapp: { name: 'ARQ', kind: 'billetera' },
+  vibrant: { name: 'Vibrant', kind: 'billetera' },
+  airtm: { name: 'Airtm', kind: 'billetera' },
   // Exchanges: libro de órdenes, comisión de trading.
   binance: { name: 'Binance', kind: 'exchange' },
   bybit: { name: 'Bybit', kind: 'exchange' },
   bitso: { name: 'Bitso', kind: 'exchange' },
   bitsoalpha: { name: 'Bitso Alpha', kind: 'exchange' },
   ripioexchange: { name: 'Ripio Trade', kind: 'exchange' },
-  cryptomktpro: { name: 'CryptoMKT', kind: 'exchange' },
+  cryptomktpro: { name: 'CryptoMKT Pro', kind: 'exchange' },
+  cryptomkt: { name: 'CryptoMKT', kind: 'exchange' },
   decrypto: { name: 'Decrypto', kind: 'exchange' },
   mexc: { name: 'MEXC', kind: 'exchange' },
   okex: { name: 'OKX', kind: 'exchange' },
@@ -71,6 +76,7 @@ export const PLATFORMS: Record<string, { name: string; kind: QuoteKind }> = {
   weexp2p: { name: 'WEEX P2P', kind: 'p2p' },
   eldoradop2p: { name: 'El Dorado P2P', kind: 'p2p' },
   lemoncashp2p: { name: 'Lemon P2P', kind: 'p2p' },
+  p2pme: { name: 'P2P.me', kind: 'p2p' },
 };
 
 /** Compatibilidad: nombre visible por id. */
@@ -145,6 +151,7 @@ function parseDollars(d: unknown): Dollars {
     blue: num(at(d, 'blue', 'ask') ?? at(d, 'blue', 'price')),
     mep: num(at(d, 'mep', 'al30', 'ci', 'price') ?? at(d, 'mep', 'al30', '24hs', 'price')),
     ccl: num(at(d, 'ccl', 'al30', 'ci', 'price') ?? at(d, 'ccl', 'al30', '24hs', 'price')),
+    tarjeta: num(at(d, 'tarjeta', 'price')),
     cripto: num(at(d, 'cripto', 'usdt', 'ask') ?? at(d, 'cripto', 'usdt', 'price')),
   };
 }
@@ -178,7 +185,8 @@ export async function fetchUsdcQuotes(volume: number, revalidateSeconds?: number
     fetchQuotes('usdc', volume, revalidateSeconds).catch(() => [] as Quote[]),
     fetchArqQuote(revalidateSeconds),
   ]);
-  const merged = quotes.filter(q => q.id !== 'arq');
+  // CriptoYa todavía lista a ARQ con su nombre viejo (dolarapp): con el dato propio de ARQ, se usa ese.
+  const merged = arq ? quotes.filter(q => q.id !== 'arq' && q.id !== 'dolarapp') : quotes;
   if (arq) merged.push(arq);
   return merged.sort((a, b) => a.buy - b.buy);
 }
@@ -187,7 +195,7 @@ export async function fetchDollars(revalidateSeconds?: number): Promise<Dollars>
   try {
     return parseDollars(await getJson('https://criptoya.com/api/dolar', revalidateSeconds));
   } catch {
-    return { oficial: null, blue: null, mep: null, ccl: null, cripto: null };
+    return { oficial: null, blue: null, mep: null, ccl: null, tarjeta: null, cripto: null };
   }
 }
 
