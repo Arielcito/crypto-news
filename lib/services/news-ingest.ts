@@ -98,7 +98,7 @@ const MODEL = 'claude-sonnet-5-5';
  * Desde el 2/12/2026 14:30 AR (o `INGEST_AUTOPUBLISH_FROM`) publica sola, a pedido del
  * dueño del sitio, porque la nota
  * pasa el control de calidad de abajo (aporte propio con links) y hay tope diario.
- * `INGEST_AUTOPUBLISH=true|false` fuerza un modo.
+ * `INGEST_AUTOPUBLISH=true|false` fuerza un modo (variable de entorno en Vercel).
  */
 const AUTOPUBLISH_FROM = Date.parse(process.env.INGEST_AUTOPUBLISH_FROM ?? '2026-12-02T17:30:00Z');
 const autopublish = () =>
