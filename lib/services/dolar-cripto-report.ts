@@ -129,7 +129,7 @@ ${rows}
 - **Vendés a:** lo que recibís en pesos por cada USDT que vendés.
 - **Diferencia compra/venta:** cuánto perdés si comprás y vendés en el mismo momento. Cuanto más baja, mejor.
 
-Los precios cambian minuto a minuto y pueden variar según el monto y el medio de pago. Seguí la cotización actualizada en vivo en [Dólar cripto hoy](https://bitcoinarg.news/dolar-cripto) y el precio de bitcoin en [Precio de bitcoin hoy](https://bitcoinarg.news/precio-bitcoin). Antes de operar, verificá si el exchange está registrado como proveedor de servicios de activos virtuales (PSAV) ante la [CNV](https://www.argentina.gob.ar/cnv).
+Los precios cambian minuto a minuto y pueden variar según el monto y el medio de pago. Seguí la cotización actualizada en vivo en [Dólar cripto hoy](https://bitcoinarg.news/dolar-cripto) y el precio de bitcoin en [Precio de bitcoin hoy](https://bitcoinarg.news/precio-bitcoin). Antes de operar, verificá si el exchange está registrado como proveedor de servicios de activos virtuales (PSAV) ante la CNV: te explicamos [cómo verificarlo en el registro oficial](https://bitcoinarg.news/guias/exchanges-registrados-cnv).
 
 *Esto no es asesoramiento financiero. Investigá por tu cuenta (DYOR) antes de tomar cualquier decisión.*
 
