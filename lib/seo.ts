@@ -197,6 +197,7 @@ type AuthorRef = {
   twitter?: string | null;
   linkedin?: string | null;
   website?: string | null;
+  sameAs?: string[];
 };
 
 type ArticleInput = {
@@ -220,8 +221,8 @@ function authorSchemaNode(author: AuthorRef | undefined) {
       url: base,
     };
   }
-  const sameAs = [author.twitter, author.linkedin, author.website].filter(
-    (v): v is string => Boolean(v),
+  const sameAs = Array.from(
+    new Set([author.twitter, author.linkedin, author.website, ...(author.sameAs ?? [])].filter((v): v is string => Boolean(v))),
   );
   return {
     "@type": "Person",

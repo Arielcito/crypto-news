@@ -6,6 +6,7 @@ import { Section, Container, Prose } from "@/components/craft";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
 import { listActiveAuthors } from "@/lib/api/authors";
+import { withHouseProfile } from "@/lib/house-author";
 import {
   absoluteUrl,
   breadcrumbSchema,
@@ -45,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AuthorsIndexPage() {
   const domain = detectRequestDomain();
-  const authors = await listActiveAuthors(domain);
+  const authors = (await listActiveAuthors(domain)).map(withHouseProfile);
   const identity = getSiteIdentity();
   const url = absoluteUrl(PATH);
   const headline = `Equipo editorial de ${identity.name}`;
