@@ -13,6 +13,26 @@ interface CryptoPrice {
   market_cap: number;
 }
 
+/**
+ * Monedas de la cinta, elegidas a mano. Con el top por capitalización se colaban
+ * tokens que no le interesan al lector argentino (por ejemplo FIGR_HELOC, un
+ * token de préstamos hipotecarios de EE.UU.). Ids de CoinGecko.
+ */
+const BANNER_COINS = [
+  "bitcoin",
+  "ethereum",
+  "tether",
+  "usd-coin",
+  "binancecoin",
+  "ripple",
+  "solana",
+  "tron",
+  "dogecoin",
+  "cardano",
+  "chainlink",
+  "avalanche-2",
+];
+
 export function CryptoPriceBanner() {
   const [prices, setPrices] = useState<CryptoPrice[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -22,7 +42,7 @@ export function CryptoPriceBanner() {
       try {
         setIsLoading(true);
         const response = await fetch(
-          "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=15&sparkline=false&price_change_percentage=24h"
+          `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${BANNER_COINS.join(",")}&order=market_cap_desc&sparkline=false&price_change_percentage=24h`
         );
         const data = await response.json();
         setPrices(data);
