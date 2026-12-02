@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Section, Container, Prose } from "@/components/craft";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { AuthorBio } from "@/components/author-bio";
+import { withHouseProfile } from "@/lib/house-author";
 import { JsonLd } from "@/components/json-ld";
 import { PostCard } from "@/app/posts/post-card";
 import { getAuthorWithPosts } from "@/lib/api/authors";
@@ -76,7 +77,7 @@ export default async function AuthorPage({ params }: PageProps) {
 
   return (
     <Section>
-      <JsonLd data={personSchema(author)} id="ld-author" />
+      <JsonLd data={personSchema(withHouseProfile(author))} id="ld-author" />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Inicio", url: absoluteUrl("/") },

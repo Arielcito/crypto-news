@@ -1,6 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Twitter, Linkedin, Globe, Instagram, Mail } from "lucide-react";
+import { FaInstagram, FaTelegram, FaTiktok, FaYoutube } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
+
+import { HOUSE_SOCIALS, isHouseAuthor, withHouseProfile } from "@/lib/house-author";
 
 import type { Author } from "@/types/author";
 
@@ -9,7 +13,18 @@ type AuthorBioProps = {
   showCredentials?: boolean;
 };
 
-export function AuthorBio({ author, showCredentials = true }: AuthorBioProps) {
+const HOUSE_ICONS = {
+  x: FaXTwitter,
+  instagram: FaInstagram,
+  tiktok: FaTiktok,
+  youtube: FaYoutube,
+  telegram: FaTelegram,
+  web: Globe,
+} as const;
+
+export function AuthorBio({ author: rawAuthor, showCredentials = true }: AuthorBioProps) {
+  const author = withHouseProfile(rawAuthor);
+  const house = isHouseAuthor(author);
   const profileHref = `/autores/${author.slug}`;
   // ponytail: Instagram va en `website` (sin columna propia); columna `instagram` si algún autor necesita los dos.
   const websiteIsInstagram = /^https?:\/\/(www\.)?instagram\.com\//i.test(author.website ?? "");
@@ -68,6 +83,26 @@ export function AuthorBio({ author, showCredentials = true }: AuthorBioProps) {
             </p>
           )}
 
+          {house ? (
+            <div className="flex flex-wrap gap-3 pt-2">
+              {HOUSE_SOCIALS.map(({ key, label, href }) => {
+                const Icon = HOUSE_ICONS[key];
+                return (
+                  <a
+                    key={key}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${label} de ${author.name}`}
+                    title={label}
+                    className="text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                );
+              })}
+            </div>
+          ) : (
           <div className="flex flex-wrap gap-3 pt-2">
             {author.twitter && (
               <a
@@ -112,6 +147,7 @@ export function AuthorBio({ author, showCredentials = true }: AuthorBioProps) {
               </a>
             )}
           </div>
+          )}
 
           <div>
             <Link
