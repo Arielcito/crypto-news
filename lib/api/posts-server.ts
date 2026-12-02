@@ -12,13 +12,19 @@ function cleanUrls(text: string | null | undefined): string {
   return text.replace(/<(https?:\/\/[^>]+)>/g, "$1");
 }
 
+/**
+ * `preview`: solo en modo vista previa (draftMode, que activa /api/preview para
+ * un admin) se pueden ver borradores. Las páginas públicas se cachean, así que
+ * no pueden leer la sesión: sin preview, un borrador es un 404.
+ */
 export async function getPostBySlugServer(
   slug: string,
+  { preview = false }: { preview?: boolean } = {},
 ): Promise<PostWithAuthor | null> {
   let record;
   try {
     record = await prisma.post.findFirst({
-      where: { slug, isActive: true },
+      where: { slug, isActive: true, domain: "bitcoinarg.news" },
       include: {
         categories: { select: { id: true, name: true, slug: true } },
         authorRef: true,
@@ -32,7 +38,10 @@ export async function getPostBySlugServer(
   if (!record) return null;
 
   // Los borradores sólo los ve el admin (el preview de /admin/posts usa esta misma URL).
-  if (record.status !== "publish" && !(await checkAdminSession())) return null;
+  if (record.status !== "publish") {
+    if (!preview) return null;
+    if (!(await checkAdminSession().catch(() => false))) return null;
+  }
 
   return {
     id: record.id,

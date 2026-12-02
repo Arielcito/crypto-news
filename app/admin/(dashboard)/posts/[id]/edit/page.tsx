@@ -60,7 +60,7 @@ export default function EditPostPage({ params }: { params: { id: string } }) {
         title="Editar nota"
         action={
           <Button variant="outline" size="sm" asChild>
-            <Link href={`/${categorySlug}/${data.data.slug}`} target="_blank" rel="noopener noreferrer">
+            <Link href={`/api/preview?path=${encodeURIComponent(`/${categorySlug}/${data.data.slug}`)}`} target="_blank" rel="noopener noreferrer">
               <Eye className="mr-2 h-4 w-4" />
               Vista previa
             </Link>
