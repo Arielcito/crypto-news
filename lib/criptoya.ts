@@ -47,6 +47,7 @@ export const PLATFORMS: Record<string, { name: string; kind: QuoteKind }> = {
   tiendacrypto: { name: 'TiendaCrypto', kind: 'billetera' },
   satoshitango: { name: 'SatoshiTango', kind: 'billetera' },
   letsbit: { name: 'Letsbit', kind: 'billetera' },
+  arq: { name: 'ARQ', kind: 'billetera' },
   // Exchanges: libro de órdenes, comisión de trading.
   binance: { name: 'Binance', kind: 'exchange' },
   bybit: { name: 'Bybit', kind: 'exchange' },
@@ -151,6 +152,35 @@ function parseDollars(d: unknown): Dollars {
 /** Cotización de una cripto contra pesos en los exchanges argentinos, ordenada de más barata a más cara. */
 export async function fetchQuotes(coin: 'usdt' | 'btc' | 'usdc' | 'eth', volume: number, revalidateSeconds?: number) {
   return parseQuotes(await getJson(`https://criptoya.com/api/${coin}/ars/${volume}`, revalidateSeconds));
+}
+
+/**
+ * ARQ (ex DolarApp) no está en CriptoYa: publica su precio del dólar digital
+ * (USDC, que en ARQ se llama USDs) en su propia API pública, la misma que usa
+ * su calculadora. ask = lo que pagás, bid = lo que recibís.
+ */
+export async function fetchArqQuote(revalidateSeconds?: number): Promise<Quote | null> {
+  try {
+    const data = await getJson('https://api.arqfinance.com/v1/tickers?currencies=ARS', revalidateSeconds);
+    const row = Array.isArray(data) ? (data as Record<string, unknown>[]).find(r => r.book === 'usdc_ars') : null;
+    const buy = num(row?.ask);
+    const sell = num(row?.bid);
+    if (!buy || !sell) return null;
+    return { id: 'arq', kind: 'billetera', exchange: 'ARQ', buy, sell };
+  } catch {
+    return null;
+  }
+}
+
+/** Dólar digital USDC: CriptoYa más ARQ, de más barato a más caro para comprar. */
+export async function fetchUsdcQuotes(volume: number, revalidateSeconds?: number): Promise<Quote[]> {
+  const [quotes, arq] = await Promise.all([
+    fetchQuotes('usdc', volume, revalidateSeconds).catch(() => [] as Quote[]),
+    fetchArqQuote(revalidateSeconds),
+  ]);
+  const merged = quotes.filter(q => q.id !== 'arq');
+  if (arq) merged.push(arq);
+  return merged.sort((a, b) => a.buy - b.buy);
 }
 
 export async function fetchDollars(revalidateSeconds?: number): Promise<Dollars> {

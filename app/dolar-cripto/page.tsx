@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { Section, Container, Prose } from "@/components/craft";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
-import { CnvNotice, QuotesByKind, RelatedLinks, StatCards } from "@/components/live-quotes";
-import { arDate, arTime, fetchDollars, fetchQuotes, pct, pesos, summarize } from "@/lib/criptoya";
+import { CnvNotice, QuotesByKind, QuotesTable, RelatedLinks, StatCards } from "@/components/live-quotes";
+import { arDate, arTime, fetchDollars, fetchQuotes, fetchUsdcQuotes, pct, pesos, summarize } from "@/lib/criptoya";
 import {
   absoluteUrl,
   breadcrumbSchema,
@@ -70,9 +70,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function DolarCriptoPage() {
   const url = absoluteUrl(PATH);
-  const [quotes, dollars] = await Promise.all([
+  const [quotes, dollars, usdc] = await Promise.all([
     fetchQuotes("usdt", 100, REVALIDATE).catch(() => []),
     fetchDollars(REVALIDATE),
+    fetchUsdcQuotes(100, REVALIDATE).catch(() => []),
   ]);
   const now = new Date();
   const hasData = quotes.length >= 3;
@@ -88,6 +89,7 @@ export default async function DolarCriptoPage() {
           : []),
         ...(dollars.blue ? [{ label: "Dólar blue", value: pesos(dollars.blue) }] : []),
         ...(dollars.oficial ? [{ label: "Dólar oficial", value: pesos(dollars.oficial) }] : []),
+        ...(dollars.ccl ? [{ label: "Dólar CCL", value: pesos(dollars.ccl) }] : []),
       ]
     : [];
 
@@ -147,6 +149,19 @@ export default async function DolarCriptoPage() {
 
         {s && <StatCards items={cards} />}
         {hasData && <QuotesByKind quotes={quotes} unit="USDT" />}
+
+        {usdc.length > 0 && (
+          <section className="space-y-3" id="dolar-digital-usdc">
+            <div>
+              <h2 className="text-xl font-bold">Dólar digital (USDC): ARQ y otras plataformas</h2>
+              <p className="text-sm text-muted-foreground">
+                USDC es otra stablecoin atada al dólar, emitida por Circle. Billeteras como ARQ
+                (ex DolarApp) operan con USDC o equivalentes 1 a 1 en vez de USDT.
+              </p>
+            </div>
+            <QuotesTable quotes={usdc} unit="USDC" />
+          </section>
+        )}
 
         <Prose>
           <CnvNotice />
