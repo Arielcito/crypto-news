@@ -1,5 +1,5 @@
 import { hasAffiliateLinks, isAffiliateUrl } from "@/lib/affiliate";
-import { isLowValueAutomatedPost } from "@/lib/services/low-value-posts";
+import { isLowValueAutomatedPost, isThinLegacyPost } from "@/lib/services/low-value-posts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -79,7 +79,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const image = post.featuredMedia || absoluteUrl(identity.logo);
   const publishedTime = new Date(post.date).toISOString();
   // Notas automáticas de relevancia baja: siguen online pero no se indexan.
-  const lowValue = await isLowValueAutomatedPost(post.id).catch(() => false);
+  const lowValue =
+    (await isLowValueAutomatedPost(post.id).catch(() => false)) ||
+    (await isThinLegacyPost(post.id).catch(() => false));
   // Título y descripción para Google que dejó el agente SEO (el título visible no cambia).
   const seo = await seoOverrideFor(post.id).catch(() => null);
   const seoTitle = seo?.title || post.title;
