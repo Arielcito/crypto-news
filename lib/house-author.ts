@@ -22,6 +22,8 @@ export const isHouseAuthor = (author: Pick<Author, "slug">) => author.slug === H
 type Social = { key: "x" | "instagram" | "tiktok" | "youtube" | "telegram" | "web"; label: string; href: string };
 
 type Profile = {
+  /** Personas que integran este perfil (para la firma de la Redacción). */
+  team?: { name: string; slug: string }[];
   avatar?: string;
   bio?: string;
   jobTitle?: string;
@@ -33,7 +35,11 @@ type Profile = {
  * Para sumar a alguien del equipo: su foto en public/autores/ y una entrada acá.
  */
 const PROFILES: Record<string, Profile> = {
-  [HOUSE_AUTHOR_SLUG]: { avatar: HOUSE_AUTHOR_AVATAR, socials: HOUSE_SOCIALS },
+  [HOUSE_AUTHOR_SLUG]: {
+    avatar: HOUSE_AUTHOR_AVATAR,
+    socials: HOUSE_SOCIALS,
+    team: [{ name: "Franco Villabona", slug: "franco-villabona" }],
+  },
   "franco-villabona": {
     avatar: "/autores/franco-villabona.jpg",
     jobTitle: "Redactor",
