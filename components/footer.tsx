@@ -7,6 +7,7 @@ import Balancer from "react-wrap-balancer";
 import Image from "next/image";
 import Link from "next/link";
 import { MessageSquare, Twitter, Instagram, Youtube } from 'lucide-react';
+import { FaXTwitter } from 'react-icons/fa6'
 import { FaTelegram, FaTiktok, FaYoutube } from 'react-icons/fa'
 
 export function Footer() {
@@ -34,7 +35,7 @@ export function Footer() {
 
           </div>
           <nav aria-label="Institucional" className="flex flex-col gap-3 text-sm">
-            <h5 className="font-medium text-base">Institucional</h5>
+            <h2 className="font-medium text-base">Institucional</h2>
             <Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">
               Sobre nosotros
             </Link>
@@ -46,14 +47,14 @@ export function Footer() {
             </Link>
           </nav>
           <nav aria-label="Cotizaciones" className="flex flex-col gap-3 text-sm">
-            <h5 className="font-medium text-base">Cotizaciones en vivo</h5>
+            <h2 className="font-medium text-base">Cotizaciones en vivo</h2>
             <Link href="/dolar-cripto" className="text-muted-foreground hover:text-primary transition-colors">
               Dólar cripto hoy
             </Link>
             <Link href="/precio-bitcoin" className="text-muted-foreground hover:text-primary transition-colors">
               Precio de bitcoin en pesos
             </Link>
-            <h5 className="font-medium text-base mt-2">Guías</h5>
+            <h2 className="font-medium text-base mt-2">Guías</h2>
             <Link href="/guias/como-comprar-bitcoin-en-argentina" className="text-muted-foreground hover:text-primary transition-colors">
               Cómo comprar bitcoin
             </Link>
@@ -68,12 +69,13 @@ export function Footer() {
             </Link>
           </nav>
           <div className="flex flex-col gap-4 text-sm">
-            <h5 className="font-medium text-base">Social</h5>
+            <h2 className="font-medium text-base">Social</h2>
             <div className="flex gap-4">
               {site.socialLinks.instagram && (
                 <Link
                   className="text-foreground hover:text-primary transition-colors"
                   href={site.socialLinks.instagram}
+                  aria-label={`Instagram de ${site.name}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -84,6 +86,7 @@ export function Footer() {
                 <Link
                   className="text-foreground hover:text-primary transition-colors"
                   href={site.socialLinks.telegram}
+                  aria-label={`Telegram de ${site.name}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -94,6 +97,7 @@ export function Footer() {
                 <Link
                   className="text-foreground hover:text-primary transition-colors"
                   href={site.socialLinks.tiktok}
+                  aria-label={`TikTok de ${site.name}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -104,16 +108,28 @@ export function Footer() {
                 <Link
                   className="text-foreground hover:text-primary transition-colors"
                   href={site.socialLinks.youtube}
+                  aria-label={`YouTube de ${site.name}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <FaYoutube size={20} />
                 </Link>
               )}
+              {site.socialLinks.twitter && (
+                <Link
+                  className="text-foreground hover:text-primary transition-colors"
+                  href={site.socialLinks.twitter}
+                  aria-label={`X de ${site.name}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaXTwitter size={20} />
+                </Link>
+              )}
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <h5 className="font-medium text-base">Publicidad</h5>
+            <h2 className="font-medium text-base">Publicidad</h2>
             <p className="text-sm">¿Querés aparecer en nuestra web?</p>
             <p className="text-sm text-muted-foreground">Llegá a miles de lectores interesados en criptomonedas y blockchain.</p>
             <a 

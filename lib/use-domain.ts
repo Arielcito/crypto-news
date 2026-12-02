@@ -52,6 +52,7 @@ const bitcoinArgConfig: Omit<DomainConfig, 'domain' | 'colors'> = {
     logoDark: '/bitcoinarg/logo.png',
     socialLinks: {
       telegram: 'https://t.me/bitcoinargentinacomunidad',
+      twitter: 'https://x.com/BitcoinArgOK',
       instagram: 'https://instagram.com/bitcoin_argentina',
       tiktok: 'https://tiktok.com/@bitcoin_argentina',
       youtube: 'https://www.youtube.com/@bitcoinargentinaoficial',
