@@ -20,6 +20,13 @@ import { prisma } from '@/lib/prisma';
 import { sponsoredReason, unpublishSponsoredPosts, type SponsoredSweepResult } from '@/lib/services/sponsored';
 import { NATIONAL_SOURCES, allLinks, nationalItems, sourceMarker } from '@/lib/services/national-sources';
 import { publishDolarCriptoReport, type DolarCriptoResult } from '@/lib/services/dolar-cripto-report';
+import {
+  latestSearchResearch,
+  refreshSearchResearch,
+  relevantSearches,
+  type SearchResearch,
+  type SearchResearchResult,
+} from '@/lib/services/search-research';
 import { createPost } from '@/lib/services/create-post';
 import { recategorizeBatch, type RecategorizeResult } from '@/lib/services/recategorize';
 import { FeedItem, articleText, parseFeed, parseNewsSitemap } from '@/lib/services/rss';
@@ -130,6 +137,7 @@ Paso 2, escribir con la voz de Bitcoin Argentina:
 Paso 3, posicionamiento en Google (SEO), sin escribir para robots:
 - Elegí la palabra clave principal: cómo buscaría esta noticia un argentino en Google (por ejemplo "precio bitcoin hoy", "dólar cripto", "Ripio CNV", "impuesto cripto ARCA", "ETF de bitcoin"). Usá el nombre que la gente busca: la empresa, el organismo, la moneda.
 - La palabra clave va al principio del título, en la primera oración del texto y en el copete, de forma natural.
+- Si te paso búsquedas reales de Google Argentina relacionadas con el tema, priorizalas: elegí como palabra clave la que mejor describa la noticia, usando las mismas palabras que la gente escribe, y usá otras de la lista como subtítulos o en el texto cuando encajen de verdad. Nunca fuerces una búsqueda que no tenga que ver con la nota. Si la noticia toca una tendencia del día, mencionalo con esas palabras.
 - Los subtítulos "## " (salvo los dos fijos) responden preguntas que la gente busca sobre el tema: "¿Qué cambia para los usuarios?", "¿Cuánto vale bitcoin en pesos?", "¿Desde cuándo rige?".
 - Usá sinónimos y términos relacionados que un buscador espera ver juntos (por ejemplo bitcoin, BTC, precio, cotización, pesos, dólar).
 - Enlaces internos, solo cuando el tema lo justifica: si hablás del precio de bitcoin en pesos, enlazá [precio de bitcoin hoy](https://bitcoinarg.news/precio-bitcoin); si hablás del dólar cripto, el USDT o las stablecoins en Argentina, enlazá [dólar cripto hoy](https://bitcoinarg.news/dolar-cripto). Guías del sitio, con el mismo criterio: si la nota trata de exchanges, registro o regulación de la CNV o de PSAV, enlazá [cómo verificar si un exchange está registrado en la CNV](https://bitcoinarg.news/guias/exchanges-registrados-cnv); si trata de impuestos, ARCA, Ganancias o Bienes Personales sobre cripto, enlazá [cómo declarar cripto ante ARCA](https://bitcoinarg.news/guias/como-declarar-cripto-arca); si explica cómo comprar USDT o el dólar cripto, enlazá [cómo comprar USDT en Argentina](https://bitcoinarg.news/guias/como-comprar-usdt-en-argentina); si invita a empezar a comprar bitcoin o explica cómo hacerlo en Argentina, enlazá [cómo comprar bitcoin en Argentina](https://bitcoinarg.news/guias/como-comprar-bitcoin-en-argentina). Como máximo uno de cada uno y dos enlaces internos por nota en total, siempre con el texto integrado en una oración.
@@ -204,6 +212,7 @@ export interface IngestSummary {
   recategorize?: RecategorizeResult | { error: string } | { skipped: string };
   /** Reporte diario del dólar cripto (se publica una vez por día, desde las 9). */
   dolarCripto?: DolarCriptoResult | { error: string };
+  searchResearch?: SearchResearchResult | { error: string };
 }
 
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
@@ -300,8 +309,26 @@ async function recentTitles(): Promise<string[]> {
   return posts.map(post => post.title);
 }
 
+/** Búsquedas de Google Argentina de la corrida actual (se cargan al empezar). */
+let currentResearch: SearchResearch | null = null;
+
+function searchBlock(item: SourcedItem, text: string): string[] {
+  const related = relevantSearches(currentResearch, `${item.title} ${item.description ?? ''} ${text.slice(0, 1500)}`);
+  const trending = currentResearch?.trending ?? [];
+  if (!related.length && !trending.length) return [];
+  return [
+    'Búsquedas reales en Google Argentina (de la investigación diaria):',
+    ...(related.length
+      ? ['Relacionadas con este tema, de la más buscada a la menos:', ...related.map(q => `- ${q}`)]
+      : []),
+    ...(trending.length ? [`Tendencias de hoy en Argentina sobre finanzas: ${trending.join(', ')}`] : []),
+    '',
+  ];
+}
+
 function userMessage(item: SourcedItem, text: string, published: string[]): string {
   return [
+    ...searchBlock(item, text),
     'Notas ya publicadas en el sitio (últimas 48 h):',
     ...(published.length ? published.map(title => `- ${title}`) : ['(ninguna)']),
     '',
@@ -551,6 +578,16 @@ export async function runIngest(): Promise<IngestSummary> {
     summary.dolarCripto = { error: errorMessage(error) };
     console.error('[ingest] Dólar cripto falló:', errorMessage(error));
   }
+
+  // Investigación de búsquedas: una vez por día, y se usa en cada nota de esta corrida.
+  try {
+    summary.searchResearch = await refreshSearchResearch();
+    console.log('[ingest] Búsquedas:', JSON.stringify(summary.searchResearch));
+  } catch (error) {
+    summary.searchResearch = { error: errorMessage(error) };
+    console.error('[ingest] Investigación de búsquedas falló:', errorMessage(error));
+  }
+  currentResearch = await latestSearchResearch().catch(() => null);
 
   const [mediaItems, national] = await Promise.all([
     readFeeds(summary.feedErrors),
