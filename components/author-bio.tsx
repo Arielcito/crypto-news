@@ -4,7 +4,7 @@ import { Twitter, Linkedin, Globe, Instagram, Mail } from "lucide-react";
 import { FaInstagram, FaTelegram, FaTiktok, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
-import { HOUSE_SOCIALS, isHouseAuthor, withHouseProfile } from "@/lib/house-author";
+import { profileFor, withHouseProfile } from "@/lib/house-author";
 
 import type { Author } from "@/types/author";
 
@@ -24,7 +24,8 @@ const HOUSE_ICONS = {
 
 export function AuthorBio({ author: rawAuthor, showCredentials = true }: AuthorBioProps) {
   const author = withHouseProfile(rawAuthor);
-  const house = isHouseAuthor(author);
+  const socials = profileFor(author)?.socials ?? [];
+  const house = socials.length > 0;
   const profileHref = `/autores/${author.slug}`;
   // ponytail: Instagram va en `website` (sin columna propia); columna `instagram` si algún autor necesita los dos.
   const websiteIsInstagram = /^https?:\/\/(www\.)?instagram\.com\//i.test(author.website ?? "");
@@ -85,7 +86,7 @@ export function AuthorBio({ author: rawAuthor, showCredentials = true }: AuthorB
 
           {house ? (
             <div className="flex flex-wrap gap-3 pt-2">
-              {HOUSE_SOCIALS.map(({ key, label, href }) => {
+              {socials.map(({ key, label, href }) => {
                 const Icon = HOUSE_ICONS[key];
                 return (
                   <a

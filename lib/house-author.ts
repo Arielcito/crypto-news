@@ -19,13 +19,43 @@ export const HOUSE_SOCIALS = [
 
 export const isHouseAuthor = (author: Pick<Author, "slug">) => author.slug === HOUSE_AUTHOR_SLUG;
 
-/** Completa logo y redes de la Redacción (para la tarjeta y el schema del autor). */
-export function withHouseProfile<T extends Author>(author: T): T {
-  if (!isHouseAuthor(author)) return author;
+type Social = { key: "x" | "instagram" | "tiktok" | "youtube" | "telegram" | "web"; label: string; href: string };
+
+type Profile = {
+  avatar?: string;
+  bio?: string;
+  jobTitle?: string;
+  socials: readonly Social[];
+};
+
+/**
+ * Perfiles que viven en el código (foto, bio y redes), por slug de autor.
+ * Para sumar a alguien del equipo: su foto en public/autores/ y una entrada acá.
+ */
+const PROFILES: Record<string, Profile> = {
+  [HOUSE_AUTHOR_SLUG]: { avatar: HOUSE_AUTHOR_AVATAR, socials: HOUSE_SOCIALS },
+  "franco-villabona": {
+    avatar: "/autores/franco-villabona.jpg",
+    jobTitle: "Redactor",
+    bio: "Apasionado por las criptomonedas y las finanzas desde hace 4 años. Opera en el mercado cripto y de futuros, y hoy es redactor en BitcoinArg.news.",
+    socials: [{ key: "instagram", label: "Instagram", href: "https://www.instagram.com/villabona.fraan" }],
+  },
+};
+
+export const profileFor = (author: Pick<Author, "slug">): Profile | null => PROFILES[author.slug] ?? null;
+
+/** Completa foto, bio, cargo y redes desde el perfil del código (para la tarjeta y el schema). */
+export function withHouseProfile<T extends Author>(author: T): T & { sameAs?: string[] } {
+  const profile = profileFor(author);
+  if (!profile) return author;
+  const isHouse = isHouseAuthor(author);
   return {
     ...author,
-    avatar: author.avatar || HOUSE_AUTHOR_AVATAR,
-    twitter: author.twitter || HOUSE_SOCIALS[0].href,
-    website: author.website || "https://bitcoinarg.news",
+    avatar: profile.avatar ?? author.avatar,
+    bio: profile.bio ?? author.bio,
+    jobTitle: profile.jobTitle ?? author.jobTitle,
+    twitter: author.twitter || (isHouse ? HOUSE_SOCIALS[0].href : author.twitter),
+    website: author.website || (isHouse ? "https://bitcoinarg.news" : author.website),
+    sameAs: profile.socials.filter((s) => s.key !== "web").map((s) => s.href),
   };
 }
