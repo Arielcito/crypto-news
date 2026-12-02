@@ -67,7 +67,7 @@ Estar registrado no garantiza que no pierdas plata con el precio de bitcoin, per
 
 El precio final depende de tres cosas: la cotización de bitcoin en dólares, el tipo de cambio implícito de la plataforma y sus comisiones. Por eso el mismo bitcoin puede costar distinto en cada app. Mirá siempre el **precio final** que te muestran antes de confirmar, y compará con la [tabla en vivo](/precio-bitcoin).
 
-Muchos compran primero USDT (el [dólar cripto](/dolar-cripto)) y después cambian a bitcoin. A veces sale más barato, a veces no: depende del momento y de la plataforma.
+Muchos compran primero USDT (el [dólar cripto](/dolar-cripto); te explicamos [cómo comprarlo](/guias/como-comprar-usdt-en-argentina)) y después cambian a bitcoin. A veces sale más barato, a veces no: depende del momento y de la plataforma.
 
 ## ¿Dónde guardo mi bitcoin después de comprarlo?
 
@@ -105,6 +105,78 @@ ${DYOR}`,
       { href: "/precio-bitcoin", label: "Precio de bitcoin hoy en pesos" },
       { href: "/dolar-cripto", label: "Dólar cripto hoy" },
       { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
+    ],
+  },
+  {
+    slug: "como-comprar-usdt-en-argentina",
+    title: "Cómo comprar USDT en Argentina: qué es el dólar cripto y dónde conviene",
+    shortTitle: "Cómo comprar USDT",
+    description:
+      "Qué es USDT, por qué en Argentina se lo llama dólar cripto, cómo comprarlo con pesos, qué red elegir para enviarlo y qué riesgos tiene.",
+    updated: "2026-12-01",
+    body: `USDT es la forma más usada en Argentina de tener dólares digitales: se compra con pesos desde el celular, en cualquier momento y sin límite de cupo. Antes de comprar conviene entender qué es, cuánto cuesta de verdad y dónde guardarlo.
+
+## ¿Qué es USDT?
+
+USDT (Tether) es una **stablecoin**: una criptomoneda diseñada para valer siempre un dólar estadounidense. La emite la empresa Tether, que dice respaldar cada USDT con reservas en dólares y otros activos. No sube ni baja como bitcoin: su precio en dólares se mantiene estable.
+
+## ¿Por qué se le dice "dólar cripto"?
+
+Porque en Argentina el precio de USDT en pesos funciona como un tipo de cambio más, como el oficial, el MEP o el blue. Ese precio cambia todo el tiempo y es distinto en cada plataforma. Lo seguís en vivo en nuestra página de [dólar cripto hoy](/dolar-cripto).
+
+## Paso a paso para comprar USDT con pesos
+
+1. **Elegí una plataforma registrada** como PSAV ante la CNV. Te explicamos [cómo verificarlo](/guias/exchanges-registrados-cnv).
+2. **Creá la cuenta y validá tu identidad** con DNI y selfie.
+3. **Transferí pesos** desde una cuenta a tu nombre.
+4. **Comprá USDT**. Fijate el precio final, con comisiones incluidas, antes de confirmar.
+
+En la [tabla en vivo](/dolar-cripto) separamos billeteras, exchanges y P2P, y mostramos el precio de compra y de venta de cada una.
+
+## ¿Qué conviene mirar además del precio?
+
+- **La diferencia entre compra y venta (spread):** si comprás y vendés enseguida en la misma plataforma, eso es lo que perdés.
+- **El costo de retirar:** cada plataforma cobra distinto por mandar USDT a otra billetera.
+- **Los límites:** algunas apps fijan montos máximos por día o por mes.
+
+## ¿Qué red elijo para enviar USDT?
+
+USDT circula en varias blockchains (Tron, Ethereum y otras). Cuando lo mandás de una billetera a otra, **las dos tienen que usar la misma red**. Si la elegís mal, podés perder los fondos.
+
+Antes de enviar un monto grande, mandá primero uno chico de prueba. Y revisá la comisión de la red: según cuál uses, puede costar desde centavos hasta varios dólares.
+
+## ¿Qué riesgos tiene USDT?
+
+- **No es un depósito bancario.** No tiene garantía de depósitos ni seguro.
+- **Depende de un emisor.** Su valor se apoya en que Tether mantenga sus reservas. Tether además puede congelar direcciones.
+- **Riesgo de plataforma.** Si lo dejás en un exchange, dependés de que esa empresa funcione bien.
+
+## ¿Tengo que declarar mis USDT?
+
+Sí. Para ARCA, USDT es un criptoactivo como cualquier otro: lo que tenés al 31 de diciembre entra en Bienes Personales y, si lo vendés con ganancia, puede pagar Ganancias. Lo explicamos en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca).
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Es lo mismo USDT que un dólar?",
+        answer:
+          "Está diseñado para valer un dólar, pero no es un billete ni un depósito en un banco: es un token que emite una empresa privada, Tether.",
+      },
+      {
+        question: "¿Dónde está más barato el dólar cripto?",
+        answer:
+          "Cambia minuto a minuto y según la plataforma. En la página de dólar cripto de BitcoinArg comparás el precio de compra y venta de cada una en vivo.",
+      },
+      {
+        question: "¿Qué pasa si envío USDT por la red equivocada?",
+        answer:
+          "Los fondos pueden perderse o quedar en una dirección a la que no tenés acceso. Por eso conviene revisar la red y mandar primero un monto de prueba.",
+      },
+    ],
+    related: [
+      { href: "/dolar-cripto", label: "Dólar cripto hoy" },
+      { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
+      { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
     ],
   },
   {
