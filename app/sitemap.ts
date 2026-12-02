@@ -1,5 +1,5 @@
 import { GUIDES } from "@/lib/guides";
-import { lowValueAutomatedPostIds } from "@/lib/services/low-value-posts";
+import { lowValueAutomatedPostIds, thinLegacyPostIds } from "@/lib/services/low-value-posts";
 import { removeAccents } from "@/lib/utils";
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
@@ -176,9 +176,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Las notas automáticas de relevancia baja llevan noindex: no van al sitemap.
-  const lowValue = await lowValueAutomatedPostIds().catch(() => new Set<number>());
+  // Tampoco las notas viejas flojas (cortas y sin fuentes), que llevan noindex.
+  const [lowValue, thin] = await Promise.all([
+    lowValueAutomatedPostIds().catch(() => new Set<number>()),
+    thinLegacyPostIds().catch(() => new Set<number>()),
+  ]);
   const postUrls: MetadataRoute.Sitemap = posts
-    .filter((p) => p.categories.length > 0 && !lowValue.has(p.id))
+    .filter((p) => p.categories.length > 0 && !lowValue.has(p.id) && !thin.has(p.id))
     .map((p) => ({
       url: `${base}/${p.categories[0].slug}/${p.slug}`,
       lastModified: p.modified ?? p.date ?? now,
