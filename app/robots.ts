@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 
-export const dynamic = "force-dynamic";
+
+export const revalidate = 86400;
 
 const KNOWN_DOMAINS = ["bitcoinarg.news"] as const;
 
 type KnownDomain = (typeof KNOWN_DOMAINS)[number];
 
 function detectDomain(): KnownDomain {
+  if (process.env.NODE_ENV === "production") return "bitcoinarg.news";
   try {
     const h = headers();
     const detected = h.get("x-detected-domain");

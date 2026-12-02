@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { detectRequestDomain, getSiteIdentity } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
 export const revalidate = 1800;
 
 function escapeXml(input: string): string {

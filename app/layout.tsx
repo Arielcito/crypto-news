@@ -19,6 +19,8 @@ const inter = Inter({ subsets: ["latin"], display: "swap", preload: true });
 const KNOWN_DOMAINS: Domain[] = ['bitcoinarg.news', 'localhost'];
 
 function detectInitialDomain(): Domain {
+  // En producción hay un solo dominio: no leer headers() permite cachear las páginas.
+  if (process.env.NODE_ENV === 'production') return 'bitcoinarg.news';
   try {
     const h = headers();
     const detected = h.get('x-detected-domain');

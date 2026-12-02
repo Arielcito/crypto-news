@@ -4,7 +4,6 @@ import { detectRequestDomain, getSiteIdentity } from "@/lib/seo";
 
 // Sitemap de Google News: solo notas de las últimas 48 horas, máximo 1000.
 // https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap
-export const dynamic = "force-dynamic";
 export const revalidate = 600;
 
 const WINDOW_MS = 48 * 60 * 60 * 1000;
