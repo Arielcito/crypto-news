@@ -45,7 +45,7 @@ const ADMIN_SURFACE_STYLE = {
 
 function previewUrl(post: AdminPost): string {
   const categorySlug = post.categories[0]?.slug ?? 'notas';
-  return `/${categorySlug}/${post.slug}`;
+  return `/api/preview?path=${encodeURIComponent(`/${categorySlug}/${post.slug}`)}`;
 }
 
 export function PostsList() {

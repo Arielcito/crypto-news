@@ -2,6 +2,7 @@ import { hasAffiliateLinks, isAffiliateUrl } from "@/lib/affiliate";
 import { isLowValueAutomatedPost, isThinLegacyPost } from "@/lib/services/low-value-posts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { draftMode } from "next/headers";
 import Image from "next/image";
 import { Clock, Calendar } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -72,7 +73,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const post = await getPostBySlugServer(params.slug);
+  const post = await getPostBySlugServer(params.slug, { preview: draftMode().isEnabled });
   if (!post) {
     return {
       title: "Noticia no encontrada",
@@ -130,7 +131,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function PostPage({ params }: PageProps) {
-  const post = await getPostBySlugServer(params.slug);
+  const post = await getPostBySlugServer(params.slug, { preview: draftMode().isEnabled });
 
   if (!post) {
     notFound();
