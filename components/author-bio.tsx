@@ -24,7 +24,9 @@ const HOUSE_ICONS = {
 
 export function AuthorBio({ author: rawAuthor, showCredentials = true }: AuthorBioProps) {
   const author = withHouseProfile(rawAuthor);
-  const socials = profileFor(author)?.socials ?? [];
+  const profile = profileFor(author);
+  const socials = profile?.socials ?? [];
+  const team = profile?.team ?? [];
   const house = socials.length > 0;
   const profileHref = `/autores/${author.slug}`;
   // ponytail: Instagram va en `website` (sin columna propia); columna `instagram` si algún autor necesita los dos.
@@ -75,6 +77,20 @@ export function AuthorBio({ author: rawAuthor, showCredentials = true }: AuthorB
           {author.bio && (
             <p className="text-sm leading-relaxed text-muted-foreground">
               {author.bio}
+            </p>
+          )}
+
+          {team.length > 0 && (
+            <p className="text-sm text-muted-foreground">
+              Equipo editorial:{" "}
+              {team.map((member, i) => (
+                <span key={member.slug}>
+                  {i > 0 && ", "}
+                  <Link href={`/autores/${member.slug}`} className="font-medium text-foreground hover:text-primary">
+                    {member.name}
+                  </Link>
+                </span>
+              ))}
             </p>
           )}
 
