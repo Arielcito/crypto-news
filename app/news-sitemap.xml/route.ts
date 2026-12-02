@@ -1,3 +1,4 @@
+import { SPONSORED_TAG_SLUGS } from "@/lib/affiliate";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { detectRequestDomain, getSiteIdentity } from "@/lib/seo";
@@ -32,7 +33,8 @@ export async function GET() {
 
   try {
     posts = await prisma.post.findMany({
-      where: { domain, status: "publish", isActive: true, date: { gte: since } },
+      // Las notas pagas (etiqueta Publicidad) no van a Google News.
+      where: { domain, status: "publish", isActive: true, date: { gte: since }, tags: { none: { slug: { in: SPONSORED_TAG_SLUGS } } } },
       select: {
         title: true,
         slug: true,
