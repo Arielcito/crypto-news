@@ -63,6 +63,8 @@ const MIN_RELEVANCIA = 60;
  * + portada 45 + avisos) y la función corta a los 300.
  */
 const START_BUDGET_MS = 60_000;
+/** Notas que se procesan en paralelo dentro de una corrida. */
+const CONCURRENCY = 3;
 /** Con búsqueda web una nota tarda más: se deja margen dentro de los 300 s de la función. */
 const CLAUDE_TIMEOUT_MS = 150_000;
 /** Búsquedas web por nota: fuente primaria, otra cobertura y el dato argentino. */
@@ -573,25 +575,44 @@ export async function runIngest(): Promise<IngestSummary> {
   console.log(`[ingest] ${items.length} notas en los feeds, ${queue.length} nuevas`);
 
   let today = await createdToday();
-  for (const [index, item] of Array.from(queue.entries())) {
+  let index = 0;
+  while (index < queue.length) {
     if (today >= DAILY_CAP_OFFICIAL) {
       console.log(`[ingest] Tope diario de ${DAILY_CAP_OFFICIAL} notas alcanzado`);
-      summary.pending = queue.length - index;
+      summary.pending += queue.length - index;
       break;
-    }
-    // Pasado el tope general, solo siguen las fuentes oficiales; el resto queda para mañana
-    // (o sale de la ventana de 48 h sin gastar Claude).
-    if (today >= DAILY_CAP && !item.primary) {
-      summary.pending++;
-      continue;
     }
     if (Date.now() - startedAt > START_BUDGET_MS) {
-      summary.pending = queue.length - index;
+      summary.pending += queue.length - index;
       break;
     }
-    const outcome = await ingestItem(client, item);
-    if (outcome !== 'taken') summary[outcome]++;
-    if (outcome === 'published') today++;
+    // Hasta CONCURRENCY notas a la vez: cada una tarda 1-2 minutos con búsqueda web, y de a
+    // una la corrida alcanzaba para una sola. Cada nota del lote ya ocupa su lugar en el tope.
+    const batch: SourcedItem[] = [];
+    while (index < queue.length && batch.length < CONCURRENCY) {
+      const item = queue[index++];
+      // Pasado el tope general, solo siguen las fuentes oficiales; el resto queda para
+      // otra corrida (o sale de la ventana de 48 h sin gastar Claude).
+      const cap = item.primary ? DAILY_CAP_OFFICIAL : DAILY_CAP;
+      if (today + batch.length >= cap) {
+        summary.pending++;
+        continue;
+      }
+      batch.push(item);
+    }
+    if (!batch.length) break;
+    // allSettled: si una nota falla, las otras del lote igual se cuentan.
+    const results = await Promise.allSettled(batch.map(item => ingestItem(client, item)));
+    for (const result of results) {
+      if (result.status === 'rejected') {
+        console.error('[ingest] Falló una nota del lote:', errorMessage(result.reason));
+        summary.errors++;
+        continue;
+      }
+      const outcome = result.value;
+      if (outcome !== 'taken') summary[outcome]++;
+      if (outcome === 'published') today++;
+    }
   }
 
   // Con tiempo de sobra, una tanda de la revisión de categorías (Haiku, barato).
