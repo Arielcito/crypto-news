@@ -17,7 +17,13 @@ import {
   type FixIngestedAuthorsResult,
 } from '@/lib/services/fix-ingested-authors';
 import { prisma } from '@/lib/prisma';
-import { sponsoredReason, unpublishSponsoredPosts, type SponsoredSweepResult } from '@/lib/services/sponsored';
+import {
+  publishPaidPosts,
+  sponsoredReason,
+  unpublishSponsoredPosts,
+  type PaidPublishResult,
+  type SponsoredSweepResult,
+} from '@/lib/services/sponsored';
 import { NATIONAL_SOURCES, allLinks, nationalItems, sourceMarker } from '@/lib/services/national-sources';
 import { publishDolarCriptoReport, type DolarCriptoResult } from '@/lib/services/dolar-cripto-report';
 import {
@@ -210,6 +216,7 @@ export interface IngestSummary {
   authorFix?: FixIngestedAuthorsResult | { error: string } | null;
   /** Notas automáticas ya publicadas que eran publicidad ajena y pasaron a borrador. */
   sponsoredSweep?: SponsoredSweepResult | { error: string };
+  paidPublish?: PaidPublishResult | { error: string };
   /** Revisión de categorías de notas publicadas (tanda por corrida). */
   recategorize?: RecategorizeResult | { error: string } | { skipped: string };
   /** Reporte diario del dólar cripto (se publica una vez por día, desde las 9). */
@@ -576,6 +583,14 @@ export async function runIngest(): Promise<IngestSummary> {
   } catch (error) {
     summary.sponsoredSweep = { error: errorMessage(error) };
     console.error('[ingest] Barrido de publicidad falló:', errorMessage(error));
+  }
+
+  // Notas pagas pedidas por el dueño: se publican con la etiqueta Publicidad.
+  try {
+    summary.paidPublish = await publishPaidPosts();
+    console.log('[ingest] Notas pagas:', JSON.stringify(summary.paidPublish));
+  } catch (error) {
+    summary.paidPublish = { error: errorMessage(error) };
   }
 
   // Reporte diario con datos propios: no depende de los feeds ni de Claude.

@@ -2,10 +2,11 @@ import "server-only";
 
 import { prisma } from "@/lib/prisma";
 import { checkAdminSession } from "@/lib/admin-auth";
+import { isSponsoredTag } from "@/lib/affiliate";
 import type Post from "@/types/post";
 import type { Author } from "@/types/author";
 
-export type PostWithAuthor = Post & { authorRef: Author | null };
+export type PostWithAuthor = Post & { authorRef: Author | null; paid: boolean };
 
 function cleanUrls(text: string | null | undefined): string {
   if (!text) return "";
@@ -27,6 +28,7 @@ export async function getPostBySlugServer(
       where: { slug, isActive: true, domain: "bitcoinarg.news" },
       include: {
         categories: { select: { id: true, name: true, slug: true } },
+        tags: { select: { slug: true } },
         authorRef: true,
       },
     });
@@ -55,6 +57,7 @@ export async function getPostBySlugServer(
       slug: c.slug,
     })),
     featuredMedia: cleanUrls(record.featuredMedia),
+    paid: record.tags.some((t: { slug: string }) => isSponsoredTag(t.slug)),
     slug: record.slug,
     domain: record.domain,
     authorRef: record.authorRef

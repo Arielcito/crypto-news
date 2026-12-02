@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { hasAffiliateLinks } from '@/lib/affiliate';
+import { hasAffiliateLinks, SPONSORED_TAG_SLUGS } from '@/lib/affiliate';
 
 /**
  * Filtro de publicidad ajena. Los medios de donde sale la ingesta publican notas
@@ -63,7 +63,12 @@ export async function unpublishSponsoredPosts(): Promise<SponsoredSweepResult> {
   const linkByPost = new Map(ingested.map(i => [i.postId as number, i.link]));
 
   const posts = await prisma.post.findMany({
-    where: { id: { in: Array.from(linkByPost.keys()) }, status: 'publish' },
+    where: {
+      id: { in: Array.from(linkByPost.keys()) },
+      status: 'publish',
+      // Las notas pagas (etiqueta Publicidad) son publicidad propia: no se tocan.
+      tags: { none: { slug: { in: SPONSORED_TAG_SLUGS } } },
+    },
     select: { id: true, title: true, content: true },
   });
 
@@ -80,4 +85,54 @@ export async function unpublishSponsoredPosts(): Promise<SponsoredSweepResult> {
     unpublished.push(p.id);
   }
   return { checked: posts.length, unpublished };
+}
+
+/**
+ * Notas pagas a publicar (pedido del dueño del sitio): se publican con la
+ * etiqueta "Publicidad", que activa el aviso en la página. Idempotente.
+ */
+const PAID_TO_PUBLISH = [
+  'ondo-finance-se-convierte-en-la-mayor-plataforma-de-tokenizaci-n-del-mundo-con-m-s-de-usd-4-000-millones-en-activos-reales',
+];
+
+export type PaidPublishResult = { slug: string; result: string; id?: number }[];
+
+export async function publishPaidPosts(): Promise<PaidPublishResult> {
+  const tag = await prisma.tag.upsert({
+    where: { slug: 'publicidad' },
+    create: { slug: 'publicidad', name: 'Publicidad', domain: 'bitcoinarg.news', description: 'Contenido pago de anunciantes' },
+    update: {},
+  });
+  const out: PaidPublishResult = [];
+  for (const slug of PAID_TO_PUBLISH) {
+    const post = await prisma.post.findFirst({
+      where: { slug },
+      select: { id: true, domain: true, status: true, isActive: true, tags: { select: { slug: true } } },
+    });
+    const short = slug.slice(0, 60);
+    if (!post) {
+      out.push({ slug: short, result: 'no existe' });
+      continue;
+    }
+    if (post.domain !== 'bitcoinarg.news') {
+      out.push({ slug: short, result: `es de otro dominio (${post.domain})`, id: post.id });
+      continue;
+    }
+    const tagged = post.tags.some((t: { slug: string }) => t.slug === 'publicidad');
+    if (post.status === 'publish' && post.isActive && tagged) {
+      out.push({ slug: short, result: 'ya publicada', id: post.id });
+      continue;
+    }
+    await prisma.post.update({
+      where: { id: post.id },
+      data: {
+        status: 'publish',
+        isActive: true,
+        ...(post.status === 'publish' ? {} : { date: new Date() }),
+        tags: { connect: { id: tag.id } },
+      },
+    });
+    out.push({ slug: short, result: 'publicada con etiqueta Publicidad', id: post.id });
+  }
+  return out;
 }

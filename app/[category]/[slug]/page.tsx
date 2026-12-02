@@ -168,7 +168,10 @@ export default async function PostPage({ params }: PageProps) {
   const faqs = extractFaqs(post.content);
   const faqJsonLd = faqPageSchema(faqs);
 
-  const sponsored = hasAffiliateLinks(post.content);
+  // Publicidad: nota paga (etiqueta "Publicidad" en el panel) o con links de afiliado.
+  const paid = post.paid;
+  const affiliate = hasAffiliateLinks(post.content);
+  const sponsored = paid || affiliate;
 
   return (
     <Container>
@@ -244,11 +247,25 @@ export default async function PostPage({ params }: PageProps) {
                       role="note"
                       className="not-prose mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
                     >
-                      <p className="font-semibold">Contenido patrocinado</p>
+                      <p className="font-semibold uppercase tracking-wide">
+                        {paid ? "Publicidad · Contenido patrocinado" : "Contenido patrocinado"}
+                      </p>
                       <p className="mt-1">
-                        Esta nota incluye enlaces de afiliado: BITCOINARG.news puede recibir una
-                        comisión si te registrás a través de ellos. Antes de operar con cualquier
-                        plataforma, verificá si está registrada ante la{" "}
+                        {paid && (
+                          <>
+                            Esta nota es contenido pago de un anunciante. No fue elaborada por la
+                            Redacción de BITCOINARG.news, no representa su opinión y no es una
+                            recomendación de inversión.{" "}
+                          </>
+                        )}
+                        {affiliate && (
+                          <>
+                            Incluye enlaces de afiliado: BITCOINARG.news puede recibir una comisión si
+                            te registrás a través de ellos.{" "}
+                          </>
+                        )}
+                        Investigá por tu cuenta (DYOR) y, antes de operar con cualquier plataforma,
+                        verificá si está registrada ante la{" "}
                         <a
                           href="https://www.argentina.gob.ar/cnv"
                           target="_blank"
@@ -257,7 +274,7 @@ export default async function PostPage({ params }: PageProps) {
                         >
                           CNV
                         </a>
-                        . Operar con productos apalancados implica un alto riesgo de pérdida.
+                        .{affiliate && " Operar con productos apalancados implica un alto riesgo de pérdida."}
                       </p>
                     </aside>
                   )}
@@ -266,7 +283,7 @@ export default async function PostPage({ params }: PageProps) {
                       remarkPlugins={[remarkGfm]}
                       components={{
                         a: ({ href, children, title }) =>
-                          isAffiliateUrl(href) ? (
+                          isAffiliateUrl(href) || (paid && /^https?:\/\//.test(href ?? "") && !/bitcoinarg\.news/.test(href ?? "")) ? (
                             <a
                               href={href}
                               title={title}

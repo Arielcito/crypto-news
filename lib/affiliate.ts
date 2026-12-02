@@ -1,4 +1,13 @@
 /**
+ * Etiquetas que marcan una nota como publicidad paga. Cualquier nota con una de
+ * estas etiquetas (se elige en el panel) sale con el aviso de "Publicidad",
+ * sus links externos como rel="sponsored" y fuera del sitemap de Google News.
+ */
+export const SPONSORED_TAG_SLUGS = ["publicidad", "patrocinado", "contenido-patrocinado", "sponsored"];
+
+export const isSponsoredTag = (slug: string) => SPONSORED_TAG_SLUGS.includes(slug.toLowerCase());
+
+/**
  * Dominios de enlaces de afiliado o pagos. Google pide marcarlos con
  * rel="sponsored", y la política editorial promete etiquetar el contenido
  * patrocinado. Sumar acá cada anunciante nuevo.
