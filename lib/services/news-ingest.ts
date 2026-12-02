@@ -27,6 +27,7 @@ import {
   type SearchResearch,
   type SearchResearchResult,
 } from '@/lib/services/search-research';
+import { latestSeoReport, type SeoReport } from '@/lib/services/seo-agent';
 import { createPost } from '@/lib/services/create-post';
 import { recategorizeBatch, type RecategorizeResult } from '@/lib/services/recategorize';
 import { FeedItem, articleText, parseFeed, parseNewsSitemap } from '@/lib/services/rss';
@@ -311,17 +312,23 @@ async function recentTitles(): Promise<string[]> {
 
 /** Búsquedas de Google Argentina de la corrida actual (se cargan al empezar). */
 let currentResearch: SearchResearch | null = null;
+/** Oportunidades que detectó el agente SEO (búsquedas que el sitio no cubre). */
+let currentSeo: SeoReport | null = null;
 
 function searchBlock(item: SourcedItem, text: string): string[] {
   const related = relevantSearches(currentResearch, `${item.title} ${item.description ?? ''} ${text.slice(0, 1500)}`);
   const trending = currentResearch?.trending ?? [];
-  if (!related.length && !trending.length) return [];
+  const gaps = (currentSeo?.oportunidades ?? []).map(o => o.busqueda);
+  if (!related.length && !trending.length && !gaps.length) return [];
   return [
     'Búsquedas reales en Google Argentina (de la investigación diaria):',
     ...(related.length
       ? ['Relacionadas con este tema, de la más buscada a la menos:', ...related.map(q => `- ${q}`)]
       : []),
     ...(trending.length ? [`Tendencias de hoy en Argentina sobre finanzas: ${trending.join(', ')}`] : []),
+    ...(gaps.length
+      ? [`Búsquedas que el sitio todavía no cubre (si esta nota responde alguna, usala como palabra clave y respondela en un subtítulo): ${gaps.join(', ')}`]
+      : []),
     '',
   ];
 }
@@ -588,6 +595,7 @@ export async function runIngest(): Promise<IngestSummary> {
     console.error('[ingest] Investigación de búsquedas falló:', errorMessage(error));
   }
   currentResearch = await latestSearchResearch().catch(() => null);
+  currentSeo = await latestSeoReport().catch(() => null);
 
   const [mediaItems, national] = await Promise.all([
     readFeeds(summary.feedErrors),
