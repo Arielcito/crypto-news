@@ -24,7 +24,8 @@ const TelegramChannel = nextDynamic(
   },
 );
 
-export const dynamic = "force-dynamic";
+// Se cachea y se regenera cada 120 s (antes se armaba en cada visita).
+export const revalidate = 120;
 
 type PostWithCategories = Awaited<ReturnType<typeof prisma.post.findMany>>[number] & {
   categories: { id: number; name: string; slug: string }[];

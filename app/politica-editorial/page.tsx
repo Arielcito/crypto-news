@@ -11,7 +11,8 @@ import {
   webPageSchema,
 } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+// Se cachea y se regenera cada 86400 s (antes se armaba en cada visita).
+export const revalidate = 86400;
 
 const PATH = "/politica-editorial";
 

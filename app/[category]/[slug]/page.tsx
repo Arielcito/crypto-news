@@ -59,6 +59,9 @@ function buildAuthorRef(author: Author | null) {
   };
 }
 
+// Se cachea y se regenera cada hora (antes se armaba en cada visita).
+export const revalidate = 3600;
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const post = await getPostBySlugServer(params.slug);
   if (!post) {

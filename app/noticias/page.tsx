@@ -16,7 +16,8 @@ import {
   getSiteIdentity,
 } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+// Se cachea y se regenera cada 300 s (antes se armaba en cada visita).
+export const revalidate = 300;
 
 /**
  * Archivo de todas las notas, con paginación en links reales (?page=N). La

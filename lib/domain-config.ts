@@ -38,6 +38,8 @@ export const domainConfigs = {
 } as const;
 
 function detectDomainFromHeaders(): string | null {
+  // En producción hay un solo dominio: no leer headers() permite cachear las páginas.
+  if (process.env.NODE_ENV === 'production') return null;
   try {
     const headersList = headers();
     const host = headersList.get('host');

@@ -13,7 +13,8 @@ import {
   webPageSchema,
 } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+// Se cachea y se regenera cada 120 s (antes se armaba en cada visita).
+export const revalidate = 120;
 
 const PATH = "/dolar-cripto";
 /** Los datos de CriptoYa se guardan 5 minutos para no consultar en cada visita. */

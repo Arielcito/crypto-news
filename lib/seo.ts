@@ -5,6 +5,8 @@ export const KNOWN_DOMAINS = ["bitcoinarg.news"] as const;
 export type KnownDomain = (typeof KNOWN_DOMAINS)[number];
 
 export function detectRequestDomain(): KnownDomain {
+  // En producción hay un solo dominio: no leer headers() permite cachear las páginas.
+  if (process.env.NODE_ENV === "production") return "bitcoinarg.news";
   try {
     const h = headers();
     const detected = h.get("x-detected-domain");
