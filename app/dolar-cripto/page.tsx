@@ -90,6 +90,7 @@ export default async function DolarCriptoPage() {
         ...(dollars.blue ? [{ label: "Dólar blue", value: pesos(dollars.blue) }] : []),
         ...(dollars.oficial ? [{ label: "Dólar oficial", value: pesos(dollars.oficial) }] : []),
         ...(dollars.ccl ? [{ label: "Dólar CCL", value: pesos(dollars.ccl) }] : []),
+        ...(dollars.tarjeta ? [{ label: "Dólar tarjeta", value: pesos(dollars.tarjeta) }] : []),
       ]
     : [];
 
