@@ -197,8 +197,9 @@ export async function postPendingToX(): Promise<{ postId: number | null; result:
       tags: { none: { slug: { in: SPONSORED_TAG_SLUGS } } },
     },
     orderBy: { date: 'desc' },
+    include: { categories: true },
   });
   if (!pending) return { postId: null, result: 'nada pendiente' };
-  const ok = await notifyX(pending as NotifiablePost);
+  const ok = await notifyX(pending);
   return { postId: pending.id, result: ok ? 'publicada' : 'no salió (ver logs [x])' };
 }
