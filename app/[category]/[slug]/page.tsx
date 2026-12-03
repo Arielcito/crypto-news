@@ -14,6 +14,7 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { TableOfContents } from "@/components/table-of-contents";
 import { JsonLd } from "@/components/json-ld";
 import { AuthorBio } from "@/components/author-bio";
+import { InstagramEmbed, instagramEmbedUrl } from "@/components/instagram-embed";
 import { seoOverrideFor } from "@/lib/services/seo-agent";
 import {
   getPostBySlugServer,
@@ -282,6 +283,16 @@ export default async function PostPage({ params }: PageProps) {
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
                       components={{
+                        // Un link solo a un posteo de Instagram, en su propio párrafo, se muestra embebido.
+                        p: ({ node, children }) => {
+                          const only = node?.children?.length === 1 ? node.children[0] : null;
+                          const href =
+                            only && only.type === "element" && only.tagName === "a"
+                              ? String(only.properties?.href ?? "")
+                              : "";
+                          const embed = instagramEmbedUrl(href);
+                          return embed ? <InstagramEmbed src={embed} href={href} /> : <p>{children}</p>;
+                        },
                         a: ({ href, children, title }) =>
                           isAffiliateUrl(href) || (paid && /^https?:\/\//.test(href ?? "") && !/bitcoinarg\.news/.test(href ?? "")) ? (
                             <a

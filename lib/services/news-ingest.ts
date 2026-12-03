@@ -1,4 +1,5 @@
 import { withAiDisclosure } from '@/lib/ai-disclosure';
+import { importFrancoPosts, type FrancoImportResult } from '@/lib/services/franco-posts';
 /**
  * Ingesta de noticias de bitcoinarg.news. Reemplaza a Make (RSS → planilla →
  * publicador): la dispara cada hora `.github/workflows/ingest-news.yml` contra
@@ -216,6 +217,7 @@ export interface IngestSummary {
   /** Notas automáticas ya publicadas que eran publicidad ajena y pasaron a borrador. */
   sponsoredSweep?: SponsoredSweepResult | { error: string };
   paidPublish?: PaidPublishResult | { error: string };
+  francoPosts?: FrancoImportResult | { error: string };
   /** Revisión de categorías de notas publicadas (tanda por corrida). */
   recategorize?: RecategorizeResult | { error: string } | { skipped: string };
   /** Reporte diario del dólar cripto (se publica una vez por día, desde las 9). */
@@ -582,6 +584,14 @@ export async function runIngest(): Promise<IngestSummary> {
   } catch (error) {
     summary.sponsoredSweep = { error: errorMessage(error) };
     console.error('[ingest] Barrido de publicidad falló:', errorMessage(error));
+  }
+
+  // Notas de Franco a partir de sus posteos de Instagram (content/franco-posts.json).
+  try {
+    summary.francoPosts = await importFrancoPosts();
+    if (summary.francoPosts.length) console.log('[ingest] Notas de Franco:', JSON.stringify(summary.francoPosts));
+  } catch (error) {
+    summary.francoPosts = { error: errorMessage(error) };
   }
 
   // Notas pagas pedidas por el dueño: se publican con la etiqueta Publicidad.
