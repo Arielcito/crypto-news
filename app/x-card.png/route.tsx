@@ -89,7 +89,7 @@ export async function GET(request: Request) {
           display: 'flex',
           position: 'relative',
           backgroundColor: '#0d0d0d',
-          fontFamily: fonts.length ? 'Inter' : undefined,
+          ...(fonts.length ? { fontFamily: 'Inter' } : {}),
           border: `6px solid ${ORANGE}`,
         }}
       >
