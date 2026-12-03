@@ -110,6 +110,24 @@ async function tweetsUsed(): Promise<number | null> {
   }
 }
 
+/** Placa con la identidad de Instagram (app/x-card.png): titular de portada + etiqueta. */
+export function cardUrl(post: NotifiablePost, copy: XCopy): string {
+  const params = new URLSearchParams({ id: String(post.id), t: copy.portada, k: copy.etiqueta });
+  return `https://bitcoinarg.news/x-card.png?${params.toString()}`;
+}
+
+/**
+ * De 0 a 7 (hora argentina) no se publica: a esa hora casi nadie del público
+ * está mirando, y los primeros minutos deciden el alcance del tweet. La nota
+ * queda pendiente y sale en la primera carga de la mañana.
+ */
+function quietHours(now = new Date()): boolean {
+  const hour = Number(
+    now.toLocaleString('en-US', { hour: 'numeric', hour12: false, timeZone: 'America/Argentina/Buenos_Aires' }),
+  ) % 24;
+  return hour < 7;
+}
+
 /**
  * Título y bajada hasta los 280. PostProxy rechaza links en el cuerpo de un post
  * de X (422): se sacan las URLs sueltas de la bajada, el link va en la primera
@@ -122,7 +140,7 @@ export function buildTweet(post: NotifiablePost, copy?: XCopy | null) {
     return {
       post: { body: copy.tweet },
       profiles: [X_PROFILE_ID],
-      ...(post.featuredMedia ? { media: [post.featuredMedia] } : {}),
+      media: [cardUrl(post, copy)],
       thread: [...copy.hilo.map((body) => ({ body })), link],
     };
   }
@@ -165,6 +183,11 @@ export async function notifyX(post: NotifiablePost): Promise<boolean> {
 
   if (post.xPostedAt) {
     console.log(`[x] post ${post.id} ya publicado el ${post.xPostedAt.toISOString()}`);
+    return false;
+  }
+
+  if (quietHours()) {
+    console.log(`[x] post ${post.id} queda en espera (madrugada)`);
     return false;
   }
 
@@ -218,14 +241,17 @@ export async function notifyX(post: NotifiablePost): Promise<boolean> {
 }
 
 /**
- * Publica en X la nota pendiente más reciente (sin xPostedAt, de las últimas
+ * Publica en X la nota pendiente más fuerte (sin xPostedAt, de las últimas
  * 12 h), respetando el espaciado y la cuota. Corre en cada carga de noticias.
  * Las notas pagas (etiqueta Publicidad) no salen en X.
  */
 export async function postPendingToX(): Promise<{ postId: number | null; result: string }> {
   if (!API_KEY) return { postId: null, result: 'sin clave de PostProxy' };
+  if (quietHours()) return { postId: null, result: 'espera (madrugada)' };
   if (await tooSoon()) return { postId: null, result: 'espera (menos de 90 min de la última)' };
-  const pending = await prisma.post.findFirst({
+  // De lo pendiente sale lo más fuerte, no lo último: la relevancia que puso la
+  // carga de noticias (calibrada con lo que más rinde en Instagram) decide.
+  const candidates = await prisma.post.findMany({
     where: {
       domain: 'bitcoinarg.news',
       status: 'publish',
@@ -236,8 +262,18 @@ export async function postPendingToX(): Promise<{ postId: number | null; result:
     },
     orderBy: { date: 'desc' },
     include: { categories: true },
+    take: 20,
   });
-  if (!pending) return { postId: null, result: 'nada pendiente' };
+  if (!candidates.length) return { postId: null, result: 'nada pendiente' };
+  const scores = await prisma.ingestedItem.findMany({
+    where: { postId: { in: candidates.map((c) => c.id) }, relevancia: { not: null } },
+    select: { postId: true, relevancia: true },
+  });
+  const score = new Map(scores.map((row) => [row.postId, row.relevancia ?? 0]));
+  // Notas cargadas a mano (sin relevancia) cuentan como fuertes: alguien las eligió.
+  const pending = [...candidates].sort((a, b) => (score.get(b.id) ?? 80) - (score.get(a.id) ?? 80))[0];
+  // Altcoins de nicho y datos sin movimiento rinden poco y diluyen la cuenta: no salen.
+  if ((score.get(pending.id) ?? 80) < 40) return { postId: null, result: 'nada fuerte pendiente' };
   const ok = await notifyX(pending);
   return { postId: pending.id, result: ok ? 'publicada' : 'no salió (ver logs [x])' };
 }
