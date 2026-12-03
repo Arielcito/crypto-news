@@ -61,7 +61,10 @@ async function tweetsUsed(): Promise<number | null> {
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     });
     if (!response.ok) {
-      console.error(`[x] PostProxy respondió ${response.status} al leer la cuota`);
+      const detail = (await response.text().catch(() => '')).slice(0, 300);
+      console.error(
+        `[x] PostProxy respondió ${response.status} al leer la cuota (server=${response.headers.get('server')}): ${detail}`,
+      );
       return null;
     }
     const { data } = (await response.json()) as { data?: ProxyPost[] };
