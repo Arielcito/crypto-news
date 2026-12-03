@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { escapeHtml, sendTelegramMessage } from '@/lib/services/telegram';
 import { buildPostUrl, stripMarkdown, type NotifiablePost } from '@/lib/services/discord';
 import { generateXCopy, type XCopy } from '@/lib/services/x-copy';
 import { SPONSORED_TAG_SLUGS } from '@/lib/affiliate';
@@ -51,6 +52,38 @@ export function tweetsInLastDay(posts: ProxyPost[], now: number): number {
   return used;
 }
 
+/**
+ * Avisa por Telegram a los admins cuando PostProxy rechaza la cuenta (pago
+ * vencido, clave revocada): sin esto X deja de publicar sin que nadie se entere.
+ * Una vez por día como máximo, con una fila marcadora `alerta-x:<fecha AR>`.
+ */
+async function alertProxyFailure(status: number, detail: string): Promise<void> {
+  if (![401, 402, 403].includes(status)) return;
+  try {
+    const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
+    const link = `alerta-x:${date}`;
+    if (await prisma.ingestedItem.findUnique({ where: { link }, select: { id: true } })) return;
+    await prisma.ingestedItem.create({
+      data: { link, title: `Alerta X ${date}`, status: 'error', detail: `${status} ${detail}`.slice(0, 500) },
+    });
+    const admins = await prisma.user.findMany({
+      where: { isActive: true, role: 'ADMIN', telegramChatId: { not: null } },
+      select: { telegramChatId: true },
+    });
+    const text = [
+      '⚠️ <b>X dejó de publicar</b>',
+      `PostProxy respondió ${status}: ${escapeHtml(detail.slice(0, 300))}`,
+      '',
+      'Revisá la suscripción y la clave en app.postproxy.dev. Las notas se siguen publicando en la web; las de X quedan en espera.',
+    ].join('\n');
+    for (const admin of admins) {
+      if (admin.telegramChatId) await sendTelegramMessage(admin.telegramChatId, text);
+    }
+  } catch (error) {
+    console.error('[x] no se pudo avisar la falla de PostProxy:', error instanceof Error ? error.message : String(error));
+  }
+}
+
 // ponytail: una página de 100 posts de la cuenta (todas las redes) alcanza para
 // cubrir 24 h; si algún día se publican más de 100 por día hay que paginar.
 async function tweetsUsed(): Promise<number | null> {
@@ -65,6 +98,7 @@ async function tweetsUsed(): Promise<number | null> {
       console.error(
         `[x] PostProxy respondió ${response.status} al leer la cuota (server=${response.headers.get('server')}): ${detail}`,
       );
+      await alertProxyFailure(response.status, detail);
       return null;
     }
     const { data } = (await response.json()) as { data?: ProxyPost[] };
@@ -163,6 +197,7 @@ export async function notifyX(post: NotifiablePost): Promise<boolean> {
     if (!response.ok) {
       const detail = await response.text().catch(() => '');
       console.error(`[x] PostProxy respondió ${response.status}: ${detail.slice(0, 200)}`);
+      await alertProxyFailure(response.status, detail);
       return false;
     }
   } catch (error) {
