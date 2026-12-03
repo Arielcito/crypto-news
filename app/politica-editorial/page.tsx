@@ -133,18 +133,25 @@ export default function PoliticaEditorialPage() {
           <h2>4. Uso de inteligencia artificial</h2>
           <ul>
             <li>
-              Parte de nuestras notas de actualidad parten de la cobertura de otros
-              medios especializados, que citamos al pie con enlace. Para esas notas
-              usamos inteligencia artificial para preparar un primer borrador en
-              español a partir de la fuente.
+              Parte de nuestras notas de actualidad se elaboran con herramientas de
+              inteligencia artificial a partir de fuentes primarias (comunicados del
+              BCRA, la CNV, ARCA, la UIF y el Boletín Oficial) y de medios especializados,
+              que citamos con enlace.
             </li>
             <li>
-              Ese borrador no se publica solo: un editor lo revisa, verifica los datos,
-              agrega contexto local y lo aprueba antes de publicarlo.
+              Antes de publicarse, cada nota pasa controles automáticos: tiene que
+              enlazar al menos una fuente distinta del medio de origen, cruzar los datos
+              con la fuente original, superar un mínimo de relevancia para el lector
+              argentino y no ser publicidad de terceros. Si no los cumple, no se publica.
+            </li>
+            <li>
+              El equipo editorial revisa las notas publicadas y corrige o retira las que
+              tengan errores. Si encontrás uno, escribinos a{" "}
+              <a href="mailto:info@bitcoinarg.news">info@bitcoinarg.news</a>.
             </li>
             <li>
               Esas notas se firman como <strong>Redacción</strong> y llevan al pie la
-              aclaración de que se elaboraron con asistencia de IA. Las notas con firma
+              aclaración de que se elaboraron con herramientas de IA. Las notas con firma
               personal las escribe esa persona.
             </li>
             <li>
