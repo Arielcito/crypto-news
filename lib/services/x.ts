@@ -1,5 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { buildPostUrl, stripMarkdown, type NotifiablePost } from '@/lib/services/discord';
+import { generateXCopy, type XCopy } from '@/lib/services/x-copy';
+import { SPONSORED_TAG_SLUGS } from '@/lib/affiliate';
 
 const POSTPROXY_API = 'https://api.postproxy.dev/api';
 const API_KEY = process.env.POSTPROXY_API_KEY;
@@ -9,6 +11,14 @@ const X_PROFILE_ID = 'lmUevv';
 const SEND_TIMEOUT_MS = 10000;
 
 const TWEET_MAX = 280;
+/**
+ * Espacio mínimo entre dos publicaciones en X: el algoritmo baja el alcance de
+ * las cuentas que publican muchas veces seguidas. Lo que no sale en el momento
+ * lo publica después `postPendingToX` (corre en cada carga de noticias).
+ */
+const MIN_GAP_MS = 90 * 60 * 1000;
+/** Notas más viejas que esto ya no se publican en X (dejan de ser noticia). */
+const PENDING_WINDOW_MS = 12 * 60 * 60 * 1000;
 
 /**
  * Tweets (post + respuestas del hilo) que PostProxy deja publicar en X en 24 h
@@ -69,7 +79,17 @@ async function tweetsUsed(): Promise<number | null> {
  * respuesta del hilo, y la portada se sube en el post principal porque sin link
  * X no arma tarjeta.
  */
-export function buildTweet(post: NotifiablePost) {
+export function buildTweet(post: NotifiablePost, copy?: XCopy | null) {
+  const link = { body: `Nota completa 👉 ${buildPostUrl(post)}` };
+  if (copy) {
+    return {
+      post: { body: copy.tweet },
+      profiles: [X_PROFILE_ID],
+      ...(post.featuredMedia ? { media: [post.featuredMedia] } : {}),
+      thread: [...copy.hilo.map((body) => ({ body })), link],
+    };
+  }
+  // Respaldo si la IA no responde: título y bajada.
   const title =
     post.title.length <= TWEET_MAX ? post.title : `${post.title.slice(0, TWEET_MAX - 1)}…`;
   const room = TWEET_MAX - title.length - 2;
@@ -80,8 +100,18 @@ export function buildTweet(post: NotifiablePost) {
     post: { body: excerpt ? `${title}\n\n${excerpt}` : title },
     profiles: [X_PROFILE_ID],
     ...(post.featuredMedia ? { media: [post.featuredMedia] } : {}),
-    thread: [{ body: `Nota completa: ${buildPostUrl(post)}` }],
+    thread: [link],
   };
+}
+
+/** true si pasó menos de MIN_GAP_MS desde la última nota publicada en X. */
+async function tooSoon(): Promise<boolean> {
+  const last = await prisma.post.findFirst({
+    where: { xPostedAt: { not: null } },
+    orderBy: { xPostedAt: 'desc' },
+    select: { xPostedAt: true },
+  });
+  return Boolean(last?.xPostedAt && Date.now() - last.xPostedAt.getTime() < MIN_GAP_MS);
 }
 
 /**
@@ -101,10 +131,15 @@ export async function notifyX(post: NotifiablePost): Promise<boolean> {
     return false;
   }
 
+  // Espaciado: si hace poco salió otra, esta queda para postPendingToX.
+  if (await tooSoon()) {
+    console.log(`[x] post ${post.id} queda en espera (última publicación hace menos de 90 min)`);
+    return false;
+  }
+
   // Sin cuota no se manda: PostProxy acepta igual (201) y X lo rechaza después,
   // con lo que la nota quedaba marcada como publicada sin haber salido.
-  // ponytail: los lugares se reparten por orden de llegada, no por relevancia.
-  const tweet = buildTweet(post);
+  const tweet = buildTweet(post, await generateXCopy(post));
   const used = await tweetsUsed();
   if (used === null) return false;
   if (used + 1 + tweet.thread.length > X_DAILY_QUOTA) {
@@ -142,4 +177,29 @@ export async function notifyX(post: NotifiablePost): Promise<boolean> {
   }
 
   return true;
+}
+
+/**
+ * Publica en X la nota pendiente más reciente (sin xPostedAt, de las últimas
+ * 12 h), respetando el espaciado y la cuota. Corre en cada carga de noticias.
+ * Las notas pagas (etiqueta Publicidad) no salen en X.
+ */
+export async function postPendingToX(): Promise<{ postId: number | null; result: string }> {
+  if (!API_KEY) return { postId: null, result: 'sin clave de PostProxy' };
+  if (await tooSoon()) return { postId: null, result: 'espera (menos de 90 min de la última)' };
+  const pending = await prisma.post.findFirst({
+    where: {
+      domain: 'bitcoinarg.news',
+      status: 'publish',
+      isActive: true,
+      xPostedAt: null,
+      date: { gte: new Date(Date.now() - PENDING_WINDOW_MS) },
+      tags: { none: { slug: { in: SPONSORED_TAG_SLUGS } } },
+    },
+    orderBy: { date: 'desc' },
+    include: { categories: true },
+  });
+  if (!pending) return { postId: null, result: 'nada pendiente' };
+  const ok = await notifyX(pending);
+  return { postId: pending.id, result: ok ? 'publicada' : 'no salió (ver logs [x])' };
 }
