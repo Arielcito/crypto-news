@@ -32,25 +32,21 @@ async function toDataUrl(url: string, maxBytes = 6_000_000): Promise<string | nu
   }
 }
 
-// Inter en negrita para el titular; si Google Fonts no responde se usa la fuente por defecto.
+// Inter (woff, que satori lee) desde el CDN de Fontsource; si no responde, fuente por defecto.
 async function loadFont(weight: number): Promise<ArrayBuffer | null> {
   try {
-    const css = await (
-      await fetch(`https://fonts.googleapis.com/css2?family=Inter:wght@${weight}`, {
-        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 6.1) AppleWebKit/534.30 (KHTML, like Gecko) Safari/534.30' },
-        signal: AbortSignal.timeout(5000),
-      })
-    ).text();
-    const src = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-    if (!src) return null;
-    return await (await fetch(src, { signal: AbortSignal.timeout(5000) })).arrayBuffer();
+    const response = await fetch(
+      `https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-${weight}-normal.woff`,
+      { signal: AbortSignal.timeout(5000) },
+    );
+    return response.ok ? await response.arrayBuffer() : null;
   } catch {
     return null;
   }
 }
 
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
   const id = Number(searchParams.get('id'));
   const title = (searchParams.get('t') ?? '').slice(0, 110);
   const kicker = (searchParams.get('k') ?? '').slice(0, 40).toUpperCase();
@@ -62,7 +58,7 @@ export async function GET(request: Request) {
 
   const [background, logo, bold, medium] = await Promise.all([
     post?.featuredMedia ? toDataUrl(post.featuredMedia) : Promise.resolve(null),
-    toDataUrl(`${origin}/bitcoinarg/logo.png`),
+    toDataUrl('https://bitcoinarg.news/bitcoinarg/logo.png'),
     loadFont(800),
     loadFont(500),
   ]);
