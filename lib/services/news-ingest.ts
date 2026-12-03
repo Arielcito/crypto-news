@@ -1,3 +1,4 @@
+import { withAiDisclosure } from '@/lib/ai-disclosure';
 /**
  * Ingesta de noticias de bitcoinarg.news. Reemplaza a Make (RSS → planilla →
  * publicador): la dispara cada hora `.github/workflows/ingest-news.yml` contra
@@ -111,8 +112,6 @@ const autopublish = () =>
   process.env.INGEST_AUTOPUBLISH === 'true' ||
   (process.env.INGEST_AUTOPUBLISH !== 'false' && Date.now() >= AUTOPUBLISH_FROM);
 /** Aviso al pie: Google pide decir cómo se usó la automatización. */
-const AI_DISCLOSURE =
-  '\n\n*Esta nota fue elaborada por la Redacción de BITCOINARG.news con asistencia de inteligencia artificial, a partir de la fuente citada y las fuentes enlazadas en el texto.*';
 const CATEGORIES: Record<number, string> = {
   176: 'Adopción',
   174: 'Regulación',
@@ -536,7 +535,7 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
   try {
     const { post, cover } = await createPost({
       title: rewrite.title,
-      content: rewrite.content.trimEnd() + AI_DISCLOSURE,
+      content: withAiDisclosure(rewrite.content),
       excerpt: rewrite.excerpt,
       domain: DOMAIN,
       status: publishNow ? 'publish' : 'draft',

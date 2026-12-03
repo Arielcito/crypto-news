@@ -1,3 +1,5 @@
+import { AI_DISCLOSURE_MARK, withAiDisclosure } from '@/lib/ai-disclosure';
+import { SPONSORED_TAG_SLUGS } from '@/lib/affiliate';
 import { prisma } from '@/lib/prisma';
 
 const DOMAIN = 'bitcoinarg.news';
@@ -9,9 +11,7 @@ const LEGACY_DEFAULT_AUTHOR_SLUG = 'franco-villabona';
  */
 const LEGACY_CUTOFF = new Date('2026-12-02T03:00:00Z');
 const REDACCION_SLUG = 'redaccion-bitcoinarg';
-const DISCLOSURE_MARK = 'con asistencia de inteligencia artificial';
-const DISCLOSURE =
-  '\n\n*Esta nota fue elaborada por la Redacción de BITCOINARG.news con asistencia de inteligencia artificial, a partir de la fuente citada.*';
+
 
 export interface FixIngestedAuthorsResult {
   ingestedPosts: number;
@@ -41,11 +41,12 @@ export async function fixIngestedAuthors({ dryRun = false } = {}): Promise<FixIn
   const postIds = ingested.map((i) => i.postId as number);
 
   const posts = await prisma.post.findMany({
-    where: { id: { in: postIds }, domain: DOMAIN },
+    // Las notas pagas (etiqueta Publicidad) no son de la Redacción: no se tocan.
+    where: { id: { in: postIds }, domain: DOMAIN, tags: { none: { slug: { in: SPONSORED_TAG_SLUGS } } } },
     select: { id: true, content: true, authorRefId: true },
   });
   const toFix = posts.filter(
-    (p) => p.authorRefId !== redaccion.id || !p.content.includes(DISCLOSURE_MARK)
+    (p) => p.authorRefId !== redaccion.id || !p.content.includes(AI_DISCLOSURE_MARK)
   );
 
   const otherPostsWithAnotherAuthor = await prisma.post.count({
@@ -59,7 +60,7 @@ export async function fixIngestedAuthors({ dryRun = false } = {}): Promise<FixIn
         where: { id: p.id },
         data: {
           authorRefId: redaccion.id,
-          ...(p.content.includes(DISCLOSURE_MARK) ? {} : { content: p.content.trimEnd() + DISCLOSURE }),
+          ...(p.content.includes(AI_DISCLOSURE_MARK) ? {} : { content: withAiDisclosure(p.content) }),
         },
       });
       updated++;
