@@ -30,6 +30,10 @@ export interface CreatePostInput {
   tags?: unknown;
   featuredMedia?: unknown;
   mirrorMedia?: boolean;
+  /** Slug del autor que firma (por defecto, la firma del dominio: la Redacción). */
+  authorSlug?: string;
+  /** Slug fijo (si no, se arma desde el título). */
+  slug?: string;
 }
 
 export interface CreatePostResult {
@@ -77,7 +81,7 @@ export async function createPost(input: CreatePostInput): Promise<CreatePostResu
     }
   }
 
-  const slug = generateSlug(title);
+  const slug = input.slug?.trim() || generateSlug(title);
 
   /*
    * Una imagen que vive en el servidor de la fuente se copia a Blob para que el
@@ -135,7 +139,14 @@ export async function createPost(input: CreatePostInput): Promise<CreatePostResu
     tags: tagIds.length,
   });
 
-  const authorRefId = await getDefaultAuthorId(domain);
+  const authorRefId = input.authorSlug
+    ? (
+        await prisma.author.findFirst({
+          where: { domain, slug: input.authorSlug, isActive: true },
+          select: { id: true },
+        })
+      )?.id ?? (await getDefaultAuthorId(domain))
+    : await getDefaultAuthorId(domain);
 
   const data: Prisma.PostCreateInput = {
     title,
