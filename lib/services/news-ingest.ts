@@ -1,5 +1,6 @@
 import { withAiDisclosure } from '@/lib/ai-disclosure';
 import { postPendingToX } from '@/lib/services/x';
+import { refreshXLearning } from '@/lib/services/x-learning';
 import { importFrancoPosts, type FrancoImportResult } from '@/lib/services/franco-posts';
 /**
  * Ingesta de noticias de bitcoinarg.news. Reemplaza a Make (RSS → planilla →
@@ -220,6 +221,7 @@ export interface IngestSummary {
   paidPublish?: PaidPublishResult | { error: string };
   francoPosts?: FrancoImportResult | { error: string };
   xPending?: { postId: number | null; result: string } | { error: string };
+  xLearning?: { status: string; tweets?: number };
   /** Revisión de categorías de notas publicadas (tanda por corrida). */
   recategorize?: RecategorizeResult | { error: string } | { skipped: string };
   /** Reporte diario del dólar cripto (se publica una vez por día, desde las 9). */
@@ -689,6 +691,7 @@ export async function runIngest(): Promise<IngestSummary> {
 
   // X: la nota pendiente más reciente, respetando el espaciado entre publicaciones.
   try {
+    summary.xLearning = await refreshXLearning();
     summary.xPending = await postPendingToX();
   } catch (error) {
     summary.xPending = { error: errorMessage(error) };

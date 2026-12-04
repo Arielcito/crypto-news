@@ -3,20 +3,22 @@ import { createPost } from '@/lib/services/create-post';
 import { PLATFORMS } from '@/lib/criptoya';
 
 /**
- * Reporte diario "Dólar cripto hoy": cotización del USDT en pesos en los
- * exchanges argentinos, con datos públicos de CriptoYa. Es contenido propio
- * (los números se calculan en el momento) y es lo que la gente busca a diario.
- * No usa IA: el texto se arma con los datos.
+ * Cierre semanal del dólar cripto: los viernes a la tarde, cotización del USDT
+ * en pesos en los exchanges argentinos y cuánto cambió contra el viernes
+ * anterior, con datos públicos de CriptoYa. Antes era diario y se repetía; la
+ * cotización del día ya está en vivo en /dolar-cripto. No usa IA.
  */
 
 const DOMAIN = 'bitcoinarg.news';
 const STABLECOINS_CATEGORY = 162;
-const TITLE_PREFIX = 'Dólar cripto hoy';
+const TITLE_PREFIX = 'Cierre semanal del dólar cripto';
+/** Viernes = 5. */
+const WEEKDAY_AR = 5;
 const USDT_URL = 'https://criptoya.com/api/usdt/ars/100';
 const DOLAR_URL = 'https://criptoya.com/api/dolar';
 const TIMEOUT_MS = 15_000;
-/** Se publica a partir de esta hora argentina, para tener el mercado ya activo. */
-const FROM_HOUR_AR = 9;
+/** Se publica el viernes a partir de esta hora argentina, con la semana cerrada. */
+const FROM_HOUR_AR = 18;
 
 interface Quote {
   exchange: string;
@@ -68,23 +70,40 @@ function arDateParts(now: Date) {
   const month = String(ar.getUTCMonth() + 1).padStart(2, '0');
   const time = `${String(ar.getUTCHours()).padStart(2, '0')}:${String(ar.getUTCMinutes()).padStart(2, '0')}`;
   const startOfDay = new Date(Date.UTC(ar.getUTCFullYear(), ar.getUTCMonth(), ar.getUTCDate(), 3));
-  return { day, month, year: ar.getUTCFullYear(), time, hour: ar.getUTCHours(), startOfDay };
+  return { day, month, year: ar.getUTCFullYear(), time, hour: ar.getUTCHours(), weekday: ar.getUTCDay(), startOfDay };
 }
 
 export type DolarCriptoResult =
   | { status: 'published'; postId: number; exchanges: number }
   | { status: 'skipped'; reason: string };
 
-/** Publica el reporte del día si todavía no existe. Nunca lanza: devuelve el motivo. */
+/** Promedio del USDT que dejó el cierre anterior (sale del copete: "promedio a $1.766,36"). */
+async function previousClose(before: Date): Promise<number | null> {
+  // El viernes anterior: el cierre semanal o, al principio, el reporte diario de ese día.
+  const last = await prisma.post.findFirst({
+    where: {
+      domain: DOMAIN,
+      OR: [{ title: { startsWith: TITLE_PREFIX } }, { title: { startsWith: 'Dólar cripto hoy' } }],
+      date: { gte: new Date(before.getTime() - 8 * 24 * 3600_000), lte: new Date(before.getTime() - 6 * 24 * 3600_000) },
+    },
+    orderBy: { date: 'desc' },
+    select: { excerpt: true },
+  });
+  const match = last?.excerpt?.match(/promedio a \$([\d.]+,\d{2})/);
+  return match ? Number(match[1].replace(/\./g, '').replace(',', '.')) : null;
+}
+
+/** Publica el cierre del viernes si todavía no existe. Nunca lanza: devuelve el motivo. */
 export async function publishDolarCriptoReport(now = new Date()): Promise<DolarCriptoResult> {
-  const { day, month, year, time, hour, startOfDay } = arDateParts(now);
-  if (hour < FROM_HOUR_AR) return { status: 'skipped', reason: 'todavía no son las 9' };
+  const { day, month, year, time, hour, weekday, startOfDay } = arDateParts(now);
+  if (weekday !== WEEKDAY_AR) return { status: 'skipped', reason: 'solo los viernes' };
+  if (hour < FROM_HOUR_AR) return { status: 'skipped', reason: 'el viernes desde las 18' };
 
   const existing = await prisma.post.findFirst({
     where: { domain: DOMAIN, title: { startsWith: TITLE_PREFIX }, date: { gte: startOfDay } },
     select: { id: true },
   });
-  if (existing) return { status: 'skipped', reason: 'ya publicado hoy' };
+  if (existing) return { status: 'skipped', reason: 'ya publicado esta semana' };
 
   const [usdtData, dolarData] = await Promise.all([
     getJson(USDT_URL),
@@ -102,8 +121,17 @@ export async function publishDolarCriptoReport(now = new Date()): Promise<DolarC
   const gap = (priciest.buy / cheapest.buy - 1) * 100;
   const mep = dolarData ? parseMep(dolarData) : null;
 
-  const title = `${TITLE_PREFIX}: cuánto cuesta el USDT en los exchanges argentinos (${day}/${month})`;
-  const excerpt = `El USDT cotiza en promedio a ${pesos(avgBuy)} en ${quotes.length} exchanges argentinos, con una diferencia de ${pct(gap)} entre el más barato y el más caro`;
+  const prev = await previousClose(startOfDay);
+  const change = prev ? (avgBuy / prev - 1) * 100 : null;
+  const changeText =
+    change === null
+      ? ''
+      : Math.abs(change) < 0.05
+        ? ' Quedó prácticamente igual que el viernes pasado.'
+        : ` ${change > 0 ? 'Subió' : 'Bajó'} ${pct(Math.abs(change))} contra el cierre del viernes pasado (${pesos(prev!)}).`;
+
+  const title = `${TITLE_PREFIX}: el USDT cerró la semana a ${pesos(avgBuy)} (${day}/${month})`;
+  const excerpt = `El USDT cerró la semana con un promedio a ${pesos(avgBuy)} en ${quotes.length} exchanges argentinos${change === null ? '' : `, ${change >= 0 ? '+' : '-'}${pct(Math.abs(change))} en la semana`}`;
 
   const rows = byBuy
     .map(q => `| ${q.exchange} | ${pesos(q.buy)} | ${pesos(q.sell)} | ${q.buy > q.sell ? pct((q.buy / q.sell - 1) * 100) : '0%'} |`)
@@ -113,7 +141,7 @@ export async function publishDolarCriptoReport(now = new Date()): Promise<DolarC
     ? `El dólar MEP cotiza a ${pesos(mep)}, así que el USDT promedio está ${pct(Math.abs((avgBuy / mep - 1) * 100))} ${avgBuy >= mep ? 'por encima' : 'por debajo'} del MEP.`
     : '';
 
-  const content = `El USDT se compra hoy a un promedio de **${pesos(avgBuy)}** en ${quotes.length} exchanges y billeteras que operan en Argentina. El más barato para comprar es **${cheapest.exchange}** (${pesos(cheapest.buy)}) y el que más paga al vender es **${bestSell.exchange}** (${pesos(bestSell.sell)}). Entre el exchange más barato y el más caro hay una diferencia de ${pct(gap)}. ${mepParagraph}
+  const content = `El USDT cerró la semana a un promedio de **${pesos(avgBuy)}** en ${quotes.length} exchanges y billeteras que operan en Argentina.${changeText} El más barato para comprar es **${cheapest.exchange}** (${pesos(cheapest.buy)}) y el que más paga al vender es **${bestSell.exchange}** (${pesos(bestSell.sell)}). Entre el exchange más barato y el más caro hay una diferencia de ${pct(gap)}. ${mepParagraph}
 
 ## Cotización del USDT en cada exchange
 
