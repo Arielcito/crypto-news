@@ -13,6 +13,8 @@ const API_KEY = process.env.POSTPROXY_API_KEY;
 const WINDOW_DAYS = 30;
 const TIMEOUT_MS = 15_000;
 const MARKER = 'x-aprendizaje:';
+/** Subir al cambiar el cálculo, para rehacer el resumen del día. */
+const VERSION = 'v2';
 const TZ = 'America/Argentina/Buenos_Aires';
 
 interface ProxyListPost {
@@ -119,7 +121,7 @@ export async function refreshXLearning(): Promise<{ status: string; tweets?: num
   if (!API_KEY) return { status: 'sin clave de PostProxy' };
   const fecha = arDate();
   try {
-    if (await prisma.ingestedItem.findUnique({ where: { link: `${MARKER}${fecha}` }, select: { id: true } })) {
+    if (await prisma.ingestedItem.findUnique({ where: { link: `${MARKER}${fecha}:${VERSION}` }, select: { id: true } })) {
       return { status: 'already-done' };
     }
     const list = await proxyGet<{ data?: ProxyListPost[] }>('/posts?per_page=100');
@@ -153,7 +155,8 @@ export async function refreshXLearning(): Promise<{ status: string; tweets?: num
       const created = new Date(p.created_at!);
       const impresiones = Number(s.impressions ?? 0);
       const meGusta = Number(s.likes ?? 0);
-      const respuestas = Number(s.replies ?? s.comments ?? 0);
+      // X cuenta como respuestas las del propio hilo (el link y los tweets extra): se descuentan.
+      const respuestas = Math.max(0, Number(s.replies ?? s.comments ?? 0) - (p.thread?.length ?? 0));
       const reposts = Number(s.reposts ?? s.retweets ?? 0) + Number(s.quotes ?? 0);
       const body = (p.body ?? '').trim();
       datos.push({
@@ -174,7 +177,7 @@ export async function refreshXLearning(): Promise<{ status: string; tweets?: num
 
     const resumen = summarize(datos, fecha);
     await prisma.ingestedItem.create({
-      data: { link: `${MARKER}${fecha}`, title: `Aprendizaje X ${fecha}`, status: 'skipped', detail: JSON.stringify(resumen) },
+      data: { link: `${MARKER}${fecha}:${VERSION}`, title: `Aprendizaje X ${fecha}`, status: 'skipped', detail: JSON.stringify(resumen) },
     });
     return { status: 'done', tweets: datos.length };
   } catch (error) {
