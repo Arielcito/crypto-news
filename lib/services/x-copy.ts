@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { z } from 'zod';
+import { latestXLearning, learningBlock } from '@/lib/services/x-learning';
 
 /**
  * Texto de los tweets de cada nota, escrito para X y no como "título + link":
@@ -35,6 +36,7 @@ Qué devolvés:
 - etiqueta: sección de la placa, 1 a 3 palabras separadas por " · " (por ejemplo "BITCOIN · MERCADO", "ARGENTINA · BCRA", "REGULACIÓN", "STABLECOINS", "WALL STREET · MERCADOS").
 - tweet: hasta 260 caracteres. Una primera línea fuerte (el hecho con el número o el nombre propio), un salto de línea, y una o dos oraciones con el contexto o el ángulo argentino si existe. Tiene que aportar algo que la placa no dice: no copies la portada. Como mucho 1 emoji, y 1 hashtag solo si es el tema del día ($BTC, #Bitcoin, #USDT). Sin links ni "link en la respuesta" ni "nota completa".
 - hilo: solo para noticias fuertes (afecta al dólar, al BCRA, la CNV o ARCA, impuestos, bitcoin cruzando un número redondo, hackeos grandes, gobiernos o grandes instituciones). Entonces 1 o 2 tweets de hasta 260 caracteres con datos nuevos que no estén en el principal; el último puede cerrar con una pregunta concreta sobre la noticia que invite a responder (por ejemplo "¿Lo usarías si lo habilitan acá?"), nunca un "¿qué opinás?" genérico. Si la noticia es común, hilo vacío [].
+- La prioridad es informar y generar conversación: las respuestas son lo que más alcance da en X. Cuando la noticia lo permite (afecta el bolsillo, divide opiniones, toca a Argentina), cerrá el tweet principal con una pregunta concreta y fácil de contestar. No en todos: si la noticia es puramente informativa, informá.
 - Prohibido: inventar datos (todo sale de la nota), recomendar comprar o vender, prometer ganancias, mayúsculas sostenidas, sonar a bot o a comunicado de prensa.`;
 
 export async function generateXCopy(post: {
@@ -50,7 +52,7 @@ export async function generateXCopy(post: {
     const response = await client.messages.parse({
       model: MODEL,
       max_tokens: 1200,
-      system: SYSTEM,
+      system: [SYSTEM, learningBlock(await latestXLearning().catch(() => null))].filter(Boolean).join('\n\n'),
       messages: [
         {
           role: 'user',
