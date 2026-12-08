@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dato-contexto",
+    "activo": true,
+    "desde": "2026-12-08",
+    "instruccion": "Primera línea: el hecho con el número o el nombre propio. Después, en una o dos oraciones, el contexto que lo vuelve importante o el ángulo argentino. Sin pregunta."
+  },
+  {
+    "id": "pregunta",
+    "activo": true,
+    "desde": "2026-12-08",
+    "instruccion": "El hecho con el dato clave en una o dos oraciones, y cerrá con una pregunta concreta y fácil de contestar sobre la noticia (por ejemplo \"¿Lo usarías?\", \"¿Compra o espera?\"). Nada de \"¿qué opinás?\" genérico."
+  },
+  {
+    "id": "gancho",
+    "activo": true,
+    "desde": "2026-12-08",
+    "instruccion": "Primera línea: una frase corta e interpretativa que genere curiosidad sin exagerar ni mentir (por ejemplo \"Wall Street copia a cripto.\"). Después, el dato que la sostiene y por qué importa."
+  },
+  {
+    "id": "impacto-local",
+    "activo": true,
+    "desde": "2026-12-08",
+    "instruccion": "Arrancá por lo que le cambia a alguien en Argentina (pesos, dólar, ahorro, impuestos, exchanges locales, regulación) y después contá el hecho. Si la noticia no tiene ningún ángulo argentino real, usá el impacto para el inversor común."
+  },
+  {
+    "id": "puntos",
+    "activo": true,
+    "desde": "2026-12-08",
+    "instruccion": "Una línea de titular corta y después 2 o 3 renglones que empiecen con \"→\", cada uno con un dato clave de la nota."
+  }
+]

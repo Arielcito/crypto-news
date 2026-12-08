@@ -39,12 +39,15 @@ Qué devolvés:
 - La prioridad es informar y generar conversación: las respuestas son lo que más alcance da en X. Cuando la noticia lo permite (afecta el bolsillo, divide opiniones, toca a Argentina), cerrá el tweet principal con una pregunta concreta y fácil de contestar. No en todos: si la noticia es puramente informativa, informá.
 - Prohibido: inventar datos (todo sale de la nota), recomendar comprar o vender, prometer ganancias, mayúsculas sostenidas, sonar a bot o a comunicado de prensa.`;
 
-export async function generateXCopy(post: {
-  title: string;
-  excerpt: string | null;
-  content: string;
-  categories?: { name: string }[];
-}): Promise<XCopy | null> {
+export async function generateXCopy(
+  post: {
+    title: string;
+    excerpt: string | null;
+    content: string;
+    categories?: { name: string }[];
+  },
+  estilo?: { id: string; instruccion: string } | null,
+): Promise<XCopy | null> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) return null;
   try {
@@ -56,7 +59,7 @@ export async function generateXCopy(post: {
       messages: [
         {
           role: 'user',
-          content: `Sección: ${post.categories?.[0]?.name ?? ''}\nTítulo: ${post.title}\nCopete: ${post.excerpt ?? ''}\n\nNota:\n${post.content.slice(0, 5000)}`,
+          content: `${estilo ? `Estilo del tweet principal para esta nota (es un experimento: respetalo aunque los ejemplos de arriba usen otro): ${estilo.instruccion}\n\n` : ''}Sección: ${post.categories?.[0]?.name ?? ''}\nTítulo: ${post.title}\nCopete: ${post.excerpt ?? ''}\n\nNota:\n${post.content.slice(0, 5000)}`,
         },
       ],
       output_config: { format: zodOutputFormat(XCopySchema) },

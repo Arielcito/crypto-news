@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { recordedStyles } from '@/lib/services/x-experiments';
 
 /**
  * Aprendizaje de X con datos reales: una vez por día lee de PostProxy los
@@ -14,7 +15,7 @@ const WINDOW_DAYS = 30;
 const TIMEOUT_MS = 15_000;
 const MARKER = 'x-aprendizaje:';
 /** Subir al cambiar el cálculo, para rehacer el resumen del día. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const TZ = 'America/Argentina/Buenos_Aires';
 
 interface ProxyListPost {
@@ -43,6 +44,9 @@ export interface TweetDato {
   pregunta: boolean;
   hilo: boolean;
   link: string | null;
+  /** Estilo experimental con que salió (null: antes de los experimentos). */
+  estilo: string | null;
+  id?: string;
 }
 
 export interface XAprendizaje {
@@ -57,6 +61,8 @@ export interface XAprendizaje {
   sinPregunta: { tweets: number; impresiones: number; respuestas: number };
   conHilo: { tweets: number; impresiones: number };
   sinHilo: { tweets: number; impresiones: number };
+  /** Rendimiento por estilo experimental (content/x-estilos.json). */
+  porEstilo: Record<string, { tweets: number; impresiones: number; respuestas: number; puntaje: number }>;
 }
 
 const arDate = (d = new Date()) => d.toLocaleDateString('sv-SE', { timeZone: TZ });
@@ -90,6 +96,17 @@ export function summarize(datos: TweetDato[], fecha: string): XAprendizaje {
   // Puntaje: impresiones más las interacciones que más pesan en X (respuestas y reposts).
   const score = (t: TweetDato) => t.impresiones + 25 * t.respuestas + 15 * t.reposts + 5 * t.meGusta;
   const ranked = [...datos].sort((a, b) => score(b) - score(a));
+  const porEstilo: XAprendizaje['porEstilo'] = {};
+  for (const t of datos) {
+    // Solo tweets con al menos 20 h: los recién salidos todavía no juntaron vistas y sesgarían la comparación.
+    if (!t.estilo || Date.now() - Date.parse(t.fecha) < 20 * 3600_000) continue;
+    const e = (porEstilo[t.estilo] ??= { tweets: 0, impresiones: 0, respuestas: 0, puntaje: 0 });
+    const n = e.tweets;
+    e.impresiones = Math.round((e.impresiones * n + t.impresiones) / (n + 1));
+    e.respuestas = Math.round(((e.respuestas * n + t.respuestas) / (n + 1)) * 100) / 100;
+    e.puntaje = Math.round((e.puntaje * n + score(t)) / (n + 1));
+    e.tweets = n + 1;
+  }
   const porFranja: XAprendizaje['porFranja'] = {};
   for (const t of datos) {
     const key = franja(t.hora);
@@ -113,6 +130,7 @@ export function summarize(datos: TweetDato[], fecha: string): XAprendizaje {
     sinPregunta: group(datos.filter((t) => !t.pregunta)),
     conHilo: (({ tweets, impresiones }) => ({ tweets, impresiones }))(group(datos.filter((t) => t.hilo))),
     sinHilo: (({ tweets, impresiones }) => ({ tweets, impresiones }))(group(datos.filter((t) => !t.hilo))),
+    porEstilo,
   };
 }
 
@@ -148,6 +166,9 @@ export async function refreshXLearning(): Promise<{ status: string; tweets?: num
       }
     }
 
+    const styles = await recordedStyles().catch(() => []);
+    const styleFor = (p: ProxyListPost, body: string) =>
+      styles.find((s) => (s.proxyId && s.proxyId === p.id) || (s.inicio && body.startsWith(s.inicio)))?.estilo ?? null;
     const datos: TweetDato[] = [];
     for (const p of posts) {
       const s = latest.get(p.id!);
@@ -171,6 +192,7 @@ export async function refreshXLearning(): Promise<{ status: string; tweets?: num
         pregunta: body.includes('?'),
         hilo: (p.thread?.length ?? 0) > 1,
         link: p.platforms?.find((x) => x.platform === 'twitter')?.permalink ?? null,
+        estilo: styleFor(p, body),
       });
     }
     if (!datos.length) return { status: 'sin métricas todavía' };
@@ -213,6 +235,14 @@ export function learningBlock(data: XAprendizaje | null): string {
   if (data.conPregunta.tweets >= 3 && data.sinPregunta.tweets >= 3) {
     parts.push(
       `Con pregunta al lector: ${data.conPregunta.impresiones} impresiones y ${data.conPregunta.respuestas} respuestas promedio; sin pregunta: ${data.sinPregunta.impresiones} y ${data.sinPregunta.respuestas}.`,
+    );
+  }
+  const estilos = Object.entries(data.porEstilo ?? {}).filter(([, e]) => e.tweets >= 3);
+  if (estilos.length) {
+    parts.push(
+      'Rendimiento por estilo (experimento en curso): ' +
+        estilos.map(([id, e]) => `${id}: ${e.tweets} tweets, ${e.impresiones} impresiones, ${e.respuestas} respuestas promedio`).join('; ') +
+        '.',
     );
   }
   return parts.join('\n');
