@@ -40,7 +40,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        // Los informes públicos (búsquedas, SEO, X) los leen las tareas automáticas de revisión.
+        allow: ["/", "/api/busquedas", "/api/seo-informe", "/api/x-informe"],
         disallow: ["/api/", "/_next/", "/admin/", "/reporte/"],
       },
       { userAgent: "Googlebot", allow: "/" },
