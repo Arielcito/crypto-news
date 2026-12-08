@@ -222,6 +222,8 @@ export interface IngestSummary {
   francoPosts?: FrancoImportResult | { error: string };
   xPending?: { postId: number | null; result: string } | { error: string };
   xLearning?: { status: string; tweets?: number };
+  /** Motivo de la primera nota que falló en la corrida. */
+  firstError?: string;
   /** Revisión de categorías de notas publicadas (tanda por corrida). */
   recategorize?: RecategorizeResult | { error: string } | { skipped: string };
   /** Reporte diario del dólar cripto (se publica una vez por día, desde las 9). */
@@ -681,6 +683,8 @@ export async function runIngest(): Promise<IngestSummary> {
       if (result.status === 'rejected') {
         console.error('[ingest] Falló una nota del lote:', errorMessage(result.reason));
         summary.errors++;
+        // El primer motivo queda en el resumen (y en el log de GitHub Actions) para diagnosticar sin Vercel.
+        summary.firstError ??= errorMessage(result.reason).slice(0, 300);
         continue;
       }
       const outcome = result.value;
