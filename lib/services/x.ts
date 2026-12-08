@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import { escapeHtml, sendTelegramMessage } from '@/lib/services/telegram';
 import { buildPostUrl, stripMarkdown, type NotifiablePost } from '@/lib/services/discord';
 import { generateXCopy, type XCopy } from '@/lib/services/x-copy';
+import { pickStyle, recordStyle } from '@/lib/services/x-experiments';
+import { latestXLearning } from '@/lib/services/x-learning';
 import { SPONSORED_TAG_SLUGS } from '@/lib/affiliate';
 
 const POSTPROXY_API = 'https://api.postproxy.dev/api';
@@ -199,7 +201,9 @@ export async function notifyX(post: NotifiablePost): Promise<boolean> {
 
   // Sin cuota no se manda: PostProxy acepta igual (201) y X lo rechaza después,
   // con lo que la nota quedaba marcada como publicada sin haber salido.
-  const tweet = buildTweet(post, await generateXCopy(post));
+  const estilo = pickStyle((await latestXLearning().catch(() => null))?.porEstilo);
+  const copy = await generateXCopy(post, estilo);
+  const tweet = buildTweet(post, copy);
   const used = await tweetsUsed();
   if (used === null) return false;
   if (used + 1 + tweet.thread.length > X_DAILY_QUOTA) {
@@ -223,6 +227,10 @@ export async function notifyX(post: NotifiablePost): Promise<boolean> {
       await alertProxyFailure(response.status, detail);
       return false;
     }
+    if (copy && estilo) {
+      const created = (await response.json().catch(() => null)) as { id?: string } | null;
+      await recordStyle(post.id, estilo.id, copy.tweet, created?.id ?? null);
+    }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error('[x] fallo al enviar:', message);
@@ -231,7 +239,7 @@ export async function notifyX(post: NotifiablePost): Promise<boolean> {
 
   try {
     await prisma.post.update({ where: { id: post.id }, data: { xPostedAt: new Date() } });
-    console.log(`[x] post ${post.id} publicado`);
+    console.log(`[x] post ${post.id} publicado${estilo && copy ? ` (estilo ${estilo.id})` : ''}`);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(`[x] no se pudo marcar xPostedAt en el post ${post.id}:`, message);
