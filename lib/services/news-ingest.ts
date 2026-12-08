@@ -1,6 +1,7 @@
 import { withAiDisclosure } from '@/lib/ai-disclosure';
 import { postPendingToX } from '@/lib/services/x';
 import { refreshXLearning } from '@/lib/services/x-learning';
+import { escapeHtml, sendTelegramMessage } from '@/lib/services/telegram';
 import { importFrancoPosts, type FrancoImportResult } from '@/lib/services/franco-posts';
 /**
  * Ingesta de noticias de bitcoinarg.news. Reemplaza a Make (RSS → planilla →
@@ -203,6 +204,34 @@ const RewriteSchema = z.object({
 /** `primary`: viene de una fuente oficial argentina (CNV, BCRA, Boletín Oficial). */
 type SourcedItem = FeedItem & { source: string; pubDate: Date; primary?: boolean; summaryOnly?: boolean };
 type Outcome = 'published' | 'skipped' | 'errors' | 'retried';
+
+/**
+ * Aviso por Telegram a los admins cuando la cuenta de la API de Claude se queda
+ * sin saldo: sin esto la web deja de publicar sin que nadie se entere. Una vez
+ * por día como máximo (`alerta-anthropic:<fecha AR>`).
+ */
+async function alertOutOfCredit(): Promise<void> {
+  try {
+    const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
+    const link = `alerta-anthropic:${date}`;
+    if (await prisma.ingestedItem.findUnique({ where: { link }, select: { id: true } })) return;
+    await prisma.ingestedItem.create({ data: { link, title: `Alerta saldo Claude ${date}`, status: 'error' } });
+    const admins = await prisma.user.findMany({
+      where: { isActive: true, role: 'ADMIN', telegramChatId: { not: null } },
+      select: { telegramChatId: true },
+    });
+    const text = [
+      '⚠️ <b>La web dejó de publicar notas</b>',
+      escapeHtml('La cuenta de la API de Claude (console.anthropic.com) se quedó sin saldo.'),
+      escapeHtml('Cargá crédito en Plans & Billing; la web retoma sola en la próxima carga.'),
+    ].join('\n');
+    for (const admin of admins) {
+      if (admin.telegramChatId) await sendTelegramMessage(admin.telegramChatId, text);
+    }
+  } catch (error) {
+    console.error('[ingest] no se pudo avisar la falta de saldo:', errorMessage(error));
+  }
+}
 
 export interface IngestSummary {
   published: number;
@@ -652,6 +681,7 @@ export async function runIngest(): Promise<IngestSummary> {
 
   let today = await createdToday();
   let index = 0;
+  let outOfCredit = false;
   while (index < queue.length) {
     if (today >= DAILY_CAP_OFFICIAL) {
       console.log(`[ingest] Tope diario de ${DAILY_CAP_OFFICIAL} notas alcanzado`);
@@ -685,11 +715,18 @@ export async function runIngest(): Promise<IngestSummary> {
         summary.errors++;
         // El primer motivo queda en el resumen (y en el log de GitHub Actions) para diagnosticar sin Vercel.
         summary.firstError ??= errorMessage(result.reason).slice(0, 300);
+        if (/credit balance is too low/i.test(errorMessage(result.reason))) outOfCredit = true;
         continue;
       }
       const outcome = result.value;
       if (outcome !== 'taken') summary[outcome]++;
       if (outcome === 'published') today++;
+    }
+    // Sin saldo en la API de Claude: seguir solo gasta tiempo y llena el log. Se frena y se avisa.
+    if (outOfCredit) {
+      summary.pending += queue.length - index;
+      await alertOutOfCredit();
+      break;
     }
   }
 
