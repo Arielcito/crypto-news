@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { Section, Container, Prose } from "@/components/craft";
 import { Breadcrumb } from "@/components/breadcrumb";
+import { FollowX } from "@/components/follow-x";
 import { JsonLd } from "@/components/json-ld";
 import { CnvNotice, QuotesByKind, RelatedLinks, StatCards } from "@/components/live-quotes";
 import { arDate, arTime, fetchQuotes, pct, pesos, summarize } from "@/lib/criptoya";
@@ -43,11 +44,29 @@ const FAQ = [
   },
 ];
 
+/** Precio promedio de 1 BTC en pesos y en dólares (vía USDT). null si CriptoYa no responde. */
+async function livePrices() {
+  const [quotes, usdt] = await Promise.all([
+    fetchQuotes("btc", 0.01, REVALIDATE).catch(() => []),
+    fetchQuotes("usdt", 100, REVALIDATE).catch(() => []),
+  ]);
+  const s = quotes.length >= 3 ? summarize(quotes) : null;
+  const usdtAvg = usdt.length >= 3 ? summarize(usdt).avgBuy : null;
+  return { quotes, s, usdtAvg, usdPrice: s && usdtAvg ? s.avgBuy / usdtAvg : null };
+}
+
+const usd = (n: number) => `US$${Math.round(n).toLocaleString("es-AR")}`;
+
 export async function generateMetadata(): Promise<Metadata> {
   const identity = getSiteIdentity();
-  const title = "Precio de bitcoin hoy en pesos argentinos, exchange por exchange";
+  // La gente busca "precio del bitcoin", "valor del bitcoin", "cuánto vale un bitcoin":
+  // el título responde en dólares y en pesos, y la descripción lleva el número del momento.
+  const title = "Precio del bitcoin hoy: cuánto vale en dólares y pesos argentinos";
+  const { s, usdPrice } = await livePrices();
   const description =
-    "Cuánto vale bitcoin hoy en pesos en los exchanges y billeteras argentinas: precio de compra y venta con comisiones en Belo, Lemon, Ripio, Binance y más, y su valor en dólares.";
+    s && usdPrice
+      ? `Un bitcoin vale hoy ${usd(usdPrice)} y ${pesos(s.avgBuy, 0)} en promedio en los exchanges argentinos. Precio de compra y venta en Belo, Lemon, Ripio, Binance y más, actualizado cada pocos minutos.`
+      : "Cuánto vale un bitcoin hoy en dólares y en pesos: precio de compra y venta con comisiones en Belo, Lemon, Ripio, Binance y más exchanges argentinos, actualizado cada pocos minutos.";
   return {
     title,
     description,
@@ -66,18 +85,28 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PrecioBitcoinPage() {
   const url = absoluteUrl(PATH);
-  const [quotes, usdt] = await Promise.all([
-    fetchQuotes("btc", 0.01, REVALIDATE).catch(() => []),
-    fetchQuotes("usdt", 100, REVALIDATE).catch(() => []),
-  ]);
+  const { quotes, s, usdtAvg, usdPrice } = await livePrices();
   const now = new Date();
   const hasData = quotes.length >= 3;
-  const s = hasData ? summarize(quotes) : null;
   // Las cotizaciones vienen ordenadas de más barata a más cara.
   const bestWallet = quotes.find((q) => q.kind === "billetera");
 
-  const usdtAvg = usdt.length >= 3 ? summarize(usdt).avgBuy : null;
-  const usd = (n: number) => `US$${Math.round(n).toLocaleString("es-AR")}`;
+  // Preguntas con el número del momento arriba de las generales: son las búsquedas con más impresiones.
+  const faq = [
+    ...(s && usdPrice
+      ? [
+          {
+            question: "¿Cuánto vale un bitcoin hoy en dólares?",
+            answer: `Hoy un bitcoin vale alrededor de ${usd(usdPrice)}, según el precio promedio en pesos de ${quotes.length} exchanges argentinos convertido al dólar cripto (USDT). El valor cambia minuto a minuto.`,
+          },
+          {
+            question: "¿Cuánto sale 1 bitcoin en Argentina?",
+            answer: `Comprar 1 bitcoin cuesta hoy en promedio ${pesos(s.avgBuy, 0)} con comisiones. El exchange más barato es ${s.cheapest.exchange} (${pesos(s.cheapest.buy, 0)}). No hace falta comprar uno entero: se puede comprar una fracción desde montos chicos.`,
+          },
+        ]
+      : []),
+    ...FAQ,
+  ];
   const cards = s
     ? [
         { label: "Bitcoin (promedio)", value: pesos(s.avgBuy, 0), note: `${quotes.length} plataformas` },
@@ -92,7 +121,7 @@ export default async function PrecioBitcoinPage() {
       <JsonLd
         data={webPageSchema({
           url,
-          headline: "Precio de bitcoin hoy en pesos",
+          headline: "Precio del bitcoin hoy en dólares y pesos",
           description: "Precio de bitcoin en pesos en los exchanges y billeteras argentinas, actualizado cada pocos minutos.",
         })}
         id="ld-webpage"
@@ -104,7 +133,7 @@ export default async function PrecioBitcoinPage() {
         ])}
         id="ld-breadcrumb"
       />
-      <JsonLd data={faqPageSchema(FAQ)!} id="ld-faq" />
+      <JsonLd data={faqPageSchema(faq)!} id="ld-faq" />
 
       <Container className="space-y-8">
         <Breadcrumb
@@ -115,10 +144,15 @@ export default async function PrecioBitcoinPage() {
         />
 
         <Prose>
-          <h1>Precio de bitcoin hoy en pesos</h1>
+          <h1>Precio del bitcoin hoy en dólares y pesos</h1>
           {s ? (
             <p className="lead">
-              Un bitcoin cuesta hoy en promedio <strong>{pesos(s.avgBuy, 0)}</strong> en{" "}
+              {usdPrice && (
+                <>
+                  Un bitcoin vale hoy <strong>{usd(usdPrice)}</strong>.{" "}
+                </>
+              )}
+              En pesos cuesta en promedio <strong>{pesos(s.avgBuy, 0)}</strong> en{" "}
               {quotes.length} exchanges y billeteras argentinas. El más barato para comprar es{" "}
               <strong>{s.cheapest.exchange}</strong> ({pesos(s.cheapest.buy, 0)}) y el que más paga
               al vender es <strong>{s.bestSell.exchange}</strong> ({pesos(s.bestSell.sell, 0)}). Entre
@@ -162,12 +196,14 @@ export default async function PrecioBitcoinPage() {
           </ul>
 
           <h2>Preguntas frecuentes</h2>
-          {FAQ.map((f) => (
+          {faq.map((f) => (
             <div key={f.question}>
               <h3>{f.question}</h3>
               <p>{f.answer}</p>
             </div>
           ))}
+
+          <FollowX />
 
           <h2>Seguí leyendo</h2>
           <RelatedLinks
