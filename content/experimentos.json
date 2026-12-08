@@ -1,0 +1,32 @@
+[
+  {
+    "id": "web-precio-bitcoin-dolares",
+    "fecha": "2026-12-08",
+    "area": "web",
+    "hipotesis": "/precio-bitcoin ya aparece en posición 6-17 para 'precio/valor del bitcoin'; con título, H1 y descripción en dólares y pesos (con el precio del momento) y FAQ con valores, sube el CTR y entra a la primera página.",
+    "cambio": "Título 'Precio del bitcoin hoy: cuánto vale en dólares y pesos argentinos', descripción con precio en vivo, FAQ en dólares y pesos (PR #60).",
+    "metrica": "Search Console de /precio-bitcoin: clics, CTR y posición de 'precio del bitcoin', 'valor del bitcoin', 'cuanto vale un bitcoin' (base 28 días al 8/12: 96 impresiones, 0 clics, posición media 30,9).",
+    "resultado": null,
+    "conclusion": null
+  },
+  {
+    "id": "web-boton-seguir-x",
+    "fecha": "2026-12-08",
+    "area": "web",
+    "hipotesis": "Un recuadro 'Seguir en X' al final de cada nota suma seguidores a @BitcoinArgOK desde los lectores de la web.",
+    "cambio": "Componente FollowX al final de cada nota y en /precio-bitcoin (PR #60).",
+    "metrica": "Seguidores de @BitcoinArgOK por semana (base 8/12: 102).",
+    "resultado": null,
+    "conclusion": null
+  },
+  {
+    "id": "x-estilos-v1",
+    "fecha": "2026-12-08",
+    "area": "x",
+    "hipotesis": "Entre dato-contexto, pregunta, gancho, impacto-local y puntos, alguno rinde claramente más que el promedio de 22 impresiones por tweet.",
+    "cambio": "Cada tweet sale con un estilo de content/x-estilos.json, elección epsilon-greedy (PR #61).",
+    "metrica": "porEstilo en /api/x-informe: puntaje e impresiones promedio con al menos 6 tweets por estilo.",
+    "resultado": null,
+    "conclusion": null
+  }
+]
