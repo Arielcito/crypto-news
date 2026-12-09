@@ -28,5 +28,15 @@
     "metrica": "porEstilo en /api/x-informe: puntaje e impresiones promedio con al menos 6 tweets por estilo.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "x-estilo-cita",
+    "fecha": "2026-12-09",
+    "area": "x",
+    "hipotesis": "Abrir con una cita textual atribuida (funcionario, empresa o documento) da más credibilidad y provoca más respuestas que los estilos actuales; esperamos un puntaje por encima del promedio de los estilos activos.",
+    "cambio": "Nuevo estilo 'cita' en content/x-estilos.json (sexto estilo activo).",
+    "metrica": "porEstilo en /api/x-informe: puntaje e impresiones promedio de 'cita' con al menos 6 tweets de más de 20 h, comparado con el mejor estilo.",
+    "resultado": null,
+    "conclusion": null
   }
 ]

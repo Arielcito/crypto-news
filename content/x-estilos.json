@@ -28,5 +28,11 @@
     "activo": true,
     "desde": "2026-12-08",
     "instruccion": "Una línea de titular corta y después 2 o 3 renglones que empiecen con \"→\", cada uno con un dato clave de la nota."
+  },
+  {
+    "id": "cita",
+    "activo": true,
+    "desde": "2026-12-09",
+    "instruccion": "Primera línea: una cita textual corta (hasta 15 palabras) que aparezca tal cual en la nota, entre comillas y atribuida a quien la dijo o al documento (por ejemplo: \"…\", dijo el presidente de la CNV). Después, en una oración, el hecho con el dato clave. Nunca inventes ni retoques la cita; si la nota no trae ninguna cita textual, escribí el tweet con el hecho y el contexto, sin comillas."
   }
 ]
