@@ -38,5 +38,25 @@
     "metrica": "porEstilo en /api/x-informe: puntaje e impresiones promedio de 'cita' con al menos 6 tweets de más de 20 h, comparado con el mejor estilo.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-ctr-notas-top10",
+    "fecha": "2026-12-09",
+    "area": "web",
+    "hipotesis": "Las notas que ya aparecen en el top 10 de Google no reciben clics porque el título no responde la búsqueda; reescribiendo título y descripción con la frase buscada, el CTR pasa de 0 % a más de 5 %.",
+    "cambio": "Reescribir seoTitle y descripción de las notas con posición menor a 10 y 0 clics en Search Console (VTB habilita bitcoin, posición 5,3 con 47 impresiones; P vs NP, 7,9 con 23; 'recuperación de bitcoin', 3,8 con 12) para que empiecen con la frase buscada.",
+    "metrica": "Search Console 7 días de esas páginas: clics y CTR (base 2 al 8/12: 0 clics con 82 impresiones). Objetivo general: 3 clics de Google por semana.",
+    "resultado": null,
+    "conclusion": null
+  },
+  {
+    "id": "x-hilo-mas-seguido",
+    "fecha": "2026-12-09",
+    "area": "x",
+    "hipotesis": "Los tweets con hilo promedian 36 impresiones contra 19 sin hilo; si el hilo deja de ser solo para noticias fuertes y se usa en la mitad de los tweets, el promedio sube por encima de 27.",
+    "cambio": "En lib/services/x-copy.ts, pedir hilo de 1 tweet con un dato extra también en noticias comunes con impacto en Argentina o con números concretos (hoy hilo vacío salvo noticias fuertes).",
+    "metrica": "/api/x-informe: impresiones promedio y conHilo vs sinHilo (base 8/12: 22 promedio; 11 con hilo a 36, 51 sin hilo a 19).",
+    "resultado": null,
+    "conclusion": null
   }
 ]
