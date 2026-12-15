@@ -58,5 +58,15 @@
     "metrica": "/api/x-informe: impresiones promedio y conHilo vs sinHilo (base 8/12: 22 promedio; 11 con hilo a 36, 51 sin hilo a 19).",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-umbral-relevancia-50",
+    "fecha": "2026-12-15",
+    "area": "web",
+    "hipotesis": "Con el corte de relevancia en 60 salían 2-3 notas por día y X quedaba sin qué tuitear. Publicando desde 50 (las de 50-59 con noindex) y tope 7 por día suben las notas diarias, los tweets y las visitas desde redes sin afectar Google.",
+    "cambio": "MIN_RELEVANCIA 60 -> 50, DAILY_CAP 5 -> 7, mínimo para X 50 (PR #65).",
+    "metrica": "Notas publicadas por día, tweets por semana (x-informe) y visitas desde redes (Analytics). Base: 55 tweets en 30 días, 17 visitas de redes en la semana del 2 al 8/12.",
+    "resultado": null,
+    "conclusion": null
   }
 ]
