@@ -281,7 +281,7 @@ export async function postPendingToX(): Promise<{ postId: number | null; result:
   // Notas cargadas a mano (sin relevancia) cuentan como fuertes: alguien las eligió.
   const pending = [...candidates].sort((a, b) => (score.get(b.id) ?? 80) - (score.get(a.id) ?? 80))[0];
   // Altcoins de nicho y datos sin movimiento rinden poco y diluyen la cuenta: no salen.
-  if ((score.get(pending.id) ?? 80) < 40) return { postId: null, result: 'nada fuerte pendiente' };
+  if ((score.get(pending.id) ?? 80) < 50) return { postId: null, result: 'nada fuerte pendiente' };
   const ok = await notifyX(pending);
   return { postId: pending.id, result: ok ? 'publicada' : 'no salió (ver logs [x])' };
 }
