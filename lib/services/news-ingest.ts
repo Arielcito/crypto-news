@@ -74,9 +74,12 @@ const FEEDS: { name: string; url: string; parse: (xml: string) => FeedItem[]; su
 const USER_AGENT = 'bitcoinarg.news-ingest/1.0 (+https://www.bitcoinarg.news)';
 const FETCH_TIMEOUT_MS = 15_000;
 const MAX_AGE_MS = 48 * 60 * 60 * 1000;
-/** El mismo corte que usaba el publicador de Make. */
-// Igual a LOW_VALUE_RELEVANCIA: debajo de 60 la nota no aporta al lector argentino.
-const MIN_RELEVANCIA = 60;
+/**
+ * Con 60 salían 2 o 3 notas por día y X se quedaba sin qué publicar. Ahora entra
+ * desde 50; las de 50 a 59 se publican con noindex (LOW_VALUE_RELEVANCIA = 60 en
+ * low-value-posts), así suman a la portada y a X sin contar para Google.
+ */
+const MIN_RELEVANCIA = 50;
 /**
  * Pasado esto no se arranca otra nota. Una nota tarda hasta ~160 s (Claude 100
  * + portada 45 + avisos) y la función corta a los 300.
@@ -92,7 +95,7 @@ const WEB_SEARCH_MAX_USES = 4;
  * Tope de notas automáticas por día (hora argentina). Menos volumen y más
  * relevancia es lo que saca al sitio del patrón de contenido a escala.
  */
-const DAILY_CAP = 5;
+const DAILY_CAP = 7;
 /**
  * Pasado el tope, las fuentes oficiales argentinas (BCRA, CNV, UIF, ARCA, Boletín
  * Oficial) igual entran hasta este número: son las primicias que más rinden y son pocas.
