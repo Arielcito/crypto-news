@@ -68,5 +68,15 @@
     "metrica": "Notas publicadas por día, tweets por semana (x-informe) y visitas desde redes (Analytics). Base: 55 tweets en 30 días, 17 visitas de redes en la semana del 2 al 8/12.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-ingesta-concurrencia-4",
+    "fecha": "2026-12-16",
+    "area": "web",
+    "hipotesis": "Las corridas evalúan ~8 candidatas, quedan 100-200 pendientes y salen 0-1 notas por corrida (logs de Actions del 9 al 16/12: 3 publicadas y ~68 descartadas en 11 corridas). Evaluando 4 en paralelo en vez de 3 entran más candidatas por corrida con los mismos filtros de calidad, y las notas por día suben hacia el tope de 7.",
+    "cambio": "CONCURRENCY 3 → 4 en lib/services/news-ingest.ts, y skipReasons en el resumen de cada corrida (motivo de cada descarte) para atacar la causa real del bajo volumen.",
+    "metrica": "Notas publicadas por día y skipReasons en el log '[ingest] Fin'; base: 0-1 notas por corrida y menos de 4 por día.",
+    "resultado": null,
+    "conclusion": null
   }
 ]

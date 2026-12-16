@@ -85,8 +85,12 @@ const MIN_RELEVANCIA = 50;
  * + portada 45 + avisos) y la función corta a los 300.
  */
 const START_BUDGET_MS = 60_000;
-/** Notas que se procesan en paralelo dentro de una corrida. */
-const CONCURRENCY = 3;
+/**
+ * Notas que se procesan en paralelo dentro de una corrida. Con 3 se evaluaban ~8
+ * por corrida, quedaban 100-200 pendientes y salían 0-1 notas por corrida; con 4
+ * entra un lote más grande en el mismo tiempo (el lote corre en paralelo).
+ */
+const CONCURRENCY = 4;
 /** Con búsqueda web una nota tarda más: se deja margen dentro de los 300 s de la función. */
 const CLAUDE_TIMEOUT_MS = 150_000;
 /** Búsquedas web por nota: fuente primaria, otra cobertura y el dato argentino. */
@@ -256,6 +260,8 @@ export interface IngestSummary {
   xLearning?: { status: string; tweets?: number };
   /** Motivo de la primera nota que falló en la corrida. */
   firstError?: string;
+  /** Cuántas notas se descartaron por cada motivo (relevancia baja, repetida, texto corto…). */
+  skipReasons?: Record<string, number>;
   /** Revisión de categorías de notas publicadas (tanda por corrida). */
   recategorize?: RecategorizeResult | { error: string } | { skipped: string };
   /** Reporte diario del dólar cripto (se publica una vez por día, desde las 9). */
@@ -437,6 +443,13 @@ async function createdToday(): Promise<number> {
 
 // ponytail: si la función muere a mitad de una nota (timeout de Vercel), la fila queda en
 // `claimed` y esa nota no se vuelve a intentar. Si pasa seguido, barrer `claimed` viejos al arrancar.
+/** Motivos de descarte de la corrida actual: salen en el log para saber por qué no se publica. */
+let skipReasons: Record<string, number> = {};
+function countSkip(detail?: string): void {
+  const key = (detail ?? 'sin motivo').split(/[:(]/)[0].trim() || 'sin motivo';
+  skipReasons[key] = (skipReasons[key] ?? 0) + 1;
+}
+
 async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome | 'taken'> {
   try {
     await prisma.ingestedItem.create({ data: { link: item.link, title: item.title, status: 'claimed' } });
@@ -446,8 +459,10 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
     throw error;
   }
 
-  const finish = (status: string, data: { relevancia?: number; postId?: number; detail?: string } = {}) =>
-    prisma.ingestedItem.update({ where: { link: item.link }, data: { status, ...data } });
+  const finish = (status: string, data: { relevancia?: number; postId?: number; detail?: string } = {}) => {
+    if (status === 'skipped') countSkip(data.detail);
+    return prisma.ingestedItem.update({ where: { link: item.link }, data: { status, ...data } });
+  };
   const release = () => prisma.ingestedItem.delete({ where: { link: item.link } });
 
   console.log(`[ingest] Procesando (${item.source}):`, item.link);
@@ -605,6 +620,8 @@ export async function runIngest(): Promise<IngestSummary> {
   // Sin reintentos del SDK: la próxima corrida es el reintento, y así el tiempo no se va en esperas.
   const client = new Anthropic({ apiKey, timeout: CLAUDE_TIMEOUT_MS, maxRetries: 0 });
   const summary: IngestSummary = { published: 0, skipped: 0, errors: 0, retried: 0, pending: 0, feedErrors: [] };
+  skipReasons = {};
+  summary.skipReasons = skipReasons;
 
   // Barato e idempotente: después de la primera corrida no encuentra nada para cambiar.
   // Nunca hace fallar la ingesta.
