@@ -74,7 +74,7 @@ Muchos compran primero USDT (el [dólar cripto](/dolar-cripto); te explicamos [c
 - **En la plataforma (custodia):** es lo más cómodo. La empresa guarda tus bitcoin por vos. Si la plataforma tiene un problema, tus fondos también.
 - **En una billetera propia (autocustodia):** vos tenés las claves. Es más seguro frente a quiebras o bloqueos, pero si perdés las 12 o 24 palabras de recuperación, perdés el acceso para siempre.
 
-Una regla simple: lo que usás para operar, en la plataforma; el ahorro de largo plazo, en una billetera propia.
+Una regla simple: lo que usás para operar, en la plataforma; el ahorro de largo plazo, en una billetera propia. Y cuando necesites los pesos, te explicamos [cómo vender bitcoin y pasar a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
 
 ## Errores comunes que conviene evitar
 
@@ -138,6 +138,8 @@ En la [tabla en vivo](/dolar-cripto) separamos billeteras, exchanges y P2P, y mo
 - **La diferencia entre compra y venta (spread):** si comprás y vendés enseguida en la misma plataforma, eso es lo que perdés.
 - **El costo de retirar:** cada plataforma cobra distinto por mandar USDT a otra billetera.
 - **Los límites:** algunas apps fijan montos máximos por día o por mes.
+
+Si después querés volver a pesos, mirá [cómo vender USDT y retirar a tu banco](/guias/como-vender-bitcoin-y-pasar-a-pesos).
 
 ## ¿Qué red elijo para enviar USDT?
 
@@ -333,6 +335,100 @@ ${DYOR}`,
       { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
       { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
       { href: "/categories/regulacion", label: "Noticias sobre regulación cripto" },
+    ],
+  },
+  {
+    slug: "como-vender-bitcoin-y-pasar-a-pesos",
+    title: "Cómo vender bitcoin o USDT y pasar cripto a pesos en Argentina",
+    shortTitle: "Cómo pasar cripto a pesos",
+    description:
+      "Cómo vender bitcoin o USDT y retirar pesos a tu cuenta bancaria en Argentina: billetera, exchange o P2P, cuánto cuesta de verdad, cuánto tarda, cómo evitar estafas y qué hay que declarar ante ARCA.",
+    updated: "2026-12-17",
+    body: `Comprar cripto es la parte fácil. La duda aparece cuando necesitás los pesos: para pagar algo, para cubrir un gasto o porque querés tomar ganancia. Pasar bitcoin o USDT a pesos y tenerlos en tu cuenta bancaria se resuelve en minutos si sabés por dónde hacerlo, cuánto te cobran y qué datos tienen que coincidir.
+
+## Las tres formas de pasar cripto a pesos
+
+En Argentina hay tres caminos principales. Los tres terminan igual: pesos en una cuenta bancaria o billetera virtual **a tu nombre**.
+
+- **Vender en una billetera o exchange y retirar por transferencia.** Vendés tu bitcoin o USDT dentro de la plataforma, los pesos quedan en tu saldo y los retirás a tu CBU o CVU. Es el camino más simple y el más usado.
+- **Vender por P2P (de persona a persona).** Publicás o tomás una oferta, otra persona te transfiere los pesos a tu cuenta y la plataforma libera la cripto cuando confirmás que recibiste la plata. Suele dar mejor precio, pero exige más atención.
+- **Cambiar a otra moneda antes de vender.** Por ejemplo, pasar de bitcoin a USDT y después de USDT a pesos. A veces conviene porque el par USDT/pesos tiene más liquidez; a veces sumar un paso solo suma comisiones.
+
+Si tu cripto está en una billetera propia (autocustodia), primero tenés que enviarla a la plataforma donde vas a vender. Revisá que la dirección y la red sean las correctas y, si es un monto grande, mandá antes una prueba chica.
+
+## Paso a paso: vender en una plataforma y retirar a tu banco
+
+1. **Elegí una plataforma registrada** como Proveedor de Servicios de Activos Virtuales (PSAV) ante la CNV. Te explicamos [cómo verificarlo](/guias/exchanges-registrados-cnv).
+2. **Tené la cuenta verificada.** Para retirar pesos, la plataforma te va a pedir la validación de identidad completa (DNI y selfie). Hacela antes de necesitar la plata, no el día que la necesitás.
+3. **Cargá tu CBU o CVU.** Tiene que ser de una cuenta a tu nombre, con el mismo CUIT o CUIL que la cuenta de la plataforma. Si no coincide, el retiro se rechaza o se demora.
+4. **Vendé la cripto.** Mirá el precio final en pesos, con comisiones, antes de confirmar. En una venta grande, una orden límite te protege de un mal precio en un mercado con poca liquidez.
+5. **Pedí el retiro.** En muchas plataformas las transferencias en pesos llegan en minutos, pero puede haber demoras en horarios bancarios, fines de semana o cuando la plataforma revisa el movimiento.
+
+## ¿Cuánto te queda de verdad?
+
+El precio que ves en los titulares no es el que cobrás. Al vender intervienen tres costos:
+
+- **El precio de venta de la plataforma.** Cada app paga distinto por el mismo bitcoin o USDT. La diferencia entre el precio de compra y el de venta (el *spread*) es parte de lo que la plataforma gana.
+- **La comisión por operar.** Algunas la muestran aparte; otras la incluyen en el precio.
+- **El costo de retirar o de enviar.** Retirar pesos suele ser gratis o barato, pero mover cripto desde otra billetera hasta la plataforma tiene una comisión de red que pagás vos.
+
+Por eso conviene comparar el **precio de venta** antes de elegir dónde vender. En las páginas de [dólar cripto hoy](/dolar-cripto) y [precio de bitcoin en pesos](/precio-bitcoin) ves en vivo cuánto paga cada plataforma, con el precio de compra y de venta por separado.
+
+## Cómo vender por P2P sin que te estafen
+
+El P2P puede pagar mejor, pero es donde aparecen la mayoría de los problemas. Algunas reglas básicas:
+
+- **Liberá la cripto solo cuando veas la plata acreditada en tu cuenta.** No alcanza con un comprobante, una captura ni un mensaje: entrá a tu home banking y verificá el saldo.
+- **El titular de la transferencia tiene que coincidir** con el nombre verificado del comprador en la plataforma. Si te paga un tercero, no liberes y abrí un reclamo: es una señal típica de fraude.
+- **No salgas del chat de la plataforma.** Si te piden seguir por WhatsApp o Telegram, desconfiá. Fuera de la plataforma perdés la protección del depósito en garantía (*escrow*).
+- **Preferí contrapartes con historial**: muchas operaciones completadas y buen porcentaje de cumplimiento.
+
+## Errores comunes al pasar cripto a pesos
+
+- **Usar la cuenta de otra persona.** Retirar a la cuenta de un familiar o amigo puede trabar el retiro y complicarte frente al banco.
+- **Enviar por la red equivocada.** Si mandás USDT o bitcoin a la plataforma por una red que no acepta, podés perder los fondos.
+- **Vender todo de golpe en un momento de poca liquidez.** En montos grandes, el precio puede moverse mientras vendés. Dividir la venta o usar una orden límite ayuda.
+- **No guardar los comprobantes.** El historial de la venta te va a servir para calcular la ganancia y para justificar el origen de los fondos si el banco te lo pide.
+
+## ¿El banco me puede preguntar de dónde viene la plata?
+
+Sí. Los bancos y las billeteras virtuales tienen que conocer a sus clientes y controlar movimientos que no coinciden con su perfil, por las normas de prevención de lavado de dinero que fija la Unidad de Información Financiera (UIF). Si recibís un monto grande desde un exchange, te pueden pedir documentación. El historial de compras y ventas de la plataforma y tus declaraciones impositivas son la mejor respuesta.
+
+## ¿Tengo que pagar impuestos al vender cripto?
+
+Vender cripto con ganancia puede pagar Impuesto a las Ganancias, y lo que tengas al 31 de diciembre (en cripto o en pesos) puede entrar en Bienes Personales. La venta en sí es el momento en que se calcula la ganancia: lo que cobraste menos lo que te costó. Las alícuotas y cómo se declara están en la [página de ARCA sobre criptoactivos](${ARCA_GANANCIAS_URL}), y te lo explicamos con ejemplos en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca).
+
+## Antes de vender, una pregunta
+
+¿Necesitás pesos o necesitás dólares? Si lo que buscás es salir de la volatilidad de bitcoin pero no gastar, pasar a USDT puede bastar. Si necesitás pagar algo en pesos, vender directo y retirar suele ser lo más simple. Elegí según para qué vas a usar la plata, no según el titular del día.
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Cuánto tarda en llegar la plata al banco cuando vendo cripto?",
+        answer:
+          "Depende de la plataforma. En muchas, la transferencia en pesos llega en minutos, pero puede demorarse en fines de semana, feriados o cuando la plataforma revisa el retiro.",
+      },
+      {
+        question: "¿Puedo retirar los pesos a la cuenta de otra persona?",
+        answer:
+          "En general no. Las plataformas registradas solo permiten retirar a una cuenta bancaria o billetera virtual a nombre del mismo titular, con el mismo CUIT o CUIL.",
+      },
+      {
+        question: "¿Conviene vender bitcoin directo a pesos o pasar antes por USDT?",
+        answer:
+          "Depende del precio de venta y de las comisiones de cada plataforma en ese momento. Compará el resultado final en pesos de los dos caminos antes de decidir: un paso extra puede sumar costos.",
+      },
+      {
+        question: "¿Vender cripto por P2P es seguro?",
+        answer:
+          "Puede serlo si operás dentro de la plataforma, liberás la cripto solo cuando ves los pesos acreditados en tu cuenta y verificás que quien paga sea el mismo titular verificado.",
+      },
+    ],
+    related: [
+      { href: "/dolar-cripto", label: "Dólar cripto hoy: precio de compra y venta" },
+      { href: "/guias/como-declarar-cripto-arca", label: "Cómo declarar cripto ante ARCA" },
+      { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
     ],
   },
 ];

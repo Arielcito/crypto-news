@@ -61,6 +61,9 @@ export function Footer() {
             <Link href="/guias/como-comprar-usdt-en-argentina" className="text-muted-foreground hover:text-primary transition-colors">
               Cómo comprar USDT
             </Link>
+            <Link href="/guias/como-vender-bitcoin-y-pasar-a-pesos" className="text-muted-foreground hover:text-primary transition-colors">
+              Cómo pasar cripto a pesos
+            </Link>
             <Link href="/guias/exchanges-registrados-cnv" className="text-muted-foreground hover:text-primary transition-colors">
               Exchanges registrados en la CNV
             </Link>
