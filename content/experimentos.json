@@ -98,5 +98,15 @@
     "metrica": "Impresiones y clics en Search Console de la URL nueva y de consultas 'vender bitcoin', 'pasar usdt a pesos', 'retirar cripto a pesos' a 14 y 28 días; visitas a la guía en GA4.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-billeteras",
+    "fecha": "2026-12-18",
+    "area": "web",
+    "hipotesis": "Las búsquedas sobre billeteras de bitcoin, autocustodia y cómo guardar cripto de forma segura son evergreen y el sitio solo las tocaba en un párrafo de la guía de compra. Una guía propia, enlazada desde el footer, /precio-bitcoin, las guías de compra y exchanges, y desde las notas sobre hackeos o estafas, suma impresiones y clics orgánicos nuevos sin depender de la ingesta (frenada desde el 16/12 por falta de crédito en la API).",
+    "cambio": "Nueva guía /guias/billetera-bitcoin-como-guardar-cripto (unas 1.300 palabras, 5 preguntas frecuentes, links a CNV y ARCA) con enlaces internos desde footer, /precio-bitcoin, la guía de compra de bitcoin, la de exchanges CNV y el prompt de ingesta.",
+    "metrica": "Search Console: impresiones y clics de la URL y de consultas con 'billetera', 'wallet' o 'guardar bitcoin' a 14 y 28 días; Analytics: vistas de la guía.",
+    "resultado": null,
+    "conclusion": null
   }
 ]
