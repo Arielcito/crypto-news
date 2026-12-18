@@ -74,7 +74,7 @@ Muchos compran primero USDT (el [dólar cripto](/dolar-cripto); te explicamos [c
 - **En la plataforma (custodia):** es lo más cómodo. La empresa guarda tus bitcoin por vos. Si la plataforma tiene un problema, tus fondos también.
 - **En una billetera propia (autocustodia):** vos tenés las claves. Es más seguro frente a quiebras o bloqueos, pero si perdés las 12 o 24 palabras de recuperación, perdés el acceso para siempre.
 
-Una regla simple: lo que usás para operar, en la plataforma; el ahorro de largo plazo, en una billetera propia. Y cuando necesites los pesos, te explicamos [cómo vender bitcoin y pasar a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
+Una regla simple: lo que usás para operar, en la plataforma; el ahorro de largo plazo, en una billetera propia (te explicamos [cómo guardar tus cripto de forma segura](/guias/billetera-bitcoin-como-guardar-cripto)). Y cuando necesites los pesos, te explicamos [cómo vender bitcoin y pasar a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
 
 ## Errores comunes que conviene evitar
 
@@ -256,6 +256,7 @@ ${DYOR}`,
     ],
     related: [
       { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
+      { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Billetera de bitcoin: cómo guardar tus cripto" },
       { href: "/dolar-cripto", label: "Dólar cripto hoy" },
       { href: "/categories/regulacion", label: "Noticias sobre regulación cripto" },
     ],
@@ -429,6 +430,106 @@ ${DYOR}`,
       { href: "/dolar-cripto", label: "Dólar cripto hoy: precio de compra y venta" },
       { href: "/guias/como-declarar-cripto-arca", label: "Cómo declarar cripto ante ARCA" },
       { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
+    ],
+  },
+  {
+    slug: "billetera-bitcoin-como-guardar-cripto",
+    title: "Billetera de bitcoin: cómo guardar tus cripto de forma segura",
+    shortTitle: "Cómo guardar tus cripto",
+    description:
+      "Qué es una billetera de bitcoin, diferencia entre dejar la cripto en un exchange o tener tus propias claves, billeteras de celular y físicas, cómo cuidar las 12 o 24 palabras y cómo evitar las estafas más comunes en Argentina.",
+    updated: "2026-12-18",
+    body: `Comprar bitcoin o USDT es el primer paso; el segundo, y el que más se descuida, es decidir dónde queda guardado. La mayoría de las pérdidas de cripto no vienen de que el precio baje, sino de claves perdidas, celulares robados, estafas y plataformas que cierran. Esta guía explica qué es una billetera, qué opciones hay y cómo elegir según cuánto tenés y para qué lo usás.
+
+## ¿Qué es una billetera de bitcoin?
+
+Una billetera (o *wallet*) no "contiene" bitcoin. Los bitcoin están registrados en la cadena de bloques, que es pública. Lo que guarda la billetera son las **claves privadas**: la información que te permite firmar y mover esos fondos. Quien tiene las claves, controla la cripto. Por eso en el ambiente se repite una frase: *"not your keys, not your coins"* (si no son tus claves, no son tus monedas).
+
+Casi todas las billeteras modernas te muestran esas claves como una **frase de recuperación** de 12 o 24 palabras. Con esa frase podés recuperar tus fondos en otro celular o en otra billetera compatible si perdés el dispositivo. Y cualquiera que la consiga puede vaciarte la billetera sin necesitar tu celular ni tu contraseña.
+
+## Custodia o autocustodia: la decisión principal
+
+Hay dos formas de tener cripto, y la diferencia es quién tiene las claves.
+
+- **Custodia (la cripto queda en la plataforma).** Es lo que pasa cuando comprás en un exchange o una billetera virtual y dejás el saldo ahí. La empresa guarda las claves por vos. Es cómodo: si olvidás la contraseña, la recuperás con tu DNI, y podés vender y retirar pesos en minutos. La contracara es que dependés de la empresa: si quiebra, la hackean, te bloquea la cuenta o deja de operar en el país, tus fondos quedan atrapados.
+- **Autocustodia (vos tenés las claves).** Instalás una billetera propia, anotás la frase de recuperación y pasás tu cripto ahí. Nadie te la puede congelar ni bloquear. La contracara es que no hay a quién reclamar: si perdés la frase, o si alguien te la roba, no hay soporte técnico que lo resuelva.
+
+Si vas a dejar la cripto en una plataforma, que sea una inscripta como Proveedor de Servicios de Activos Virtuales (PSAV) ante la CNV. Lo podés consultar en el [registro oficial de la CNV](${CNV_REGISTRO_URL}) y te explicamos cómo hacerlo en la guía de [exchanges y billeteras registrados en la CNV](/guias/exchanges-registrados-cnv). El registro no es un seguro contra pérdidas, pero sí significa que la empresa está identificada y sujeta a reglas.
+
+## Tipos de billetera propia
+
+- **Billeteras de celular o de computadora (*hot wallets*).** Son apps gratuitas que generan tus claves en el dispositivo. Son prácticas para montos chicos y para el uso diario. Su punto débil es que el dispositivo está conectado a internet: un virus, una app falsa o un celular robado y desbloqueado pueden comprometerlas.
+- **Billeteras físicas (*hardware wallets*).** Son dispositivos del tamaño de un pendrive que guardan las claves fuera de internet y firman las operaciones adentro del aparato. Aunque tu computadora tenga un virus, para mover fondos hace falta confirmar en el dispositivo. Tienen un costo, por lo que suelen convenir cuando el monto ahorrado justifica ese gasto.
+- **Multifirma (*multisig*).** Para mover los fondos hacen falta varias claves (por ejemplo, 2 de 3) guardadas en lugares distintos. Es la opción más robusta para montos grandes, pero también la más compleja de configurar y de heredar.
+
+Una regla práctica: lo que usás para operar o pagar puede quedar en la plataforma o en una billetera de celular; el ahorro de largo plazo conviene tenerlo en autocustodia, idealmente en una billetera física.
+
+## Cómo cuidar la frase de recuperación
+
+La frase de 12 o 24 palabras es la parte más importante. Algunas reglas que conviene seguir:
+
+1. **Anotala en papel (o grabala en metal), nunca en digital.** Nada de capturas de pantalla, fotos, notas del celular, mails a vos mismo ni archivos en la nube. Si tu cuenta de Google o tu celular se ven comprometidos, la frase se va con ellos.
+2. **Guardala en un lugar seguro y privado**, protegido de la humedad y del fuego. Hay quienes guardan dos copias en lugares distintos.
+3. **No se la des a nadie.** Ninguna empresa seria, ningún "soporte técnico" y ningún exchange te la va a pedir. Quien te la pide te quiere robar.
+4. **Verificá que la anotaste bien.** Muchas billeteras te piden confirmar algunas palabras al crearla. Antes de mandar un monto importante, probá recuperar la billetera con la frase o mandá primero una cantidad chica.
+5. **Pensá en la herencia.** Si te pasa algo, ¿alguien de confianza sabría cómo acceder? Dejar instrucciones claras (sin escribir la frase en el mismo papel) evita que esos fondos se pierdan para siempre.
+
+## Cómo enviar y recibir sin perder fondos
+
+- **Revisá la red.** USDT, por ejemplo, existe en varias redes. Si la plataforma de destino no acepta la red que elegiste, podés perder los fondos. Bitcoin también tiene variantes, como la red Lightning para pagos chicos y rápidos.
+- **Copiá la dirección completa y comprobá el principio y el final** después de pegarla. Hay programas maliciosos que reemplazan la dirección copiada por otra.
+- **Mandá una prueba chica** cuando uses una dirección por primera vez, sobre todo con montos grandes.
+- **Recordá que las operaciones no se pueden revertir.** No hay contracargo: si mandás a la dirección equivocada, no hay a quién reclamar.
+
+## Las estafas más comunes
+
+- **Falso soporte técnico.** Alguien te escribe por redes, WhatsApp o Telegram después de que preguntaste algo en público y te pide la frase "para recuperar tu cuenta" o te manda un enlace.
+- **Apps y sitios falsos.** Billeteras clonadas en tiendas de apps o anuncios que llevan a páginas que imitan a un exchange. Descargá solo desde el sitio oficial del proyecto y revisá la dirección web.
+- **Promesas de ganancia fija.** Inversiones que "duplican" tu bitcoin, bots que garantizan ganancias o "asesores" que piden que les mandes la cripto. Nadie puede garantizar rendimientos con un activo volátil.
+- **Regalos y sorteos.** "Mandá 0,01 bitcoin y te devolvemos el doble" es siempre una estafa, aunque use la cara de una persona famosa.
+
+Si te contactan en nombre de una plataforma, chequeá en el [sitio de la CNV](${CNV_PSAV_URL}) que esté registrada y contactá vos a la empresa por sus canales oficiales.
+
+## ¿Y los impuestos?
+
+Que la cripto esté en una billetera propia no cambia las obligaciones: la tenencia al 31 de diciembre puede entrar en Bienes Personales y las ventas con ganancia, en el Impuesto a las Ganancias. Guardá el historial de compras y envíos, porque lo vas a necesitar para calcular. Lo detallamos en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca), con los criterios de la [página oficial de ARCA](${ARCA_BIENES_URL}).
+
+## Resumen
+
+Si recién empezás, una plataforma registrada en la CNV con verificación en dos pasos (2FA) por app de autenticación es un punto de partida razonable. A medida que el monto crece, pasar el ahorro a autocustodia te quita el riesgo de la plataforma, a cambio de asumir vos la responsabilidad de las claves. Cuando necesites los pesos, te explicamos [cómo vender bitcoin y pasar a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Es seguro dejar mis bitcoin en un exchange?",
+        answer:
+          "Es cómodo, pero dependés de la empresa: si quiebra, la hackean o te bloquea la cuenta, tus fondos quedan atrapados. Si los dejás ahí, elegí una plataforma registrada como PSAV en la CNV y activá la verificación en dos pasos.",
+      },
+      {
+        question: "¿Qué pasa si pierdo el celular donde tenía la billetera?",
+        answer:
+          "Si tenés anotada la frase de recuperación de 12 o 24 palabras, podés restaurar la billetera en otro dispositivo y recuperar los fondos. Si no la tenés, los fondos se pierden. Si temés que alguien vea la frase, mové los fondos a una billetera nueva.",
+      },
+      {
+        question: "¿Conviene comprar una billetera física (hardware wallet)?",
+        answer:
+          "Suele convenir cuando el monto que ahorrás en cripto justifica su costo. Para montos chicos o de uso diario, una billetera de celular o una plataforma registrada puede alcanzar.",
+      },
+      {
+        question: "¿Alguien de soporte me puede pedir la frase de recuperación?",
+        answer:
+          "No. Ninguna empresa seria pide la frase de recuperación. Quien te la pide busca robarte los fondos.",
+      },
+      {
+        question: "¿Tengo que declarar la cripto que tengo en una billetera propia?",
+        answer:
+          "Sí. Las obligaciones impositivas no dependen de dónde esté guardada la cripto. La tenencia al 31 de diciembre y las ventas con ganancia pueden tener que declararse ante ARCA.",
+      },
+    ],
+    related: [
+      { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
+      { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
+      { href: "/guias/como-vender-bitcoin-y-pasar-a-pesos", label: "Cómo pasar cripto a pesos" },
     ],
   },
 ];
