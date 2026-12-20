@@ -67,7 +67,7 @@
     "cambio": "MIN_RELEVANCIA 60 -> 50, DAILY_CAP 5 -> 7, mínimo para X 50 (PR #65).",
     "metrica": "Notas publicadas por día, tweets por semana (x-informe) y visitas desde redes (Analytics). Base: 55 tweets en 30 días, 17 visitas de redes en la semana del 2 al 8/12.",
     "resultado": null,
-    "conclusion": null
+    "conclusion": "20/12: sin evaluar todavía. Desde el 16/12 ~21 h UTC la API de Anthropic devuelve \"credit balance is too low\" y todas las corridas publican 0 notas (92 pendientes), así que no hay datos del cambio. Reevaluar cuando vuelva el crédito."
   },
   {
     "id": "web-ingesta-concurrencia-4",
@@ -77,7 +77,7 @@
     "cambio": "CONCURRENCY 3 → 4 en lib/services/news-ingest.ts, y skipReasons en el resumen de cada corrida (motivo de cada descarte) para atacar la causa real del bajo volumen.",
     "metrica": "Notas publicadas por día y skipReasons en el log '[ingest] Fin'; base: 0-1 notas por corrida y menos de 4 por día.",
     "resultado": null,
-    "conclusion": null
+    "conclusion": "20/12: sin evaluar todavía. Desde el 16/12 ~21 h UTC la API de Anthropic devuelve \"credit balance is too low\" y todas las corridas publican 0 notas (92 pendientes), así que no hay datos del cambio. Reevaluar cuando vuelva el crédito."
   },
   {
     "id": "x-franja-noche",
@@ -106,6 +106,16 @@
     "hipotesis": "Las búsquedas sobre billeteras de bitcoin, autocustodia y cómo guardar cripto de forma segura son evergreen y el sitio solo las tocaba en un párrafo de la guía de compra. Una guía propia, enlazada desde el footer, /precio-bitcoin, las guías de compra y exchanges, y desde las notas sobre hackeos o estafas, suma impresiones y clics orgánicos nuevos sin depender de la ingesta (frenada desde el 16/12 por falta de crédito en la API).",
     "cambio": "Nueva guía /guias/billetera-bitcoin-como-guardar-cripto (unas 1.300 palabras, 5 preguntas frecuentes, links a CNV y ARCA) con enlaces internos desde footer, /precio-bitcoin, la guía de compra de bitcoin, la de exchanges CNV y el prompt de ingesta.",
     "metrica": "Search Console: impresiones y clics de la URL y de consultas con 'billetera', 'wallet' o 'guardar bitcoin' a 14 y 28 días; Analytics: vistas de la guía.",
+    "resultado": null,
+    "conclusion": null
+  },
+  {
+    "id": "web-guia-que-es-bitcoin",
+    "fecha": "2026-12-20",
+    "area": "web",
+    "hipotesis": "'qué es bitcoin' y 'cómo funciona bitcoin' son de las consultas cripto evergreen con más volumen en español y el sitio no tenía una página que las respondiera. Una guía explicativa con ángulo argentino (legalidad, PSAV, ARCA), FAQ y enlaces desde el footer, /precio-bitcoin y la guía de compra suma impresiones nuevas y lleva lectores principiantes hacia las guías de compra.",
+    "cambio": "Nueva guía /guias/que-es-bitcoin-como-funciona en lib/guides.ts (~1.300 palabras, 6 preguntas frecuentes, fuentes: white paper, CNV, ARCA) con enlaces internos desde el footer, /precio-bitcoin y la guía de cómo comprar bitcoin.",
+    "metrica": "Search Console: impresiones y clics de la URL y de consultas con 'qué es bitcoin', 'cómo funciona bitcoin', 'halving', 'satoshi' a 14 y 28 días; Analytics: vistas de la guía y clics hacia /guias/como-comprar-bitcoin-en-argentina. Gana si a 28 días suma más de 100 impresiones y al menos 3 clics.",
     "resultado": null,
     "conclusion": null
   }
