@@ -26,6 +26,8 @@ const ARCA_GANANCIAS_URL =
 const ARCA_BIENES_URL =
   "https://www.afip.gob.ar/economia-digital/criptoactivos/impuesto-sobre-los-bienes-personales.asp";
 
+const BITCOIN_WHITEPAPER_URL = "https://bitcoin.org/bitcoin.pdf";
+
 const DYOR =
   "*Esta guía es informativa y no es asesoramiento financiero, legal ni impositivo. Investigá por tu cuenta (DYOR) y, si tenés dudas sobre tu caso, consultá con un profesional.*";
 
@@ -105,6 +107,7 @@ ${DYOR}`,
       { href: "/precio-bitcoin", label: "Precio de bitcoin hoy en pesos" },
       { href: "/dolar-cripto", label: "Dólar cripto hoy" },
       { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
+      { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
     ],
   },
   {
@@ -530,6 +533,116 @@ ${DYOR}`,
       { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
       { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
       { href: "/guias/como-vender-bitcoin-y-pasar-a-pesos", label: "Cómo pasar cripto a pesos" },
+    ],
+  },
+  {
+    slug: "que-es-bitcoin-como-funciona",
+    title: "Qué es Bitcoin y cómo funciona, explicado simple",
+    shortTitle: "Qué es Bitcoin",
+    description:
+      "Qué es Bitcoin, quién lo creó, cómo funcionan la cadena de bloques, la minería y el halving, por qué hay solo 21 millones, qué es un satoshi y cuál es su situación legal en Argentina, explicado sin tecnicismos.",
+    updated: "2026-12-20",
+    body: `Bitcoin es dinero digital que funciona sin un banco central, sin una empresa detrás y sin necesidad de pedirle permiso a nadie para mandarlo o recibirlo. Desde 2009 funciona las 24 horas, todos los días, y hoy se compra y se vende en todo el mundo, Argentina incluida. Esta guía explica qué es, cómo funciona por dentro y qué tenés que saber antes de tener tu primer satoshi, sin tecnicismos.
+
+## ¿Qué es Bitcoin?
+
+Bitcoin es dos cosas a la vez. Es una **red**: miles de computadoras en todo el mundo que se ponen de acuerdo, siguiendo reglas públicas, sobre quién tiene cuánto. Y es una **moneda**, el bitcoin (BTC), que es lo que se mueve dentro de esa red.
+
+Lo novedoso es que nadie está a cargo. No hay una oficina central que lleve las cuentas: cada participante tiene una copia del registro completo y las reglas están en un software de código abierto que cualquiera puede revisar. Para cambiar esas reglas hace falta que la mayoría de quienes usan la red acepte el cambio, algo que en la práctica pasa muy rara vez.
+
+## ¿Quién creó Bitcoin?
+
+Bitcoin lo presentó en octubre de 2008 una persona o un grupo que firmó como **Satoshi Nakamoto**, con un documento de nueve páginas conocido como el [*white paper* de Bitcoin](${BITCOIN_WHITEPAPER_URL}). La red arrancó en enero de 2009. Satoshi dejó de participar públicamente pocos años después y su identidad nunca se confirmó. Que no haya un creador visible es parte del diseño: no hay un dueño al que presionar, demandar o comprar.
+
+## Cómo funciona: la cadena de bloques
+
+Cada vez que alguien manda bitcoin, la operación se difunde a la red. Las operaciones se agrupan en **bloques**, y cada bloque nuevo queda encadenado al anterior. Por eso se habla de **cadena de bloques** o *blockchain*: un libro contable público donde se ve cada movimiento desde 2009.
+
+Ese registro es público, pero no muestra nombres: muestra **direcciones**, que son cadenas de letras y números. Por eso se dice que Bitcoin es *seudónimo*, no anónimo. Si una dirección queda asociada a tu identidad (por ejemplo, porque retiraste desde un exchange donde te registraste con DNI), se puede seguir el rastro de esos fondos.
+
+Lo que impide que alguien gaste dos veces el mismo bitcoin o falsifique saldos es que cada nodo de la red verifica cada operación con las reglas comunes. Una operación que no cumple las reglas se rechaza, sin importar quién la mande.
+
+## ¿Qué es la minería?
+
+Los **mineros** son quienes arman los bloques nuevos. Para agregar un bloque tienen que resolver un problema matemático que exige muchísimo cálculo, y gastar electricidad y equipos. A eso se le llama **prueba de trabajo** (*proof of work*). El minero que lo resuelve primero agrega el bloque y cobra una recompensa en bitcoin recién creados, más las comisiones de las operaciones que incluyó.
+
+La red ajusta sola la dificultad para que salga, en promedio, **un bloque cada diez minutos**, haya pocos o muchos mineros. Ese gasto de energía es lo que hace carísimo reescribir el historial: para modificar operaciones pasadas habría que superar el poder de cálculo del resto de la red.
+
+## ¿Por qué hay solo 21 millones?
+
+Las reglas de Bitcoin fijan que nunca van a existir más de **21 millones de bitcoin**. Los nuevos entran a circulación solo como recompensa a los mineros, y esa recompensa se reduce a la mitad cada 210.000 bloques, más o menos cada cuatro años. Ese evento se llama **halving**. El último fue en abril de 2024 y el próximo se espera para 2028. Como la recompensa se achica cada vez, el último bitcoin se va a emitir recién alrededor del año 2140.
+
+Esa emisión fija y conocida de antemano es una de las razones por las que mucha gente en Argentina mira a Bitcoin: nadie puede decidir imprimir más. Ahora bien, que la oferta sea limitada no garantiza que el precio suba, porque el precio depende también de la demanda.
+
+## ¿Qué es un satoshi?
+
+No hace falta comprar un bitcoin entero. Cada bitcoin se divide en 100 millones de partes llamadas **satoshis** (o *sats*). Por eso se puede empezar con montos chicos en pesos: comprás la fracción que te alcanza. Podés ver cuánto vale hoy un bitcoin en pesos y en dólares en nuestra página de [precio de bitcoin](/precio-bitcoin).
+
+## ¿Para qué se usa?
+
+- **Ahorro de largo plazo.** Hay quienes lo ven como una reserva de valor por su emisión limitada. Es un uso que convive con una volatilidad muy alta: en su historia, bitcoin tuvo caídas de más del 70 % desde sus máximos.
+- **Enviar dinero entre países.** Se puede mandar a cualquier parte del mundo sin intermediarios bancarios, con comisiones que dependen de la congestión de la red.
+- **Pagos.** La **red Lightning**, que funciona por encima de Bitcoin, permite pagos chicos casi instantáneos y muy baratos.
+- **Resguardo frente a controles.** En países con restricciones cambiarias o bancarias, una billetera propia no depende de que un banco autorice el movimiento.
+
+## Bitcoin no es lo mismo que "cripto"
+
+Bitcoin fue la primera criptomoneda, pero después aparecieron miles más. Muchas tienen un equipo o una fundación que las controla, emisiones que pueden cambiar o promesas de rendimiento. Las **stablecoins** como el USDT, por ejemplo, buscan seguir el valor del dólar y las emite una empresa; en Argentina se usan como "dólar cripto" y te lo explicamos en [cómo comprar USDT en Argentina](/guias/como-comprar-usdt-en-argentina). Cuando alguien te ofrece "una cripto nueva que va a ser el próximo bitcoin", conviene desconfiar.
+
+## ¿Es legal Bitcoin en Argentina?
+
+Sí, tener, comprar y vender bitcoin es legal en Argentina. No es moneda de curso legal (nadie está obligado a aceptarlo como pago), pero es un activo que se puede tener y operar. Las empresas que ofrecen compra, venta o custodia de cripto en el país tienen que inscribirse como **Proveedores de Servicios de Activos Virtuales (PSAV)** ante la CNV, que publica el [registro de PSAV](${CNV_PSAV_URL}). Antes de usar una plataforma, conviene chequearla: lo explicamos en la guía de [exchanges registrados en la CNV](/guias/exchanges-registrados-cnv).
+
+Tener bitcoin también tiene consecuencias impositivas: la tenencia al 31 de diciembre puede entrar en Bienes Personales y las ventas con ganancia, en Ganancias. Lo detallamos en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca), con los criterios de la [página oficial de ARCA](${ARCA_GANANCIAS_URL}).
+
+## Riesgos que conviene conocer
+
+- **Volatilidad.** El precio puede subir o bajar mucho en días. No pongas dinero que vas a necesitar pronto.
+- **Errores irreversibles.** Las operaciones no se pueden deshacer: si mandás a una dirección equivocada, no hay a quién reclamar.
+- **Custodia.** Si perdés tus claves o te las roban, perdés los fondos. Te lo explicamos en [cómo guardar tus cripto de forma segura](/guias/billetera-bitcoin-como-guardar-cripto).
+- **Estafas.** Promesas de ganancias garantizadas, falsos asesores y sitios clonados usan el nombre de Bitcoin para robar. Nadie puede asegurar rendimientos.
+
+## Cómo empezar
+
+Si querés tener tu primera fracción de bitcoin, el camino más simple es comprar con pesos en una plataforma registrada en la CNV. Te lo contamos paso a paso en [cómo comprar bitcoin en Argentina](/guias/como-comprar-bitcoin-en-argentina), y cuando quieras volver a pesos, en [cómo pasar cripto a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Qué es Bitcoin en pocas palabras?",
+        answer:
+          "Es dinero digital que funciona en una red sin banco central ni empresa a cargo. Las operaciones quedan registradas en una cadena de bloques pública y nunca van a existir más de 21 millones de bitcoin.",
+      },
+      {
+        question: "¿Quién controla Bitcoin?",
+        answer:
+          "Nadie en particular. Las reglas están en un software de código abierto y miles de computadoras en todo el mundo verifican cada operación. Cambiar las reglas requiere que la mayoría de quienes usan la red acepte el cambio.",
+      },
+      {
+        question: "¿Tengo que comprar un bitcoin entero?",
+        answer:
+          "No. Cada bitcoin se divide en 100 millones de satoshis, así que podés comprar la fracción que te alcance con pesos.",
+      },
+      {
+        question: "¿Qué es el halving de Bitcoin?",
+        answer:
+          "Es la reducción a la mitad de la recompensa que reciben los mineros, que ocurre cada 210.000 bloques, más o menos cada cuatro años. El último fue en abril de 2024 y el próximo se espera para 2028.",
+      },
+      {
+        question: "¿Es legal tener bitcoin en Argentina?",
+        answer:
+          "Sí. No es moneda de curso legal, pero se puede tener, comprar y vender. Las plataformas que operan en el país deben estar inscriptas como PSAV en la CNV, y las tenencias y ganancias pueden tener que declararse ante ARCA.",
+      },
+      {
+        question: "¿Bitcoin es anónimo?",
+        answer:
+          "No del todo. La cadena de bloques es pública y muestra direcciones, no nombres. Si una dirección queda vinculada a tu identidad, por ejemplo por retirar desde un exchange con verificación de DNI, se pueden rastrear los movimientos.",
+      },
+    ],
+    related: [
+      { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
+      { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Cómo guardar tus cripto de forma segura" },
+      { href: "/precio-bitcoin", label: "Precio de bitcoin hoy en pesos" },
     ],
   },
 ];

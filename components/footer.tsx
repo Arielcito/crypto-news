@@ -55,6 +55,9 @@ export function Footer() {
               Precio de bitcoin en pesos
             </Link>
             <h2 className="font-medium text-base mt-2">Guías</h2>
+            <Link href="/guias/que-es-bitcoin-como-funciona" className="text-muted-foreground hover:text-primary transition-colors">
+              Qué es Bitcoin
+            </Link>
             <Link href="/guias/como-comprar-bitcoin-en-argentina" className="text-muted-foreground hover:text-primary transition-colors">
               Cómo comprar bitcoin
             </Link>

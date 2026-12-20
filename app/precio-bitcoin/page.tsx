@@ -208,6 +208,7 @@ export default async function PrecioBitcoinPage() {
           <h2>Seguí leyendo</h2>
           <RelatedLinks
             links={[
+              { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
               { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina paso a paso" },
               { href: "/guias/como-vender-bitcoin-y-pasar-a-pesos", label: "Cómo vender bitcoin y pasar a pesos" },
               { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Billetera de bitcoin: cómo guardarlo seguro" },
