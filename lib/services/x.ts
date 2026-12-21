@@ -177,7 +177,23 @@ async function tooSoon(): Promise<boolean> {
  * reintentar al volver a guardar el post. Los cortes por dominio y status los
  * hace el caller.
  */
-export async function notifyX(post: NotifiablePost): Promise<boolean> {
+/**
+ * Las notas se procesan de a varias en paralelo: sin esto dos podían pasar el chequeo de
+ * los 90 minutos a la vez y salir con segundos de diferencia (pasó el 21/12). Las
+ * publicaciones en X de una misma corrida van de a una, en fila.
+ */
+let xQueue: Promise<unknown> = Promise.resolve();
+function serialized<T>(task: () => Promise<T>): Promise<T> {
+  const run = xQueue.then(task, task);
+  xQueue = run.catch(() => undefined);
+  return run;
+}
+
+export function notifyX(post: NotifiablePost): Promise<boolean> {
+  return serialized(() => notifyXNow(post));
+}
+
+async function notifyXNow(post: NotifiablePost): Promise<boolean> {
   if (!API_KEY) {
     console.warn('[x] POSTPROXY_API_KEY no configurada — se omite');
     return false;
@@ -253,7 +269,11 @@ export async function notifyX(post: NotifiablePost): Promise<boolean> {
  * 12 h), respetando el espaciado y la cuota. Corre en cada carga de noticias.
  * Las notas pagas (etiqueta Publicidad) no salen en X.
  */
-export async function postPendingToX(): Promise<{ postId: number | null; result: string }> {
+export function postPendingToX(): Promise<{ postId: number | null; result: string }> {
+  return serialized(postPendingToXNow);
+}
+
+async function postPendingToXNow(): Promise<{ postId: number | null; result: string }> {
   if (!API_KEY) return { postId: null, result: 'sin clave de PostProxy' };
   if (quietHours()) return { postId: null, result: 'espera (madrugada)' };
   if (await tooSoon()) return { postId: null, result: 'espera (menos de 90 min de la última)' };
@@ -282,6 +302,6 @@ export async function postPendingToX(): Promise<{ postId: number | null; result:
   const pending = [...candidates].sort((a, b) => (score.get(b.id) ?? 80) - (score.get(a.id) ?? 80))[0];
   // Altcoins de nicho y datos sin movimiento rinden poco y diluyen la cuenta: no salen.
   if ((score.get(pending.id) ?? 80) < 50) return { postId: null, result: 'nada fuerte pendiente' };
-  const ok = await notifyX(pending);
+  const ok = await notifyXNow(pending);
   return { postId: pending.id, result: ok ? 'publicada' : 'no salió (ver logs [x])' };
 }
