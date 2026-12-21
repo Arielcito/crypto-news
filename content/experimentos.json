@@ -66,8 +66,8 @@
     "hipotesis": "Con el corte de relevancia en 60 salían 2-3 notas por día y X quedaba sin qué tuitear. Publicando desde 50 (las de 50-59 con noindex) y tope 7 por día suben las notas diarias, los tweets y las visitas desde redes sin afectar Google.",
     "cambio": "MIN_RELEVANCIA 60 -> 50, DAILY_CAP 5 -> 7, mínimo para X 50 (PR #65).",
     "metrica": "Notas publicadas por día, tweets por semana (x-informe) y visitas desde redes (Analytics). Base: 55 tweets en 30 días, 17 visitas de redes en la semana del 2 al 8/12.",
-    "resultado": null,
-    "conclusion": "20/12: sin evaluar todavía. Desde el 16/12 ~21 h UTC la API de Anthropic devuelve \"credit balance is too low\" y todas las corridas publican 0 notas (92 pendientes), así que no hay datos del cambio. Reevaluar cuando vuelva el crédito."
+    "resultado": "sin datos",
+    "conclusion": "No se puede medir: desde el 16/12 21:45 UTC la API de Claude rechazó todos los pedidos por saldo agotado y no salió ninguna nota (logs de Actions del 16 al 21/12: published 0 en todas las corridas). Repetir la medición cuando se recargue el crédito."
   },
   {
     "id": "web-ingesta-concurrencia-4",
@@ -76,8 +76,8 @@
     "hipotesis": "Las corridas evalúan ~8 candidatas, quedan 100-200 pendientes y salen 0-1 notas por corrida (logs de Actions del 9 al 16/12: 3 publicadas y ~68 descartadas en 11 corridas). Evaluando 4 en paralelo en vez de 3 entran más candidatas por corrida con los mismos filtros de calidad, y las notas por día suben hacia el tope de 7.",
     "cambio": "CONCURRENCY 3 → 4 en lib/services/news-ingest.ts, y skipReasons en el resumen de cada corrida (motivo de cada descarte) para atacar la causa real del bajo volumen.",
     "metrica": "Notas publicadas por día y skipReasons en el log '[ingest] Fin'; base: 0-1 notas por corrida y menos de 4 por día.",
-    "resultado": null,
-    "conclusion": "20/12: sin evaluar todavía. Desde el 16/12 ~21 h UTC la API de Anthropic devuelve \"credit balance is too low\" y todas las corridas publican 0 notas (92 pendientes), así que no hay datos del cambio. Reevaluar cuando vuelva el crédito."
+    "resultado": "sin datos",
+    "conclusion": "No se puede medir: desde el 16/12 21:45 UTC la API de Claude rechazó todos los pedidos por saldo agotado y no salió ninguna nota (logs de Actions del 16 al 21/12: published 0 en todas las corridas). Repetir la medición cuando se recargue el crédito."
   },
   {
     "id": "x-franja-noche",
@@ -116,6 +116,16 @@
     "hipotesis": "'qué es bitcoin' y 'cómo funciona bitcoin' son de las consultas cripto evergreen con más volumen en español y el sitio no tenía una página que las respondiera. Una guía explicativa con ángulo argentino (legalidad, PSAV, ARCA), FAQ y enlaces desde el footer, /precio-bitcoin y la guía de compra suma impresiones nuevas y lleva lectores principiantes hacia las guías de compra.",
     "cambio": "Nueva guía /guias/que-es-bitcoin-como-funciona en lib/guides.ts (~1.300 palabras, 6 preguntas frecuentes, fuentes: white paper, CNV, ARCA) con enlaces internos desde el footer, /precio-bitcoin y la guía de cómo comprar bitcoin.",
     "metrica": "Search Console: impresiones y clics de la URL y de consultas con 'qué es bitcoin', 'cómo funciona bitcoin', 'halving', 'satoshi' a 14 y 28 días; Analytics: vistas de la guía y clics hacia /guias/como-comprar-bitcoin-en-argentina. Gana si a 28 días suma más de 100 impresiones y al menos 3 clics.",
+    "resultado": null,
+    "conclusion": null
+  },
+  {
+    "id": "web-ingesta-alerta-api",
+    "fecha": "2026-12-21",
+    "area": "web",
+    "hipotesis": "La ingesta estuvo 5 días sin publicar (16 al 21/12) porque la API de Claude se quedó sin saldo y el job de GitHub Actions seguía en verde. Si el job falla ante errores de saldo o clave, GitHub avisa por mail en la primera hora y la caída se resuelve en menos de 1 día en vez de 5.",
+    "cambio": "/api/cron/ingest-news responde 500 (con el resumen) si aparece 'credit balance is too low', authentication_error, invalid x-api-key o permission_error; el curl --fail-with-body del workflow falla y GitHub manda mail.",
+    "metrica": "Horas entre el primer error de API y la primera corrida con published > 0 en la próxima caída; días sin notas por mes (base dic-2026: 5 días).",
     "resultado": null,
     "conclusion": null
   }
