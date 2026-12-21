@@ -75,6 +75,12 @@ const USER_AGENT = 'bitcoinarg.news-ingest/1.0 (+https://www.bitcoinarg.news)';
 const FETCH_TIMEOUT_MS = 15_000;
 const MAX_AGE_MS = 48 * 60 * 60 * 1000;
 /**
+ * Las noticias de medios entran solo si tienen menos de 24 h: una nota de hace dos días ya
+ * la contó todo el mundo y no rinde. Las fuentes oficiales argentinas (más lentas y sin
+ * competencia) conservan las 48 h de MAX_AGE_MS.
+ */
+const MAX_AGE_MEDIA_MS = 24 * 60 * 60 * 1000;
+/**
  * Con 60 salían 2 o 3 notas por día y X se quedaba sin qué publicar. Ahora entra
  * desde 50; las de 50 a 59 se publican con noindex (LOW_VALUE_RELEVANCIA = 60 en
  * low-value-posts), así suman a la portada y a X sin contar para Google.
@@ -682,7 +688,9 @@ export async function runIngest(): Promise<IngestSummary> {
     readNational(summary.feedErrors),
   ]);
   const items = [...national, ...mediaItems];
-  const fresh = items.filter(item => startedAt - item.pubDate.getTime() <= MAX_AGE_MS);
+  const fresh = items.filter(
+    item => startedAt - item.pubDate.getTime() <= (item.primary ? MAX_AGE_MS : MAX_AGE_MEDIA_MS)
+  );
   const seen = new Set(
     (
       await prisma.ingestedItem.findMany({
