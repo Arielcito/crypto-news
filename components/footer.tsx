@@ -64,6 +64,9 @@ export function Footer() {
             <Link href="/guias/como-comprar-usdt-en-argentina" className="text-muted-foreground hover:text-primary transition-colors">
               Cómo comprar USDT
             </Link>
+            <Link href="/guias/estafas-cripto-como-detectarlas" className="text-muted-foreground hover:text-primary transition-colors">
+              Estafas cripto
+            </Link>
             <Link href="/guias/como-vender-bitcoin-y-pasar-a-pesos" className="text-muted-foreground hover:text-primary transition-colors">
               Cómo pasar cripto a pesos
             </Link>
