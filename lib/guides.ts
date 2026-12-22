@@ -26,6 +26,9 @@ const ARCA_GANANCIAS_URL =
 const ARCA_BIENES_URL =
   "https://www.afip.gob.ar/economia-digital/criptoactivos/impuesto-sobre-los-bienes-personales.asp";
 
+const CNV_URL = "https://www.argentina.gob.ar/cnv";
+const UFECI_URL = "https://www.mpf.gob.ar/ufeci/";
+
 const BITCOIN_WHITEPAPER_URL = "https://bitcoin.org/bitcoin.pdf";
 
 const DYOR =
@@ -258,6 +261,7 @@ ${DYOR}`,
       },
     ],
     related: [
+      { href: "/guias/estafas-cripto-como-detectarlas", label: "Cómo detectar estafas con criptomonedas" },
       { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
       { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Billetera de bitcoin: cómo guardar tus cripto" },
       { href: "/dolar-cripto", label: "Dólar cripto hoy" },
@@ -530,6 +534,7 @@ ${DYOR}`,
       },
     ],
     related: [
+      { href: "/guias/estafas-cripto-como-detectarlas", label: "Cómo detectar estafas con criptomonedas" },
       { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
       { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
       { href: "/guias/como-vender-bitcoin-y-pasar-a-pesos", label: "Cómo pasar cripto a pesos" },
@@ -600,7 +605,7 @@ Tener bitcoin también tiene consecuencias impositivas: la tenencia al 31 de dic
 - **Volatilidad.** El precio puede subir o bajar mucho en días. No pongas dinero que vas a necesitar pronto.
 - **Errores irreversibles.** Las operaciones no se pueden deshacer: si mandás a una dirección equivocada, no hay a quién reclamar.
 - **Custodia.** Si perdés tus claves o te las roban, perdés los fondos. Te lo explicamos en [cómo guardar tus cripto de forma segura](/guias/billetera-bitcoin-como-guardar-cripto).
-- **Estafas.** Promesas de ganancias garantizadas, falsos asesores y sitios clonados usan el nombre de Bitcoin para robar. Nadie puede asegurar rendimientos.
+- **Estafas.** Promesas de ganancias garantizadas, falsos asesores y sitios clonados usan el nombre de Bitcoin para robar. Nadie puede asegurar rendimientos. Te contamos cómo detectarlas en [estafas con criptomonedas](/guias/estafas-cripto-como-detectarlas).
 
 ## Cómo empezar
 
@@ -643,6 +648,126 @@ ${DYOR}`,
       { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
       { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Cómo guardar tus cripto de forma segura" },
       { href: "/precio-bitcoin", label: "Precio de bitcoin hoy en pesos" },
+    ],
+  },
+  {
+    slug: "estafas-cripto-como-detectarlas",
+    title: "Estafas con criptomonedas: cómo detectarlas y qué hacer en Argentina",
+    shortTitle: "Estafas cripto",
+    description:
+      "Las estafas con criptomonedas más comunes en Argentina (falsos asesores, ganancias garantizadas, sitios clonados, P2P y romance), las señales para detectarlas, cómo verificar una plataforma en la CNV y qué hacer si te estafaron.",
+    updated: "2026-12-22",
+    body: `Las criptomonedas no son una estafa, pero los estafadores las usan mucho: las operaciones no se pueden revertir, se mueven rápido de un país a otro y mucha gente todavía no conoce bien cómo funcionan. Esta guía repasa las trampas más comunes en Argentina, las señales que se repiten en casi todas y qué hacer si ya mandaste plata.
+
+## La regla de oro: nadie garantiza ganancias
+
+Casi todas las estafas cripto empiezan con una promesa: "duplicás tu plata en 30 días", "rendimiento fijo del 2 % diario", "un sistema automático que no pierde nunca". El precio de bitcoin y del resto de las criptomonedas sube y baja todo el tiempo, y **nadie puede asegurar un rendimiento**. Si alguien te lo garantiza, o te miente o te quiere usar para captar a otros.
+
+## Las estafas más comunes
+
+### Falsos asesores e "inversiones" con ganancias fijas
+
+Te contacta alguien por Instagram, WhatsApp o Telegram (a veces con la foto de un famoso o de un supuesto "trader" exitoso) y te ofrece manejar tu plata. Al principio te muestra ganancias en un panel y hasta te deja retirar un poco para que confíes. Cuando ponés más, aparecen "comisiones", "impuestos" o "costos de liberación" que tenés que pagar antes de retirar. La plata nunca vuelve: el panel era solo una pantalla.
+
+### Esquemas Ponzi y piramidales
+
+Pagan "ganancias" a los primeros con la plata que ponen los que entran después. Suelen tener un plan de referidos generoso (te pagan por sumar gente) y un nombre que suena a fondo de inversión o a proyecto tecnológico. Funcionan mientras entra plata nueva; cuando deja de entrar, desaparecen. En Argentina hubo casos con miles de afectados que siguieron exactamente este patrón.
+
+### Sitios y apps clonados
+
+Copian el diseño de un exchange o de una billetera conocida y te llegan por un anuncio pago en buscadores, un mail o un mensaje con un link apenas distinto al real. Si cargás tu usuario, tu clave o tu código de verificación, te vacían la cuenta. Variante: apps falsas en tiendas de aplicaciones o extensiones de navegador que piden tus **palabras de recuperación** (la frase de 12 o 24 palabras de tu billetera).
+
+### Falso soporte técnico
+
+Publicás una duda en redes o en un grupo y enseguida te escribe "el soporte" de un exchange por mensaje privado. Te pide la frase de recuperación, que instales un programa para "ver tu pantalla" o que mandes fondos a una "billetera segura". **El soporte real nunca te va a pedir tu frase de recuperación ni tu clave**, y casi nunca te escribe primero por privado.
+
+### Estafas en operaciones P2P
+
+En el mercado de persona a persona, el estafador te manda un comprobante de transferencia falso o editado para que liberes los USDT o los bitcoin, o paga con una cuenta bancaria de un tercero que después reclama la operación como fraude. Liberá siempre después de ver la plata acreditada en tu cuenta, a tu nombre y desde una cuenta del mismo titular que figura en la plataforma. Más detalles en [cómo pasar cripto a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
+
+### Estafas románticas o de "amistad"
+
+Alguien te contacta por una app de citas o por un mensaje "equivocado", construye una relación durante semanas y en algún momento te recomienda una plataforma donde a él o a ella "le va muy bien". La plataforma es falsa y está controlada por el mismo grupo. Es una de las modalidades que más plata mueve en el mundo porque juega con la confianza.
+
+### Sorteos y regalos falsos
+
+"Mandá 0,01 BTC y te devolvemos el doble", firmado por una cuenta que imita a un empresario famoso o a un exchange. Nadie regala criptomonedas a cambio de que primero le mandes las tuyas.
+
+## Señales de alerta
+
+Si ves una o más de estas señales, frená:
+
+- **Ganancias garantizadas, fijas o muy altas** en poco tiempo.
+- **Apuro**: "quedan pocos lugares", "la oferta vence hoy".
+- **Te piden la frase de recuperación, tu clave o un código** que te llegó por SMS o mail.
+- **Te piden pagar para poder retirar** tu propia plata.
+- **Te contactaron primero**, sin que vos lo pidieras, por redes o mensajería.
+- **La empresa no aparece en el registro de la CNV** o no podés saber quién está detrás.
+- **Pagos a nombre de terceros** o pedidos de transferir a cuentas de personas que no conocés.
+- **El link es casi igual al real** pero tiene una letra cambiada, un guion de más u otra terminación.
+
+## Cómo verificar una plataforma antes de usarla
+
+En Argentina, las empresas que ofrecen servicios con criptomonedas a terceros tienen que estar inscriptas como **Proveedores de Servicios de Activos Virtuales (PSAV)** en la Comisión Nacional de Valores. Antes de cargar un peso:
+
+1. Buscá el nombre exacto de la empresa en el [registro oficial de PSAV de la CNV](${CNV_REGISTRO_URL}). Si no está, no la uses.
+2. Entrá siempre escribiendo la dirección a mano o desde un favorito que guardaste vos, no desde anuncios ni links que te mandaron.
+3. Bajá las apps solo desde la tienda oficial y revisá quién es el desarrollador.
+4. Buscá el nombre de la plataforma junto a la palabra "estafa" o "denuncia" para ver experiencias de otros usuarios.
+
+Estar registrada no garantiza que no pierdas plata por la baja del precio, pero sí que la empresa está identificada y sujeta a reglas. Lo explicamos en detalle en [exchanges y billeteras registrados en la CNV](/guias/exchanges-registrados-cnv).
+
+## Cómo protegerte en el día a día
+
+- **Tu frase de recuperación no se comparte con nadie, nunca.** Guardala en papel, fuera de internet. Lo contamos en [cómo guardar tus cripto de forma segura](/guias/billetera-bitcoin-como-guardar-cripto).
+- **Activá la verificación en dos pasos** con una app de autenticación, no solo con SMS.
+- **Usá una clave distinta** para cada exchange y para tu mail.
+- **Probá con un monto chico** cada vez que mandás a una dirección nueva.
+- **Desconfiá de lo urgente.** Una oportunidad real no desaparece en diez minutos.
+
+## Qué hacer si te estafaron
+
+Actuar rápido ayuda, aunque recuperar la plata es difícil porque las operaciones en cadena no se pueden revertir.
+
+1. **Cortá el contacto y no pagues nada más.** Las "comisiones para liberar fondos" y los supuestos servicios de "recuperación de cripto" que aparecen después suelen ser una segunda estafa.
+2. **Juntá toda la evidencia**: capturas de chats, perfiles, links, números de teléfono, comprobantes de transferencia, direcciones de billetera y los identificadores (hash) de cada operación.
+3. **Avisá a la plataforma** desde la que mandaste los fondos y a la que llegaron, si es un exchange identificado. A veces pueden congelar una cuenta si se enteran a tiempo.
+4. **Si te robaron el acceso**, cambiá las claves de tu mail y de tus cuentas, y revisá qué dispositivos tienen sesión iniciada.
+5. **Hacé la denuncia penal** en una comisaría o fiscalía. El Ministerio Público Fiscal tiene una unidad especializada en delitos informáticos, la [UFECI](${UFECI_URL}), que recibe denuncias y orienta sobre cómo presentarlas.
+6. **Si la estafa usa el nombre de una empresa que se presenta como autorizada**, consultá a la [CNV](${CNV_URL}) para que pueda alertar al público.
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Cómo sé si una inversión en criptomonedas es una estafa?",
+        answer:
+          "Las señales más claras son ganancias garantizadas o fijas, apuro para que pongas plata, pedidos de tu frase de recuperación o de pagos para poder retirar, y una empresa que no figura en el registro de PSAV de la CNV.",
+      },
+      {
+        question: "¿Se puede recuperar la plata de una estafa cripto?",
+        answer:
+          "Es difícil, porque las operaciones en la cadena de bloques no se pueden revertir. Conviene avisar enseguida a los exchanges involucrados y hacer la denuncia penal. Desconfiá de quienes cobran por adelantado para 'recuperar' fondos: suelen ser otra estafa.",
+      },
+      {
+        question: "¿Dónde denuncio una estafa con criptomonedas en Argentina?",
+        answer:
+          "En una comisaría o fiscalía. El Ministerio Público Fiscal cuenta con la UFECI, una unidad especializada en ciberdelitos. Si la estafa usa el nombre de una empresa que dice estar autorizada, también podés avisar a la CNV.",
+      },
+      {
+        question: "¿Un exchange me puede pedir la frase de recuperación?",
+        answer:
+          "No. Ningún exchange, billetera ni soporte técnico legítimo te va a pedir tu frase de recuperación ni tu clave. Quien la tiene controla tus fondos.",
+      },
+      {
+        question: "¿Que una plataforma esté registrada en la CNV significa que es segura?",
+        answer:
+          "Significa que la empresa está identificada y sujeta a las reglas de la CNV, lo que reduce mucho el riesgo de fraude. No te protege de las bajas del precio ni de errores propios, como mandar fondos a una dirección equivocada.",
+      },
+    ],
+    related: [
+      { href: "/guias/exchanges-registrados-cnv", label: "Exchanges registrados en la CNV" },
+      { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Cómo guardar tus cripto de forma segura" },
+      { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
     ],
   },
 ];

@@ -128,5 +128,15 @@
     "metrica": "Horas entre el primer error de API y la primera corrida con published > 0 en la próxima caída; días sin notas por mes (base dic-2026: 5 días).",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-estafas-cripto",
+    "fecha": "2026-12-22",
+    "area": "web",
+    "hipotesis": "Una guía evergreen sobre cómo detectar estafas con criptomonedas en Argentina capta búsquedas informativas de alto volumen ('estafa cripto', 'cómo saber si una inversión cripto es estafa', 'dónde denunciar estafa cripto') y suma enlaces internos hacia las guías de CNV y billeteras.",
+    "cambio": "Nueva guía /guias/estafas-cripto-como-detectarlas en lib/guides.ts (~1.400 palabras, 5 preguntas frecuentes, fuentes CNV y UFECI del MPF), enlazada desde Qué es Bitcoin, Exchanges registrados en la CNV, Billetera bitcoin y el footer.",
+    "metrica": "Impresiones y clics en Search Console de /guias/estafas-cripto-como-detectarlas a 14 días; visitas en Analytics a la guía.",
+    "resultado": null,
+    "conclusion": null
   }
 ]
