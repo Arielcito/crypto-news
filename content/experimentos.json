@@ -54,7 +54,7 @@
     "fecha": "2026-12-09",
     "area": "x",
     "hipotesis": "Los tweets con hilo promedian 36 impresiones contra 19 sin hilo; si el hilo deja de ser solo para noticias fuertes y se usa en la mitad de los tweets, el promedio sube por encima de 27.",
-    "cambio": "En lib/services/x-copy.ts, pedir hilo de 1 tweet con un dato extra también en noticias comunes con impacto en Argentina o con números concretos (hoy hilo vacío salvo noticias fuertes). Pendiente: al 16/12 lib/services/x-copy.ts sigue pidiendo hilo vacío en noticias comunes (la semana del 9 al 15 salió con 14 de 54 tweets con hilo); se reprograma para la semana del 16 al 22/12.",
+    "cambio": "En lib/services/x-copy.ts, pedir hilo de 1 tweet con un dato extra también en noticias comunes con impacto en Argentina o con números concretos (hoy hilo vacío salvo noticias fuertes). Pendiente: al 16/12 lib/services/x-copy.ts sigue pidiendo hilo vacío en noticias comunes (la semana del 9 al 15 salió con 14 de 54 tweets con hilo); se reprograma para la semana del 16 al 22/12. Al 23/12 sigue sin implementarse (x-copy.ts sin cambios desde el PR #61) y la semana del 16 al 22/12 casi no hubo tweets nuevos porque la ingesta estuvo parada; se reprograma para la semana del 23 al 29/12 como prioridad de X.",
     "metrica": "/api/x-informe: impresiones promedio y conHilo vs sinHilo (base 8/12: 22 promedio; 11 con hilo a 36, 51 sin hilo a 19).",
     "resultado": null,
     "conclusion": null
@@ -65,9 +65,9 @@
     "area": "web",
     "hipotesis": "Con el corte de relevancia en 60 salían 2-3 notas por día y X quedaba sin qué tuitear. Publicando desde 50 (las de 50-59 con noindex) y tope 7 por día suben las notas diarias, los tweets y las visitas desde redes sin afectar Google.",
     "cambio": "MIN_RELEVANCIA 60 -> 50, DAILY_CAP 5 -> 7, mínimo para X 50 (PR #65).",
-    "metrica": "Notas publicadas por día, tweets por semana (x-informe) y visitas desde redes (Analytics). Base: 55 tweets en 30 días, 17 visitas de redes en la semana del 2 al 8/12.",
-    "resultado": "sin datos",
-    "conclusion": "No se puede medir: desde el 16/12 21:45 UTC la API de Claude rechazó todos los pedidos por saldo agotado y no salió ninguna nota (logs de Actions del 16 al 21/12: published 0 en todas las corridas). Repetir la medición cuando se recargue el crédito."
+    "metrica": "Notas publicadas por día, tweets por semana (x-informe) y visitas desde redes (Analytics). Base: 55 tweets en 30 días, 17 visitas de redes en la semana del 2 al 8/12. Medición reprogramada: el crédito de la API volvió y la ingesta publicó otra vez desde el 22/12 (4 notas a las 08:56 UTC y 3 el 23/12 a las 10:04 UTC; del 16/12 21:45 al 22/12 ninguna). Medir del 23 al 29/12.",
+    "resultado": null,
+    "conclusion": null
   },
   {
     "id": "web-ingesta-concurrencia-4",
@@ -75,16 +75,16 @@
     "area": "web",
     "hipotesis": "Las corridas evalúan ~8 candidatas, quedan 100-200 pendientes y salen 0-1 notas por corrida (logs de Actions del 9 al 16/12: 3 publicadas y ~68 descartadas en 11 corridas). Evaluando 4 en paralelo en vez de 3 entran más candidatas por corrida con los mismos filtros de calidad, y las notas por día suben hacia el tope de 7.",
     "cambio": "CONCURRENCY 3 → 4 en lib/services/news-ingest.ts, y skipReasons en el resumen de cada corrida (motivo de cada descarte) para atacar la causa real del bajo volumen.",
-    "metrica": "Notas publicadas por día y skipReasons en el log '[ingest] Fin'; base: 0-1 notas por corrida y menos de 4 por día.",
-    "resultado": "sin datos",
-    "conclusion": "No se puede medir: desde el 16/12 21:45 UTC la API de Claude rechazó todos los pedidos por saldo agotado y no salió ninguna nota (logs de Actions del 16 al 21/12: published 0 en todas las corridas). Repetir la medición cuando se recargue el crédito."
+    "metrica": "Notas publicadas por día y skipReasons en el log '[ingest] Fin'; base: 0-1 notas por corrida y menos de 4 por día. Medición reprogramada: el crédito de la API volvió y la ingesta publicó otra vez desde el 22/12 (4 notas a las 08:56 UTC y 3 el 23/12 a las 10:04 UTC; del 16/12 21:45 al 22/12 ninguna). Medir del 23 al 29/12.",
+    "resultado": null,
+    "conclusion": null
   },
   {
     "id": "x-franja-noche",
     "fecha": "2026-12-16",
     "area": "x",
     "hipotesis": "Dos semanas seguidas la franja de 20 a 24 h rinde más que el resto (30 contra 21 al 8/12; 35 contra 22 al 16/12, con pocos tweets). Si pasa a salir al menos un tweet por noche en esa franja, el promedio por tweet sube hacia 28.",
-    "cambio": "Asegurar al menos un tweet diario entre las 20 y las 24 h (slots noche y noche2 de vercel.json): si el slot no tiene nota nueva con relevancia suficiente, tuitear la mejor nota del día que todavía no salió en X.",
+    "cambio": "Asegurar al menos un tweet diario entre las 20 y las 24 h (slots noche y noche2 de vercel.json): si el slot no tiene nota nueva con relevancia suficiente, tuitear la mejor nota del día que todavía no salió en X. Al 23/12 no se implementó (vercel.json y x-copy.ts sin cambios desde el 16/12); se reprograma para la semana del 23 al 29/12.",
     "metrica": "/api/x-informe: porFranja 'noche (20-24)' tweets e impresiones, e impresiones promedio generales (base 16/12: noche 4 tweets a 35; promedio 23 con 54 tweets en 30 días).",
     "resultado": null,
     "conclusion": null
