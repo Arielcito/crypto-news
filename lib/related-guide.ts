@@ -1,0 +1,34 @@
+import { getGuide, type Guide } from "@/lib/guides";
+
+/**
+ * Elige la guía evergreen que mejor acompaña una nota, por palabras clave del
+ * título (pesan triple) y del cuerpo. Las notas son el grueso de las páginas del
+ * sitio y hasta ahora solo enlazaban a las guías desde el footer: un enlace
+ * contextual desde cada nota reparte autoridad interna hacia las guías y le da
+ * al lector el paso siguiente (experimento web-guia-relacionada-notas).
+ */
+const RULES: { slug: string; pattern: RegExp }[] = [
+  { slug: "estafas-cripto-como-detectarlas", pattern: /estafa|fraude|ponzi|piramidal|phishing|hacke[oóa]|scam|estafador/gi },
+  { slug: "como-declarar-cripto-arca", pattern: /\bARCA\b|\bAFIP\b|impuesto|ganancias|bienes personales|blanqueo|tributa/gi },
+  { slug: "exchanges-registrados-cnv", pattern: /\bCNV\b|\bPSAV\b|Comisión Nacional de Valores/gi },
+  { slug: "como-vender-bitcoin-y-pasar-a-pesos", pattern: /pasar a pesos|vender (?:bitcoin|btc|usdt|cripto)|retirar (?:a|al) (?:tu )?banco/gi },
+  { slug: "como-comprar-usdt-en-argentina", pattern: /\bUSDT\b|tether|stablecoin|dólar cripto|\bUSDC\b/gi },
+  { slug: "billetera-bitcoin-como-guardar-cripto", pattern: /billetera|wallet|autocustodia|clave privada|frase de recuperación/gi },
+  { slug: "como-comprar-bitcoin-en-argentina", pattern: /comprar bitcoin|compra de bitcoin|comprar btc/gi },
+];
+
+const DEFAULT_SLUG = "que-es-bitcoin-como-funciona";
+
+function count(text: string, pattern: RegExp): number {
+  return text.match(pattern)?.length ?? 0;
+}
+
+export function relatedGuideFor(title: string, content: string): Guide | undefined {
+  let best = { slug: DEFAULT_SLUG, score: 0 };
+  for (const rule of RULES) {
+    const score = count(title, rule.pattern) * 3 + count(content, rule.pattern);
+    if (score > best.score) best = { slug: rule.slug, score };
+  }
+  // Una sola mención suelta en el cuerpo no alcanza para desviar de la guía general.
+  return getGuide(best.score >= 2 ? best.slug : DEFAULT_SLUG);
+}
