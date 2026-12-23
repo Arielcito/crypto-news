@@ -15,6 +15,7 @@ import { TableOfContents } from "@/components/table-of-contents";
 import { JsonLd } from "@/components/json-ld";
 import { AuthorBio } from "@/components/author-bio";
 import { FollowX } from "@/components/follow-x";
+import { RelatedGuide } from "@/components/related-guide";
 import { InstagramEmbed, instagramEmbedUrl } from "@/components/instagram-embed";
 import { seoOverrideFor } from "@/lib/services/seo-agent";
 import {
@@ -320,6 +321,7 @@ export default async function PostPage({ params }: PageProps) {
                 </div>
               </div>
 
+              <RelatedGuide title={post.title} content={post.content} />
               <FollowX />
               {post.authorRef && <AuthorBio author={post.authorRef} />}
             </article>

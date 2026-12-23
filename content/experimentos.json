@@ -138,5 +138,15 @@
     "metrica": "Impresiones y clics en Search Console de /guias/estafas-cripto-como-detectarlas a 14 días; visitas en Analytics a la guía.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-relacionada-notas",
+    "fecha": "2026-12-23",
+    "area": "web",
+    "hipotesis": "Las notas (más de 260 páginas) solo enlazaban a las guías desde el footer. Un recuadro 'Guía relacionada' en cada nota, elegido por tema (estafas, impuestos/ARCA, CNV, pasar a pesos, USDT, billeteras, comprar bitcoin; si no, Qué es Bitcoin), reparte autoridad interna hacia las guías y le da al lector un paso siguiente: suben las visitas a /guias/* desde navegación interna y las impresiones de las guías en Google.",
+    "cambio": "Componente RelatedGuide (lib/related-guide.ts elige la guía por palabras clave del título x3 y del cuerpo) antes del recuadro 'Seguir en X' en cada nota.",
+    "metrica": "Vistas de /guias/* con referencia interna (Analytics) y impresiones/clics de las guías en Search Console, 14 días antes contra 14 días después; páginas por sesión en notas.",
+    "resultado": null,
+    "conclusion": null
   }
 ]
