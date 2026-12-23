@@ -7,8 +7,8 @@ import { latestXLearning, learningBlock } from '@/lib/services/x-learning';
  * Texto de los tweets de cada nota, escrito para X y no como "título + link":
  * el algoritmo de X baja el alcance de los posts con links externos, de los
  * textos promocionales repetidos y de los posts en ráfaga. Por eso: tweet
- * principal sin link con el dato y por qué importa, hilo corto solo para las
- * noticias fuertes, y el link a la nota en la última respuesta (lo arma x.ts).
+ * principal sin link con el dato y por qué importa, hilo corto en las noticias
+ * fuertes y en las que traen un dato extra, y el link a la nota en la última respuesta (lo arma x.ts).
  */
 
 const MODEL = 'claude-haiku-5-5';
@@ -35,7 +35,7 @@ Qué devolvés:
 - portada: titular de placa de 35 a 75 caracteres, el gancho interpretativo. Sin punto final. Sin comillas.
 - etiqueta: sección de la placa, 1 a 3 palabras separadas por " · " (por ejemplo "BITCOIN · MERCADO", "ARGENTINA · BCRA", "REGULACIÓN", "STABLECOINS", "WALL STREET · MERCADOS").
 - tweet: hasta 260 caracteres. Una primera línea fuerte (el hecho con el número o el nombre propio), un salto de línea, y una o dos oraciones con el contexto o el ángulo argentino si existe. Tiene que aportar algo que la placa no dice: no copies la portada. Como mucho 1 emoji, y 1 hashtag solo si es el tema del día ($BTC, #Bitcoin, #USDT). Sin links ni "link en la respuesta" ni "nota completa".
-- hilo: solo para noticias fuertes (afecta al dólar, al BCRA, la CNV o ARCA, impuestos, bitcoin cruzando un número redondo, hackeos grandes, gobiernos o grandes instituciones). Entonces 1 o 2 tweets de hasta 260 caracteres con datos nuevos que no estén en el principal; el último puede cerrar con una pregunta concreta sobre la noticia que invite a responder (por ejemplo "¿Lo usarías si lo habilitan acá?"), nunca un "¿qué opinás?" genérico. Si la noticia es común, hilo vacío [].
+- hilo: en noticias fuertes (afecta al dólar, al BCRA, la CNV o ARCA, impuestos, bitcoin cruzando un número redondo, hackeos grandes, gobiernos o grandes instituciones), 1 o 2 tweets de hasta 260 caracteres con datos nuevos que no estén en el principal; el último puede cerrar con una pregunta concreta sobre la noticia que invite a responder (por ejemplo "¿Lo usarías si lo habilitan acá?"), nunca un "¿qué opinás?" genérico. En noticias comunes que tienen impacto en Argentina o números concretos (montos, porcentajes, precios, fechas), 1 tweet con un dato extra de la nota que no esté en el principal. Hilo vacío [] solo si la nota no tiene ningún dato nuevo que agregar.
 - La prioridad es informar y generar conversación: las respuestas son lo que más alcance da en X. Cuando la noticia lo permite (afecta el bolsillo, divide opiniones, toca a Argentina), cerrá el tweet principal con una pregunta concreta y fácil de contestar. No en todos: si la noticia es puramente informativa, informá.
 - Prohibido: inventar datos (todo sale de la nota), recomendar comprar o vender, prometer ganancias, mayúsculas sostenidas, sonar a bot o a comunicado de prensa.`;
 

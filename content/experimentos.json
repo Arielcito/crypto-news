@@ -54,8 +54,8 @@
     "fecha": "2026-12-09",
     "area": "x",
     "hipotesis": "Los tweets con hilo promedian 36 impresiones contra 19 sin hilo; si el hilo deja de ser solo para noticias fuertes y se usa en la mitad de los tweets, el promedio sube por encima de 27.",
-    "cambio": "En lib/services/x-copy.ts, pedir hilo de 1 tweet con un dato extra también en noticias comunes con impacto en Argentina o con números concretos (hoy hilo vacío salvo noticias fuertes). Pendiente: al 16/12 lib/services/x-copy.ts sigue pidiendo hilo vacío en noticias comunes (la semana del 9 al 15 salió con 14 de 54 tweets con hilo); se reprograma para la semana del 16 al 22/12. Al 23/12 sigue sin implementarse (x-copy.ts sin cambios desde el PR #61) y la semana del 16 al 22/12 casi no hubo tweets nuevos porque la ingesta estuvo parada; se reprograma para la semana del 23 al 29/12 como prioridad de X.",
-    "metrica": "/api/x-informe: impresiones promedio y conHilo vs sinHilo (base 8/12: 22 promedio; 11 con hilo a 36, 51 sin hilo a 19).",
+    "cambio": "En lib/services/x-copy.ts, pedir hilo de 1 tweet con un dato extra también en noticias comunes con impacto en Argentina o con números concretos (hoy hilo vacío salvo noticias fuertes). Pendiente: al 16/12 lib/services/x-copy.ts sigue pidiendo hilo vacío en noticias comunes (la semana del 9 al 15 salió con 14 de 54 tweets con hilo); se reprograma para la semana del 16 al 22/12. Al 23/12 sigue sin implementarse (x-copy.ts sin cambios desde el PR #61) y la semana del 16 al 22/12 casi no hubo tweets nuevos porque la ingesta estuvo parada; se reprograma para la semana del 23 al 29/12 como prioridad de X. Implementado el 23/12 en la revisión semanal: el prompt pide 1 tweet de hilo con un dato extra en noticias comunes con impacto en Argentina o números concretos.",
+    "metrica": "/api/x-informe: impresiones promedio y conHilo vs sinHilo (base 8/12: 22 promedio; 11 con hilo a 36, 51 sin hilo a 19). Medición 23/12: 60 tweets en 30 días a 22 de promedio; 15 con hilo a 34, 45 sin hilo a 18.",
     "resultado": null,
     "conclusion": null
   },
