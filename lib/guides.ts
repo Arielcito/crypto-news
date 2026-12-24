@@ -575,7 +575,7 @@ La red ajusta sola la dificultad para que salga, en promedio, **un bloque cada d
 
 ## ¿Por qué hay solo 21 millones?
 
-Las reglas de Bitcoin fijan que nunca van a existir más de **21 millones de bitcoin**. Los nuevos entran a circulación solo como recompensa a los mineros, y esa recompensa se reduce a la mitad cada 210.000 bloques, más o menos cada cuatro años. Ese evento se llama **halving**. El último fue en abril de 2024 y el próximo se espera para 2028. Como la recompensa se achica cada vez, el último bitcoin se va a emitir recién alrededor del año 2140.
+Las reglas de Bitcoin fijan que nunca van a existir más de **21 millones de bitcoin**. Los nuevos entran a circulación solo como recompensa a los mineros, y esa recompensa se reduce a la mitad cada 210.000 bloques, más o menos cada cuatro años. Ese evento se llama **halving** (lo explicamos en detalle en [qué es el halving de Bitcoin y cuándo es el próximo](/guias/halving-bitcoin-que-es-proximo)). El último fue en abril de 2024 y el próximo se espera para 2028. Como la recompensa se achica cada vez, el último bitcoin se va a emitir recién alrededor del año 2140.
 
 Esa emisión fija y conocida de antemano es una de las razones por las que mucha gente en Argentina mira a Bitcoin: nadie puede decidir imprimir más. Ahora bien, que la oferta sea limitada no garantiza que el precio suba, porque el precio depende también de la demanda.
 
@@ -768,6 +768,118 @@ ${DYOR}`,
       { href: "/guias/exchanges-registrados-cnv", label: "Exchanges registrados en la CNV" },
       { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Cómo guardar tus cripto de forma segura" },
       { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
+    ],
+  },
+  {
+    slug: "halving-bitcoin-que-es-proximo",
+    title: "Halving de Bitcoin: qué es, cuándo es el próximo y qué pasó en los anteriores",
+    shortTitle: "Halving de Bitcoin",
+    description:
+      "Qué es el halving de Bitcoin, por qué existe, cuándo fueron los cuatro anteriores (2012, 2016, 2020 y 2024), cuándo se espera el próximo (2028), cómo afecta a los mineros y qué conviene saber antes de creer en promesas de precio.",
+    updated: "2026-12-24",
+    body: `El **halving** es uno de los eventos más nombrados de Bitcoin: cada cuatro años, más o menos, la cantidad de bitcoin nuevos que entran en circulación se reduce a la mitad. Pasa de forma automática, está escrito en las reglas desde 2009 y nadie lo puede adelantar, postergar ni cancelar. Esta guía explica qué es, por qué existe, cuándo fueron los anteriores, cuándo se espera el próximo y qué conviene saber antes de escuchar a quien promete que "después del halving bitcoin siempre sube".
+
+## ¿Qué es el halving?
+
+En Bitcoin no hay un banco central que emita moneda. Los bitcoin nuevos nacen de una sola forma: como **recompensa para los mineros**, las computadoras que arman cada bloque de operaciones y lo agregan a la cadena. Cada bloque nuevo, que sale en promedio cada diez minutos, le paga al minero que lo resolvió una cantidad fija de bitcoin recién creados (además de las comisiones de las operaciones que incluyó).
+
+El halving (en inglés, "reducción a la mitad") es el momento en que esa recompensa fija se corta al 50 %. Ocurre cada **210.000 bloques**. Como sale un bloque cada diez minutos en promedio, 210.000 bloques equivalen a unos cuatro años. Por eso se dice que el halving es "cada cuatro años", aunque en realidad lo marca el número de bloque y no el calendario.
+
+Si querés repasar cómo funcionan los bloques y la minería desde cero, lo explicamos en [qué es Bitcoin y cómo funciona](/guias/que-es-bitcoin-como-funciona).
+
+## ¿Por qué existe?
+
+Satoshi Nakamoto, el creador de Bitcoin, diseñó una emisión que fuera **predecible y limitada**. En el [*white paper* de Bitcoin](${BITCOIN_WHITEPAPER_URL}) ya aparece la idea de que los nuevos bitcoin funcionen como incentivo para quienes sostienen la red, y el software fijó desde el primer día cómo iba a bajar esa emisión.
+
+El resultado es que nunca van a existir más de **21 millones de bitcoin**. La recompensa empezó en 50 bitcoin por bloque y se va partiendo a la mitad: 25, 12,5, 6,25, 3,125... Sumando todos esos tramos, la emisión total se acerca a 21 millones sin pasarse nunca. El último satoshi (la parte más chica de un bitcoin, la cien millonésima) se va a emitir alrededor del año 2140.
+
+Para alguien que vive en Argentina, la comparación es inevitable: mientras un peso puede perder valor porque se emite más, la política monetaria de Bitcoin es pública, fija y conocida con décadas de anticipación. Eso no lo convierte en una inversión segura, pero explica por qué el halving genera tanta atención.
+
+## Los halvings anteriores
+
+Hasta hoy hubo cuatro halvings:
+
+| Halving | Bloque | Fecha aproximada | Recompensa por bloque |
+|---|---|---|---|
+| Primero | 210.000 | noviembre de 2012 | de 50 a 25 BTC |
+| Segundo | 420.000 | julio de 2016 | de 25 a 12,5 BTC |
+| Tercero | 630.000 | mayo de 2020 | de 12,5 a 6,25 BTC |
+| Cuarto | 840.000 | abril de 2024 | de 6,25 a 3,125 BTC |
+
+Desde el halving de abril de 2024, la red emite unos **450 bitcoin nuevos por día** (144 bloques diarios por 3,125 BTC cada uno), la mitad de los cerca de 900 diarios que salían antes. Hoy ya circulan más de 20 millones de bitcoin, es decir, más del 95 % de todos los que van a existir.
+
+## ¿Cuándo es el próximo halving?
+
+El quinto halving va a ocurrir en el **bloque 1.050.000**, y se espera para **alrededor de abril de 2028**. No hay una fecha exacta porque los bloques no salen cada diez minutos clavados: a veces salen más rápido y a veces más lento, y la red corrige la dificultad cada 2.016 bloques (unas dos semanas) para volver al promedio. A medida que se acerca, las estimaciones se afinan a días y después a horas.
+
+En ese halving la recompensa va a bajar de 3,125 a **1,5625 bitcoin por bloque**, y la emisión diaria quedará en torno a 225 bitcoin.
+
+## ¿Qué les pasa a los mineros?
+
+Para los mineros, el halving es un recorte de ingresos de un día para el otro: siguen gastando la misma electricidad y los mismos equipos, pero cobran la mitad de bitcoin nuevos por cada bloque. Lo que suele pasar después es una mezcla de tres cosas:
+
+- **Los menos eficientes apagan máquinas.** Si el costo de la energía supera lo que ganan, dejan de minar o venden sus equipos.
+- **La dificultad se ajusta.** Si se va poder de cálculo de la red, la dificultad baja en el siguiente ajuste y los que quedan encuentran bloques con menos esfuerzo.
+- **Las comisiones pesan más.** Con cada halving, las comisiones que pagan los usuarios por sus operaciones son una parte mayor del ingreso del minero. A muy largo plazo, cuando la recompensa sea mínima, la seguridad de la red va a depender sobre todo de esas comisiones.
+
+En Argentina el costo de la energía es lo que define si minar es negocio, y cambia según la tarifa, la región y los subsidios. Hay emprendimientos que aprovechan gas que de otro modo se quemaría o se desperdiciaría en yacimientos, pero para un particular que conecta un equipo en su casa los números rara vez cierran, y más todavía después de cada halving.
+
+## ¿El halving hace subir el precio?
+
+Es la pregunta del millón y la respuesta honesta es: **no se sabe**. Los argumentos que se escuchan son de oferta y demanda: si entran menos bitcoin nuevos al mercado y la demanda se mantiene o crece, la presión vendedora de los mineros baja. Y es cierto que en ciclos pasados hubo subas fuertes en los meses posteriores a un halving.
+
+Pero hay que tener en cuenta varias cosas:
+
+- **Pocos casos.** Cuatro halvings son muy pocos datos para sacar una regla. Además, en cada ciclo influyeron otros factores: tasas de interés, entrada de inversores institucionales, fondos cotizados en bolsa, crisis de exchanges.
+- **El halving se conoce de antemano.** Cualquiera puede calcular cuándo va a ser, así que el mercado lo tiene en cuenta mucho antes.
+- **Cada vez pesa menos.** El recorte de la emisión es proporcionalmente más chico a medida que crece la cantidad de bitcoin que ya circula.
+- **Hubo caídas grandes en el medio.** Después de los máximos de cada ciclo, bitcoin tuvo bajas de más del 70 %.
+
+Podés seguir cómo se mueve el precio en pesos y en dólares en nuestra página de [precio de bitcoin hoy](/precio-bitcoin).
+
+## Cuidado con las promesas por el halving
+
+Cada vez que se acerca un halving aparecen mensajes del tipo "comprá ahora que después del halving se multiplica", "grupo VIP con señales para el halving" o monedas nuevas que dicen copiar su mecánica. Nadie puede garantizar qué va a hacer el precio. Si alguien te promete ganancias seguras usando el halving como argumento, es una señal de alerta: te lo explicamos en [estafas con criptomonedas: cómo detectarlas](/guias/estafas-cripto-como-detectarlas).
+
+Si decidís comprar, hacelo en una plataforma inscripta como Proveedor de Servicios de Activos Virtuales en la [CNV](${CNV_PSAV_URL}) (lo explicamos en [exchanges registrados en la CNV](/guias/exchanges-registrados-cnv)) y con plata que no vayas a necesitar pronto. El paso a paso está en [cómo comprar bitcoin en Argentina](/guias/como-comprar-bitcoin-en-argentina), y si vas a guardarlo a largo plazo, en [cómo guardar tus cripto de forma segura](/guias/billetera-bitcoin-como-guardar-cripto). Recordá también que la tenencia y las ganancias pueden tener que declararse: lo detallamos en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca), según los criterios de la [página oficial de ARCA](${ARCA_GANANCIAS_URL}).
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Qué es el halving de Bitcoin?",
+        answer:
+          "Es la reducción a la mitad de la recompensa en bitcoin nuevos que reciben los mineros por cada bloque. Ocurre cada 210.000 bloques, más o menos cada cuatro años, y está fijado en las reglas de Bitcoin desde 2009.",
+      },
+      {
+        question: "¿Cuándo es el próximo halving de Bitcoin?",
+        answer:
+          "Va a ocurrir en el bloque 1.050.000 y se espera para alrededor de abril de 2028. La fecha exacta depende de la velocidad a la que salgan los bloques, por eso se va afinando a medida que se acerca.",
+      },
+      {
+        question: "¿Cuándo fue el último halving?",
+        answer:
+          "En abril de 2024, en el bloque 840.000. La recompensa por bloque bajó de 6,25 a 3,125 bitcoin, y la emisión diaria pasó de unos 900 a unos 450 bitcoin.",
+      },
+      {
+        question: "¿Cuántos halvings va a haber?",
+        answer:
+          "Más de 30 en total. La recompensa se divide a la mitad hasta que se vuelve menor que un satoshi, la unidad mínima de bitcoin, algo que se estima alrededor del año 2140. A partir de ahí los mineros van a cobrar solo las comisiones.",
+      },
+      {
+        question: "¿Después del halving siempre sube bitcoin?",
+        answer:
+          "No hay garantía. En ciclos anteriores hubo subas en los meses posteriores, pero con solo cuatro casos y muchos otros factores en juego no se puede sacar una regla. También hubo caídas de más del 70 % después de los máximos de cada ciclo.",
+      },
+      {
+        question: "¿El halving afecta a quien ya tiene bitcoin?",
+        answer:
+          "No de forma directa: tus bitcoin siguen siendo los mismos y no se dividen. Lo único que cambia es cuántos bitcoin nuevos se emiten por bloque.",
+      },
+    ],
+    related: [
+      { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
+      { href: "/precio-bitcoin", label: "Precio de bitcoin hoy en pesos" },
+      { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas con criptomonedas" },
     ],
   },
 ];

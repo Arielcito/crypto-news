@@ -58,6 +58,9 @@ export function Footer() {
             <Link href="/guias/que-es-bitcoin-como-funciona" className="text-muted-foreground hover:text-primary transition-colors">
               Qué es Bitcoin
             </Link>
+            <Link href="/guias/halving-bitcoin-que-es-proximo" className="text-muted-foreground hover:text-primary transition-colors">
+              Halving de Bitcoin
+            </Link>
             <Link href="/guias/como-comprar-bitcoin-en-argentina" className="text-muted-foreground hover:text-primary transition-colors">
               Cómo comprar bitcoin
             </Link>
