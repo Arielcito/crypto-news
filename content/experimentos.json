@@ -148,5 +148,15 @@
     "metrica": "Vistas de /guias/* con referencia interna (Analytics) y impresiones/clics de las guías en Search Console, 14 días antes contra 14 días después; páginas por sesión en notas.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-halving",
+    "fecha": "2026-12-24",
+    "area": "web",
+    "hipotesis": "'halving bitcoin', 'cuándo es el próximo halving' y 'qué es el halving' son búsquedas evergreen con volumen constante en español, y el sitio solo las tocaba en un párrafo de 'Qué es Bitcoin'. Una guía propia (tabla de halvings, próximo en el bloque 1.050.000 ~abril 2028, efecto en mineros, advertencia sobre promesas de precio), enlazada desde el footer, /precio-bitcoin, la guía 'Qué es Bitcoin' y el recuadro 'Guía relacionada' de las notas sobre halving o minería, suma impresiones y clics orgánicos nuevos.",
+    "cambio": "Nueva guía /guias/halving-bitcoin-que-es-proximo en lib/guides.ts con FAQ; regla 'halving|minería' en lib/related-guide.ts; enlaces desde footer, /precio-bitcoin y la guía 'Qué es Bitcoin'.",
+    "metrica": "Search Console: impresiones y clics de /guias/halving-bitcoin-que-es-proximo y de consultas con 'halving' a las 2 y 4 semanas (base 24/12: página nueva, 0).",
+    "resultado": null,
+    "conclusion": null
   }
 ]
