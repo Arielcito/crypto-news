@@ -149,7 +149,7 @@ Si después querés volver a pesos, mirá [cómo vender USDT y retirar a tu banc
 
 ## ¿Qué red elijo para enviar USDT?
 
-USDT circula en varias blockchains (Tron, Ethereum y otras). Cuando lo mandás de una billetera a otra, **las dos tienen que usar la misma red**. Si la elegís mal, podés perder los fondos.
+USDT circula en varias blockchains (Tron, [Ethereum](/guias/que-es-ethereum-como-funciona) y otras). Cuando lo mandás de una billetera a otra, **las dos tienen que usar la misma red**. Si la elegís mal, podés perder los fondos.
 
 Antes de enviar un monto grande, mandá primero uno chico de prueba. Y revisá la comisión de la red: según cuál uses, puede costar desde centavos hasta varios dólares.
 
@@ -647,6 +647,7 @@ ${DYOR}`,
     related: [
       { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
       { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Cómo guardar tus cripto de forma segura" },
+      { href: "/guias/que-es-ethereum-como-funciona", label: "Qué es Ethereum y en qué se diferencia de Bitcoin" },
       { href: "/precio-bitcoin", label: "Precio de bitcoin hoy en pesos" },
     ],
   },
@@ -880,6 +881,128 @@ ${DYOR}`,
       { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
       { href: "/precio-bitcoin", label: "Precio de bitcoin hoy en pesos" },
       { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas con criptomonedas" },
+    ],
+  },
+  {
+    slug: "que-es-ethereum-como-funciona",
+    title: "Qué es Ethereum y cómo funciona: guía para entenderlo desde Argentina",
+    shortTitle: "Qué es Ethereum",
+    description:
+      "Qué es Ethereum, en qué se diferencia de Bitcoin, qué son el ether (ETH), los contratos inteligentes, el gas y el staking, qué cambió con The Merge y qué conviene saber en Argentina antes de comprar ETH.",
+    updated: "2026-12-25",
+    body: `**Ethereum** es la segunda red cripto más grande del mundo después de Bitcoin, y probablemente la que más se nombra cuando se habla de stablecoins, NFT, finanzas descentralizadas (DeFi) o tokenización. Muchas veces se la confunde con su moneda, el **ether (ETH)**, pero son dos cosas distintas: Ethereum es la red; el ether es lo que se usa para pagar dentro de ella. Esta guía explica qué es, cómo funciona, en qué se diferencia de Bitcoin y qué conviene tener en cuenta si estás en Argentina.
+
+## ¿Qué es Ethereum?
+
+Ethereum es una cadena de bloques pública, como Bitcoin, pero pensada para algo más que mandar y recibir dinero. Además de registrar quién tiene cuánto, puede ejecutar **programas** que viven en la propia cadena. A esos programas se los llama **contratos inteligentes** (*smart contracts*).
+
+La idea la presentó Vitalik Buterin, un programador ruso-canadiense, en un documento de 2013, y la red empezó a funcionar en **julio de 2015**. Desde entonces la desarrollan muchos equipos independientes y la sostiene una fundación sin fines de lucro, la Ethereum Foundation, que no controla la red: los cambios salen de propuestas públicas que tienen que adoptar quienes la operan.
+
+Si todavía no tenés claro qué es una cadena de bloques, conviene empezar por [qué es Bitcoin y cómo funciona](/guias/que-es-bitcoin-como-funciona): los conceptos de bloque, billetera y clave privada son los mismos.
+
+## Ethereum y ether: la red y la moneda
+
+- **Ethereum** es la red: miles de computadoras en todo el mundo que guardan una copia de la cadena y ejecutan los contratos.
+- **Ether (ETH)** es la moneda nativa. Sirve para pagar las comisiones de cada operación, se usa como garantía en muchas aplicaciones y es lo que se compra y se vende en los exchanges cuando alguien dice "compré Ethereum".
+
+La unidad más chica del ether se llama *wei*, y para las comisiones se usa mucho el *gwei* (mil millones de wei). No hace falta comprar un ether entero: igual que con bitcoin, se pueden comprar fracciones.
+
+## ¿Qué son los contratos inteligentes?
+
+Un contrato inteligente es un programa que se publica en la cadena y que se ejecuta siempre igual, sin que nadie lo pueda frenar ni modificar a mitad de camino (salvo que el propio código lo prevea). Funciona con reglas del tipo "si pasa A, entonces hacé B".
+
+Algunos ejemplos de lo que se construye con ellos:
+
+- **Stablecoins.** Buena parte de los dólares digitales que circulan, como USDT y USDC, existen como tokens dentro de Ethereum y de otras redes. Si te interesa el dólar cripto, lo explicamos en [cómo comprar USDT en Argentina](/guias/como-comprar-usdt-en-argentina).
+- **Finanzas descentralizadas (DeFi).** Aplicaciones para prestar, pedir prestado o intercambiar cripto sin un intermediario tradicional; las reglas están en el código.
+- **Tokens y tokenización.** Cualquiera puede crear un token nuevo en pocos minutos. Por eso también es donde aparecen muchos proyectos dudosos.
+- **NFT.** Certificados digitales únicos, usados para arte, entradas o coleccionables.
+
+Que un contrato sea automático no significa que sea seguro: si el código tiene un error, puede haber pérdidas, y una vez enviada una operación no se puede revertir.
+
+## ¿Qué es el gas?
+
+Cada operación en Ethereum, desde mandar ETH hasta usar un contrato, consume recursos de la red. Ese consumo se mide en **gas**, y se paga en ether. Cuanto más compleja es la operación, más gas consume; cuanta más gente quiere usar la red al mismo tiempo, más cara se pone cada unidad de gas.
+
+Desde una actualización de agosto de 2021, una parte de cada comisión se **quema**, es decir, se destruye y sale de circulación. Por eso la cantidad total de ether puede crecer o achicarse según cuánto se use la red.
+
+En la práctica, mandar ETH o tokens por la red principal de Ethereum puede costar desde centavos hasta varios dólares según el momento. Para abaratar, existen las **redes de capa 2** (*layer 2*), como Arbitrum, Optimism o Base, que agrupan muchas operaciones y las anotan después en Ethereum. Son más baratas, pero son redes distintas: si mandás fondos, la billetera de destino tiene que estar en la misma red, igual que pasa con USDT.
+
+## The Merge: de la minería al staking
+
+Hasta septiembre de 2022, Ethereum funcionaba como Bitcoin: los bloques los armaban **mineros** que competían con computadoras y gastaban mucha electricidad (prueba de trabajo). El **15 de septiembre de 2022** la red hizo un cambio conocido como **The Merge** y pasó a **prueba de participación** (*proof of stake*).
+
+Ahora los bloques los proponen y validan **validadores**: participantes que dejan inmovilizados 32 ETH como garantía. Si hacen bien su trabajo, cobran una recompensa; si intentan hacer trampa o se desconectan mucho tiempo, pueden perder parte de su garantía. Según la Ethereum Foundation, el cambio redujo el consumo de energía de la red en más de un 99 %.
+
+**Staking** es justamente eso: inmovilizar ether para ayudar a validar la red a cambio de una recompensa. La mayoría de las personas no corre su propio validador, sino que hace staking a través de un exchange o de un servicio especializado. Antes de hacerlo conviene entender tres cosas: la recompensa no es fija ni está garantizada, puede haber plazos para retirar, y si el servicio quiebra o lo hackean, podés perder lo depositado.
+
+## Diferencias con Bitcoin
+
+| | Bitcoin | Ethereum |
+|---|---|---|
+| Para qué se pensó | Dinero digital entre personas | Plataforma para programas y aplicaciones |
+| Moneda | bitcoin (BTC) | ether (ETH) |
+| Emisión máxima | 21 millones, fija | Sin tope fijo; parte de las comisiones se quema |
+| Cómo se validan los bloques | Minería (prueba de trabajo) | Validadores (prueba de participación) |
+| Tiempo por bloque | unos 10 minutos | unos 12 segundos |
+| Cambios en las reglas | Muy conservadores | Actualizaciones más frecuentes |
+
+Ninguna es "mejor" en todo: son diseños distintos con objetivos distintos. Bitcoin prioriza ser simple y difícil de cambiar; Ethereum prioriza ser flexible. Si te interesa la política monetaria de Bitcoin, lo contamos en [halving de Bitcoin](/guias/halving-bitcoin-que-es-proximo).
+
+## Ethereum en Argentina
+
+En Argentina, Ethereum se usa sobre todo de tres formas: para **ahorrar o invertir en ETH**, como **red para mover stablecoins** y, en menor medida, para usar aplicaciones DeFi.
+
+Si querés comprar ether, el camino es el mismo que para bitcoin: una plataforma inscripta como Proveedor de Servicios de Activos Virtuales (PSAV) ante la [CNV](${CNV_PSAV_URL}), con tu identidad verificada. Lo explicamos en [exchanges registrados en la CNV](/guias/exchanges-registrados-cnv) y el paso a paso de compra está en [cómo comprar bitcoin en Argentina](/guias/como-comprar-bitcoin-en-argentina), que aplica igual para ETH. Podés consultar el [registro oficial de PSAV](${CNV_REGISTRO_URL}) antes de abrir una cuenta.
+
+Para guardarlo, cualquier billetera compatible con Ethereum sirve, y las mismas reglas de seguridad que para bitcoin aplican acá: [cómo guardar tus cripto de forma segura](/guias/billetera-bitcoin-como-guardar-cripto). Una advertencia extra: en Ethereum es común que una aplicación te pida **permiso para mover tus tokens**. Firmar un permiso en un sitio falso es una de las formas más comunes de perder fondos; si dudás, no firmes.
+
+En lo impositivo, el ether recibe el mismo tratamiento que otras criptomonedas: la tenencia y las ganancias por venta pueden tener que declararse. Lo detallamos en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca), según los criterios de la [página oficial de ARCA](${ARCA_GANANCIAS_URL}). Y las recompensas de staking pueden considerarse ingresos: consultá con un contador si las recibís.
+
+## Riesgos a tener en cuenta
+
+- **Volatilidad.** El precio del ether sube y baja con fuerza, en general más que el de bitcoin. Hubo caídas de más del 70 % desde sus máximos.
+- **Tokens y proyectos dudosos.** Que algo "esté en Ethereum" no dice nada sobre su calidad. Cualquiera puede lanzar un token. Las promesas de rendimientos fijos altos son la señal de alerta más clara: te lo contamos en [estafas con criptomonedas: cómo detectarlas](/guias/estafas-cripto-como-detectarlas).
+- **Errores sin vuelta atrás.** Una operación enviada a la dirección o red equivocada no se puede revertir.
+- **Riesgo de las plataformas.** Si dejás tu ETH en un exchange o en un servicio de staking, dependés de que esa empresa funcione bien.
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Qué es Ethereum en pocas palabras?",
+        answer:
+          "Es una red de cadena de bloques pública que, además de registrar transferencias, ejecuta programas llamados contratos inteligentes. Su moneda nativa es el ether (ETH), que se usa para pagar las comisiones de la red.",
+      },
+      {
+        question: "¿Ethereum y ether son lo mismo?",
+        answer:
+          "No. Ethereum es la red y el ether (ETH) es su moneda. En el uso diario se dice \"comprar Ethereum\", pero lo que se compra es ether.",
+      },
+      {
+        question: "¿Cuál es la diferencia entre Bitcoin y Ethereum?",
+        answer:
+          "Bitcoin se pensó como dinero digital y tiene una emisión máxima fija de 21 millones. Ethereum se pensó como plataforma para aplicaciones, no tiene tope fijo de emisión y desde 2022 valida bloques con prueba de participación en lugar de minería.",
+      },
+      {
+        question: "¿Se puede minar Ethereum?",
+        answer:
+          "No. Desde The Merge, en septiembre de 2022, Ethereum dejó la minería y pasó a prueba de participación: los bloques los validan participantes que dejan ether en garantía (staking).",
+      },
+      {
+        question: "¿Qué es el gas en Ethereum?",
+        answer:
+          "Es la unidad que mide cuántos recursos consume una operación en la red. Se paga en ether y su precio sube cuando hay mucha demanda. Las redes de capa 2 permiten operar con comisiones más bajas.",
+      },
+      {
+        question: "¿Es legal comprar Ethereum en Argentina?",
+        answer:
+          "Sí. Se puede comprar en plataformas inscriptas como PSAV ante la CNV. La tenencia y las ganancias pueden tener que declararse ante ARCA.",
+      },
+    ],
+    related: [
+      { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
+      { href: "/guias/como-comprar-usdt-en-argentina", label: "Cómo comprar USDT en Argentina" },
+      { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Cómo guardar tus cripto de forma segura" },
     ],
   },
 ];
