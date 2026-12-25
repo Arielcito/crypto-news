@@ -158,5 +158,15 @@
     "metrica": "Search Console: impresiones y clics de /guias/halving-bitcoin-que-es-proximo y de consultas con 'halving' a las 2 y 4 semanas (base 24/12: página nueva, 0).",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-ethereum",
+    "fecha": "2026-12-25",
+    "area": "web",
+    "hipotesis": "'qué es ethereum', 'diferencia entre bitcoin y ethereum' y 'cómo funciona ethereum' son búsquedas evergreen de alto volumen en español y el sitio no tenía ninguna página que las respondiera (Ethereum solo aparecía de pasada en la guía de USDT). Una guía con ángulo argentino (PSAV/CNV, ARCA, riesgos de permisos y tokens), FAQ y enlaces desde footer, /precio-bitcoin, 'Qué es Bitcoin', la guía de USDT y el recuadro 'Guía relacionada' de las notas sobre Ethereum/ETH/staking suma impresiones y clics orgánicos nuevos y reparte tráfico de las notas de ETH hacia las guías.",
+    "cambio": "Nueva guía /guias/que-es-ethereum-como-funciona en lib/guides.ts (~1.400 palabras, tabla Bitcoin vs Ethereum, 6 preguntas frecuentes, fuentes CNV y ARCA); regla 'ethereum|ETH|ether|staking|contratos inteligentes' en lib/related-guide.ts; enlaces desde footer, /precio-bitcoin, la guía 'Qué es Bitcoin' y la de USDT.",
+    "metrica": "Search Console: impresiones y clics de /guias/que-es-ethereum-como-funciona y de consultas con 'ethereum' a 14 y 28 días (base 25/12: página nueva, 0). Gana si a 28 días suma más de 100 impresiones y al menos 3 clics. Analytics: vistas de la guía desde el recuadro de notas.",
+    "resultado": null,
+    "conclusion": null
   }
 ]

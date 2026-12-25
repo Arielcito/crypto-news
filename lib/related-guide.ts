@@ -13,6 +13,7 @@ const RULES: { slug: string; pattern: RegExp }[] = [
   { slug: "exchanges-registrados-cnv", pattern: /\bCNV\b|\bPSAV\b|Comisión Nacional de Valores/gi },
   { slug: "como-vender-bitcoin-y-pasar-a-pesos", pattern: /pasar a pesos|vender (?:bitcoin|btc|usdt|cripto)|retirar (?:a|al) (?:tu )?banco/gi },
   { slug: "como-comprar-usdt-en-argentina", pattern: /\bUSDT\b|tether|stablecoin|dólar cripto|\bUSDC\b/gi },
+  { slug: "que-es-ethereum-como-funciona", pattern: /ethereum|\bETH\b|\bether\b|staking|contratos? inteligentes?|smart contracts?|vitalik/gi },
   { slug: "billetera-bitcoin-como-guardar-cripto", pattern: /billetera|wallet|autocustodia|clave privada|frase de recuperación/gi },
   { slug: "halving-bitcoin-que-es-proximo", pattern: /halving|minería de bitcoin|mineros? de bitcoin|recompensa por bloque|hashrate/gi },
   { slug: "como-comprar-bitcoin-en-argentina", pattern: /comprar bitcoin|compra de bitcoin|comprar btc/gi },
