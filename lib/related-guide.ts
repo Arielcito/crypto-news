@@ -15,7 +15,8 @@ const RULES: { slug: string; pattern: RegExp }[] = [
   { slug: "como-comprar-usdt-en-argentina", pattern: /\bUSDT\b|tether|stablecoin|dólar cripto|\bUSDC\b/gi },
   { slug: "que-es-ethereum-como-funciona", pattern: /ethereum|\bETH\b|\bether\b|staking|contratos? inteligentes?|smart contracts?|vitalik/gi },
   { slug: "billetera-bitcoin-como-guardar-cripto", pattern: /billetera|wallet|autocustodia|clave privada|frase de recuperación/gi },
-  { slug: "halving-bitcoin-que-es-proximo", pattern: /halving|minería de bitcoin|mineros? de bitcoin|recompensa por bloque|hashrate/gi },
+  { slug: "halving-bitcoin-que-es-proximo", pattern: /halving|recompensa por bloque/gi },
+  { slug: "mineria-de-bitcoin-como-funciona", pattern: /miner[íi]a (?:de )?(?:bitcoin|btc|cripto)|mineros? (?:de )?(?:bitcoin|btc|cripto)|minar (?:bitcoin|btc|cripto)|hashrate|\bASICs?\b|prueba de trabajo|proof of work/gi },
   { slug: "como-comprar-bitcoin-en-argentina", pattern: /comprar bitcoin|compra de bitcoin|comprar btc/gi },
 ];
 

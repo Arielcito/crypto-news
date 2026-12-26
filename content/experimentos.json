@@ -168,5 +168,15 @@
     "metrica": "Search Console: impresiones y clics de /guias/que-es-ethereum-como-funciona y de consultas con 'ethereum' a 14 y 28 días (base 25/12: página nueva, 0). Gana si a 28 días suma más de 100 impresiones y al menos 3 clics. Analytics: vistas de la guía desde el recuadro de notas.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-mineria",
+    "fecha": "2026-12-26",
+    "area": "web",
+    "hipotesis": "'minería de bitcoin', 'cómo minar bitcoin', 'es rentable minar bitcoin en Argentina' y 'minería en la nube' son búsquedas evergreen con volumen constante, y el sitio solo las tocaba de pasada en 'Qué es Bitcoin' y 'Halving'. Una guía propia (prueba de trabajo, dificultad, ASIC, pools, rentabilidad, energía, ángulo argentino con luz/ARCA/CNV y alerta de estafas de minería en la nube) capta esas búsquedas y suma clics internos hacia las guías de compra y estafas.",
+    "cambio": "Nueva guía /guias/mineria-de-bitcoin-como-funciona (~1.700 palabras, 6 preguntas frecuentes) con enlaces desde el footer, /precio-bitcoin, 'Qué es Bitcoin', 'Halving' y el recuadro 'Guía relacionada' de notas sobre minería/hashrate (antes iban a Halving).",
+    "metrica": "Search Console: impresiones y clics de la URL nueva y de consultas con 'minería'/'minar' a 4 semanas (base: 0, la página no existía). Analytics: vistas de la guía y clics salientes hacia otras guías.",
+    "resultado": null,
+    "conclusion": null
   }
 ]
