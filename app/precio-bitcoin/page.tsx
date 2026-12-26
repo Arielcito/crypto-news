@@ -210,6 +210,7 @@ export default async function PrecioBitcoinPage() {
             links={[
               { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
               { href: "/guias/halving-bitcoin-que-es-proximo", label: "Halving de Bitcoin: cuándo es el próximo" },
+              { href: "/guias/mineria-de-bitcoin-como-funciona", label: "Minería de Bitcoin: cómo funciona y si conviene en Argentina" },
               { href: "/guias/que-es-ethereum-como-funciona", label: "Qué es Ethereum y en qué se diferencia de Bitcoin" },
               { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina paso a paso" },
               { href: "/guias/como-vender-bitcoin-y-pasar-a-pesos", label: "Cómo vender bitcoin y pasar a pesos" },

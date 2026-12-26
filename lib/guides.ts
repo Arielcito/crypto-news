@@ -571,7 +571,7 @@ Lo que impide que alguien gaste dos veces el mismo bitcoin o falsifique saldos e
 
 Los **mineros** son quienes arman los bloques nuevos. Para agregar un bloque tienen que resolver un problema matemático que exige muchísimo cálculo, y gastar electricidad y equipos. A eso se le llama **prueba de trabajo** (*proof of work*). El minero que lo resuelve primero agrega el bloque y cobra una recompensa en bitcoin recién creados, más las comisiones de las operaciones que incluyó.
 
-La red ajusta sola la dificultad para que salga, en promedio, **un bloque cada diez minutos**, haya pocos o muchos mineros. Ese gasto de energía es lo que hace carísimo reescribir el historial: para modificar operaciones pasadas habría que superar el poder de cálculo del resto de la red.
+La red ajusta sola la dificultad para que salga, en promedio, **un bloque cada diez minutos**, haya pocos o muchos mineros. Ese gasto de energía es lo que hace carísimo reescribir el historial: para modificar operaciones pasadas habría que superar el poder de cálculo del resto de la red. Cómo se hace hoy, con qué equipos y si conviene en Argentina lo contamos en [minería de Bitcoin: cómo funciona](/guias/mineria-de-bitcoin-como-funciona).
 
 ## ¿Por qué hay solo 21 millones?
 
@@ -823,7 +823,7 @@ Para los mineros, el halving es un recorte de ingresos de un día para el otro: 
 - **La dificultad se ajusta.** Si se va poder de cálculo de la red, la dificultad baja en el siguiente ajuste y los que quedan encuentran bloques con menos esfuerzo.
 - **Las comisiones pesan más.** Con cada halving, las comisiones que pagan los usuarios por sus operaciones son una parte mayor del ingreso del minero. A muy largo plazo, cuando la recompensa sea mínima, la seguridad de la red va a depender sobre todo de esas comisiones.
 
-En Argentina el costo de la energía es lo que define si minar es negocio, y cambia según la tarifa, la región y los subsidios. Hay emprendimientos que aprovechan gas que de otro modo se quemaría o se desperdiciaría en yacimientos, pero para un particular que conecta un equipo en su casa los números rara vez cierran, y más todavía después de cada halving.
+En Argentina el costo de la energía es lo que define si minar es negocio, y cambia según la tarifa, la región y los subsidios. Hay emprendimientos que aprovechan gas que de otro modo se quemaría o se desperdiciaría en yacimientos, pero para un particular que conecta un equipo en su casa los números rara vez cierran, y más todavía después de cada halving. Lo detallamos en [minería de Bitcoin: qué es y si conviene minar en Argentina](/guias/mineria-de-bitcoin-como-funciona).
 
 ## ¿El halving hace subir el precio?
 
@@ -1003,6 +1003,135 @@ ${DYOR}`,
       { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
       { href: "/guias/como-comprar-usdt-en-argentina", label: "Cómo comprar USDT en Argentina" },
       { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Cómo guardar tus cripto de forma segura" },
+    ],
+  },
+  {
+    slug: "mineria-de-bitcoin-como-funciona",
+    title: "Minería de Bitcoin: qué es, cómo funciona y si conviene minar en Argentina",
+    shortTitle: "Minería de Bitcoin",
+    description:
+      "Qué es la minería de Bitcoin, cómo funcionan la prueba de trabajo, la dificultad y los pools, qué equipos se usan, de qué depende la rentabilidad, qué hay que saber en Argentina (energía, legalidad, ARCA) y cómo detectar las estafas de minería en la nube.",
+    updated: "2026-12-26",
+    body: `La **minería de Bitcoin** es el proceso que mantiene funcionando la red: es la forma en que se arman los bloques de operaciones, se protege el historial contra fraudes y se emiten los bitcoin nuevos. El nombre viene de una analogía con el oro, pero no hay nada que excavar: son computadoras especializadas que hacen cálculos sin parar y gastan electricidad. Esta guía explica cómo funciona, qué hace falta para minar, de qué depende que sea negocio y qué conviene saber si estás en Argentina, incluidas las estafas más comunes que usan la palabra "minería" como gancho.
+
+## ¿Qué es la minería de Bitcoin?
+
+Bitcoin no tiene un banco ni una empresa que confirme las operaciones. En su lugar, miles de participantes compiten para agregar el siguiente bloque a la cadena. Esos participantes son los **mineros**.
+
+Cada minero junta operaciones pendientes en un bloque candidato y trata de "sellarlo". El que lo logra primero lo difunde a la red, los demás nodos verifican que todo esté en regla y, si lo está, lo suman a su copia de la cadena. Como premio, ese minero cobra dos cosas:
+
+- **La recompensa por bloque** (*subsidio*): bitcoin recién creados. Es la única vía por la que entran bitcoin nuevos a circulación. Desde el halving de abril de 2024 son **3,125 BTC por bloque**.
+- **Las comisiones** que pagaron los usuarios por las operaciones que incluyó en el bloque.
+
+Si todavía no tenés claro qué es un bloque o una cadena de bloques, conviene arrancar por [qué es Bitcoin y cómo funciona](/guias/que-es-bitcoin-como-funciona).
+
+## Cómo funciona: la prueba de trabajo
+
+"Sellar" un bloque significa encontrar un número que, combinado con los datos del bloque y pasado por una función matemática llamada **SHA-256**, dé un resultado (un *hash*) menor que un objetivo que fija la red. No hay atajo: la única forma de encontrarlo es probar números, uno tras otro, billones de veces por segundo. Encontrar la respuesta cuesta muchísimo; verificarla, en cambio, le lleva a cualquier computadora una fracción de segundo.
+
+A ese sistema se lo llama **prueba de trabajo** (*proof of work*) y está descripto en la sección 4 del [*white paper* de Bitcoin](${BITCOIN_WHITEPAPER_URL}), que Satoshi Nakamoto publicó en 2008. La idea es que reescribir el historial sea carísimo: para modificar una operación vieja habría que rehacer el trabajo de ese bloque y de todos los que vinieron después, más rápido que el resto de la red junta.
+
+### La dificultad
+
+Si hay más mineros, se encuentran bloques más rápido; si se van, más lento. Para que eso no altere la emisión, la red **ajusta la dificultad cada 2016 bloques** (unas dos semanas): la sube si los bloques salieron más rápido de lo previsto y la baja si salieron más lento. El objetivo es que salga **un bloque cada diez minutos en promedio**, unos 144 por día.
+
+A la potencia total de cálculo de la red se la llama **hashrate** y se mide en *hashes* por segundo (hoy, en exahashes: trillones de millones). Cuando sube el hashrate, la red es más difícil de atacar, pero a cada minero le toca una porción más chica de las recompensas.
+
+## ¿Qué equipos se usan?
+
+En los primeros años de Bitcoin se podía minar con la computadora de casa. Hoy no: la minería de Bitcoin se hace con **ASIC**, equipos diseñados para hacer una sola cosa, calcular SHA-256, y nada más. Con una computadora común, una placa de video o un celular, la probabilidad de encontrar un bloque es prácticamente nula y el gasto de luz supera largamente cualquier ingreso.
+
+Lo que distingue a un ASIC de otro es:
+
+- **Potencia** (*hashrate* del equipo), medida en terahashes por segundo (TH/s).
+- **Eficiencia**, medida en joules por terahash (J/TH): cuánta energía gasta por cada unidad de cálculo. Cuanto más bajo, mejor.
+- **Precio y vida útil.** Los modelos nuevos dejan obsoletos a los viejos en pocos años, y cada halving acelera ese recambio.
+
+Además, los equipos hacen mucho ruido, generan calor y necesitan una instalación eléctrica preparada para funcionar las 24 horas.
+
+## Los pools de minería
+
+Un minero chico podría pasar años sin encontrar un solo bloque. Para tener ingresos más parejos, casi todos se suman a un **pool**: un grupo que junta la potencia de muchos equipos y reparte las recompensas en proporción al trabajo que aportó cada uno, menos una comisión para el operador del pool.
+
+Los pools concentran mucho poder de cálculo en pocos operadores, algo que se discute seguido en la comunidad. Igual, el operador de un pool no puede cambiar las reglas de Bitcoin: los nodos rechazan cualquier bloque que no las cumpla, y los mineros pueden cambiarse de pool en minutos si uno se porta mal.
+
+## ¿Es rentable minar? De qué depende
+
+No hay una respuesta única, porque la cuenta cambia todo el tiempo. Los factores que la definen son:
+
+1. **Costo de la electricidad.** Es el gasto principal y el que más pesa. Por eso la minería se muda a donde la energía es barata o sobra.
+2. **Eficiencia del equipo.** Un ASIC viejo puede dar pérdida con la misma tarifa con la que uno nuevo da ganancia.
+3. **Precio de bitcoin.** Los ingresos se cobran en bitcoin y los costos se pagan en pesos o dólares: si el precio baja, el margen se achica o desaparece.
+4. **Dificultad de la red.** Si entran más mineros, a cada uno le toca menos.
+5. **Halving.** Cada cuatro años, más o menos, la recompensa se corta a la mitad de un día para el otro. Lo contamos en [halving de Bitcoin](/guias/halving-bitcoin-que-es-proximo).
+6. **Costos fijos**: el equipo, la importación, la instalación, la refrigeración, el mantenimiento y la comisión del pool.
+
+Existen calculadoras online que estiman el ingreso diario de un equipo con estos datos, pero son una foto del momento: no anticipan cambios de precio, de dificultad ni de tarifa. Si alguien te muestra una ganancia mensual "fija" con un equipo de minería, desconfiá.
+
+## La energía: el gran debate
+
+La prueba de trabajo consume mucha electricidad, y es intencional: ese gasto es lo que vuelve caro atacar la red. La crítica más común es el impacto ambiental. La respuesta habitual de la industria es que buena parte de la minería usa energía barata o que se desperdiciaría: excedentes de represas, parques eólicos o solares en horas de baja demanda, o gas que en los yacimientos se quema en antorchas porque no hay cómo transportarlo.
+
+El Centro de Finanzas Alternativas de la Universidad de Cambridge publica una [estimación del consumo eléctrico de Bitcoin](https://ccaf.io/cbnsi/cbeci) que se actualiza en forma continua y es la referencia más citada en este debate. Otras redes, como Ethereum, dejaron la minería justamente por este tema: lo explicamos en [qué es Ethereum y cómo funciona](/guias/que-es-ethereum-como-funciona).
+
+## Minar bitcoin en Argentina
+
+**¿Es legal?** En Argentina no hay una ley que prohíba minar bitcoin. Es una actividad económica como otras: tiene que cumplir las normas generales (habilitaciones, instalación eléctrica, impuestos) y, si alguien la hace como negocio, conviene encuadrarla bien desde el principio.
+
+**La luz es la clave.** En Argentina el costo de la energía depende del tipo de usuario, de la distribuidora y de la provincia, y los subsidios a la tarifa residencial se fueron recortando en los últimos años. Para un particular que conecta un equipo en su casa, los números rara vez cierran y además hay riesgos concretos: el consumo de un ASIC encendido todo el día puede superar el de toda la vivienda, sobrecargar la instalación y disparar la factura. Usar una conexión residencial para una actividad comercial, o conectarse en forma irregular, puede tener consecuencias con la distribuidora. Los emprendimientos que minan en serio suelen negociar contratos de energía industriales o instalarse junto a fuentes de energía propias.
+
+**Impuestos.** Lo que se obtiene minando puede considerarse un ingreso gravado y, como cualquier otro bitcoin, la tenencia también puede tener que declararse. Los criterios generales están en la [página de ARCA sobre criptoactivos y Ganancias](${ARCA_GANANCIAS_URL}) y los explicamos en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca). Si vas a minar como actividad, consultá con un contador antes de arrancar.
+
+**Comprar o minar.** Para la mayoría de las personas que quieren tener bitcoin, comprarlo sale más simple y más barato que minarlo: se compran fracciones con pesos en una plataforma inscripta como Proveedor de Servicios de Activos Virtuales (PSAV) ante la [CNV](${CNV_PSAV_URL}). El paso a paso está en [cómo comprar bitcoin en Argentina](/guias/como-comprar-bitcoin-en-argentina), y la lista de plataformas en [exchanges registrados en la CNV](/guias/exchanges-registrados-cnv). Para guardarlo, mirá [cómo guardar tus cripto de forma segura](/guias/billetera-bitcoin-como-guardar-cripto).
+
+## Cuidado: "minería en la nube" y apps para minar
+
+La palabra minería es uno de los ganchos favoritos de las estafas cripto. Las señales de alerta más comunes:
+
+- **"Minería en la nube" con rendimiento fijo.** Te ofrecen alquilar potencia de cálculo y cobrar un porcentaje diario o mensual garantizado. La minería real no da ingresos fijos: dependen del precio, la dificultad y la energía. Muchas de estas plataformas pagan las primeras semanas con la plata de los nuevos inversores y después desaparecen.
+- **Apps para "minar bitcoin con el celular".** Un teléfono no puede minar bitcoin de forma útil. Esas apps suelen vivir de publicidad, pedir depósitos para "acelerar" la minería o no dejarte retirar nunca.
+- **Referidos y niveles.** Si la ganancia depende de sumar gente, es una estructura piramidal.
+- **Equipos usados a precio de ganga.** Fotos de máquinas que nunca llegan, o equipos obsoletos que no cubren ni la luz.
+
+Si te ofrecen algo así, no deposites. Lo explicamos en detalle en [estafas con criptomonedas: cómo detectarlas](/guias/estafas-cripto-como-detectarlas), y podés consultar o denunciar ante la [CNV](${CNV_URL}) o la [Unidad Fiscal Especializada en Ciberdelincuencia (UFECI)](${UFECI_URL}).
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Qué es la minería de Bitcoin en pocas palabras?",
+        answer:
+          "Es el proceso por el que computadoras especializadas compiten para agregar el siguiente bloque de operaciones a la cadena de Bitcoin. El que lo logra cobra bitcoin recién creados más las comisiones de las operaciones, y ese trabajo es lo que protege el historial de la red.",
+      },
+      {
+        question: "¿Cuánto gana un minero por bloque?",
+        answer:
+          "Desde el halving de abril de 2024, la recompensa es de 3,125 BTC por bloque más las comisiones de las operaciones incluidas. En el próximo halving, que se espera para 2028, la recompensa bajará a 1,5625 BTC.",
+      },
+      {
+        question: "¿Se puede minar bitcoin con una computadora o un celular?",
+        answer:
+          "En la práctica, no. Hoy se mina con equipos ASIC diseñados solo para eso. Con una computadora común, una placa de video o un celular la probabilidad de encontrar un bloque es prácticamente nula y la luz cuesta más de lo que se podría ganar.",
+      },
+      {
+        question: "¿Es legal minar bitcoin en Argentina?",
+        answer:
+          "Sí, no hay una ley que lo prohíba. Es una actividad económica que tiene que cumplir las normas generales: instalación eléctrica adecuada, condiciones del contrato con la distribuidora e impuestos ante ARCA.",
+      },
+      {
+        question: "¿Conviene minar bitcoin en casa en Argentina?",
+        answer:
+          "Para la mayoría, no. El costo de la luz, el precio de los equipos, el ruido y el calor suelen hacer que no cierren los números, y un equipo encendido todo el día puede sobrecargar la instalación. Para tener bitcoin, comprarlo en una plataforma inscripta ante la CNV suele ser más simple.",
+      },
+      {
+        question: "¿La minería en la nube es una estafa?",
+        answer:
+          "No toda, pero es uno de los ganchos más usados por las estafas. Si te prometen un rendimiento fijo diario o mensual, o te piden sumar referidos, es una señal de alerta: la minería real no da ingresos garantizados.",
+      },
+    ],
+    related: [
+      { href: "/guias/halving-bitcoin-que-es-proximo", label: "Halving de Bitcoin: qué es y cuándo es el próximo" },
+      { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
+      { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas con criptomonedas: cómo detectarlas" },
     ],
   },
 ];

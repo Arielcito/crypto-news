@@ -61,6 +61,9 @@ export function Footer() {
             <Link href="/guias/halving-bitcoin-que-es-proximo" className="text-muted-foreground hover:text-primary transition-colors">
               Halving de Bitcoin
             </Link>
+            <Link href="/guias/mineria-de-bitcoin-como-funciona" className="text-muted-foreground hover:text-primary transition-colors">
+              Minería de Bitcoin
+            </Link>
             <Link href="/guias/que-es-ethereum-como-funciona" className="text-muted-foreground hover:text-primary transition-colors">
               Qué es Ethereum
             </Link>
