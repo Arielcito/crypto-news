@@ -178,5 +178,15 @@
     "metrica": "Search Console: impresiones y clics de la URL nueva y de consultas con 'minería'/'minar' a 4 semanas (base: 0, la página no existía). Analytics: vistas de la guía y clics salientes hacia otras guías.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-ingesta-403-desde-resumen",
+    "fecha": "2026-12-27",
+    "area": "web",
+    "hipotesis": "Del 25 al 27/12 salieron unas 3 notas por día y en cada corrida se descartaban 1 a 3 noticias porque el medio respondía 403 a la nota. Si esas se escriben desde el resumen del feed más la búsqueda web (como ya se hace con CoinDesk, The Block y Decrypt), deberían salir 1 a 2 notas más por día sin bajar la calidad: siguen el filtro de relevancia y el control de aporte propio con fuentes extra.",
+    "cambio": "lib/services/news-ingest.ts: ante 401/403 de la nota con resumen de 80+ caracteres en el feed, se marca blockedRead y se escribe desde el resumen + búsqueda web en vez de saltearla. El 404 y el 403 sin resumen se siguen salteando.",
+    "metrica": "Notas publicadas por día (meta: 4 o más) y skipReasons 'nota HTTP 403' cerca de 0 en los logs de la ingesta; que 'sin aporte propio' no suba más que lo que bajan los 403.",
+    "resultado": null,
+    "conclusion": null
   }
 ]

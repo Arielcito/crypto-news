@@ -215,7 +215,14 @@ const RewriteSchema = z.object({
 });
 
 /** `primary`: viene de una fuente oficial argentina (CNV, BCRA, Boletín Oficial). */
-type SourcedItem = FeedItem & { source: string; pubDate: Date; primary?: boolean; summaryOnly?: boolean };
+type SourcedItem = FeedItem & {
+  source: string;
+  pubDate: Date;
+  primary?: boolean;
+  summaryOnly?: boolean;
+  /** El medio respondió 401/403 a la nota: se escribe desde el resumen del feed y la búsqueda web. */
+  blockedRead?: boolean;
+};
 type Outcome = 'published' | 'skipped' | 'errors' | 'retried';
 
 /**
@@ -401,9 +408,12 @@ function userMessage(item: SourcedItem, text: string, published: string[]): stri
     ...(item.summaryOnly
       ? [
           'La fuente está en inglés: escribí en español rioplatense y traducí las citas textuales, aclarando que la traducción es propia.',
-          ...(text.length < MIN_TEXT_CHARS
-            ? ['Solo tenés el resumen del medio: antes de escribir, buscá con la búsqueda web la nota original, la fuente primaria y otras coberturas, y escribí solo con lo que encuentres ahí.']
-            : []),
+          '',
+        ]
+      : []),
+    ...((item.summaryOnly || item.blockedRead) && text.length < MIN_TEXT_CHARS
+      ? [
+          'Solo tenés el resumen del medio: antes de escribir, buscá con la búsqueda web la nota original, la fuente primaria y otras coberturas, y escribí solo con lo que encuentres ahí.',
           '',
         ]
       : []),
@@ -489,8 +499,15 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
         await release();
         return 'retried';
       }
-      if (!item.summaryOnly) {
-        // 403/404: el medio no deja leer la nota. Se anota y no se insiste cada hora.
+      // 401/403 con un resumen usable en el feed: se escribe desde el resumen y la búsqueda
+      // web, como con los medios en inglés (no se insiste con la página). Del 25 al 27/12
+      // se perdían así unas 3 notas por corrida.
+      const blocked = (response.status === 401 || response.status === 403) && (item.description ?? '').length >= 80;
+      if (blocked) {
+        console.warn(`[ingest] La nota respondió HTTP ${response.status}, se escribe desde el resumen del feed`);
+        item = { ...item, blockedRead: true };
+      } else if (!item.summaryOnly) {
+        // 404 o 403 sin resumen: el medio no deja leer la nota. Se anota y no se insiste cada hora.
         console.warn(`[ingest] La nota respondió HTTP ${response.status}, se saltea`);
         await finish('skipped', { detail: `nota HTTP ${response.status}` });
         return 'skipped';
@@ -501,7 +518,7 @@ async function ingestItem(client: Anthropic, item: SourcedItem): Promise<Outcome
   }
   // Medio en inglés que no deja leer la nota: se trabaja desde el resumen y la búsqueda web.
   let fromSummary = false;
-  if (text.length < MIN_TEXT_CHARS && item.summaryOnly && (item.description ?? '').length >= 80) {
+  if (text.length < MIN_TEXT_CHARS && (item.summaryOnly || item.blockedRead) && (item.description ?? '').length >= 80) {
     text = `${item.title}\n\n${item.description}`;
     fromSummary = true;
   }
