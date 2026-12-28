@@ -194,6 +194,7 @@ export default async function DolarCriptoPage() {
           <RelatedLinks
             links={[
               { href: "/guias/como-comprar-usdt-en-argentina", label: "Cómo comprar USDT en Argentina" },
+              { href: "/guias/que-son-las-stablecoins-usdt-usdc", label: "Qué son las stablecoins: USDT, USDC y DAI" },
               { href: "/guias/como-vender-bitcoin-y-pasar-a-pesos", label: "Cómo vender USDT o bitcoin y pasar a pesos" },
               { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
               { href: "/precio-bitcoin", label: "Precio de bitcoin hoy en pesos" },

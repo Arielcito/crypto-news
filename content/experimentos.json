@@ -188,5 +188,15 @@
     "metrica": "Notas publicadas por día (meta: 4 o más) y skipReasons 'nota HTTP 403' cerca de 0 en los logs de la ingesta; que 'sin aporte propio' no suba más que lo que bajan los 403.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-stablecoins",
+    "fecha": "2026-12-28",
+    "area": "web",
+    "hipotesis": "Búsquedas informativas como 'qué es una stablecoin', 'USDT vs USDC' o 'qué es DAI' no tenían una página propia (solo la guía de compra de USDT). Una guía evergreen original, enlazada desde /dolar-cripto, la guía de USDT, el footer y las notas sobre stablecoins, debería sumar impresiones y clics orgánicos sin canibalizar la guía de compra.",
+    "cambio": "Nueva guía /guias/que-son-las-stablecoins-usdt-usdc en lib/guides.ts (~1.340 palabras, tabla USDT/USDC/DAI, riesgos, uso en Argentina, 6 preguntas frecuentes, fuentes CNV/ARCA y transparencia de Tether y Circle); enlaces desde /dolar-cripto, la guía de comprar USDT y el footer; regla nueva en lib/related-guide.ts (stablecoin, USDC, DAI, MiCA, GENIUS, desanclaje) para que las notas del tema la recomienden.",
+    "metrica": "Search Console: impresiones y clics de /guias/que-son-las-stablecoins-usdt-usdc a 14 y 28 días (consultas stablecoin/usdc/dai); Analytics: visitas a la guía desde notas y desde /dolar-cripto.",
+    "resultado": null,
+    "conclusion": null
   }
 ]

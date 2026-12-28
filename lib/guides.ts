@@ -124,7 +124,7 @@ ${DYOR}`,
 
 ## ¿Qué es USDT?
 
-USDT (Tether) es una **stablecoin**: una criptomoneda diseñada para valer siempre un dólar estadounidense. La emite la empresa Tether, que dice respaldar cada USDT con reservas en dólares y otros activos. No sube ni baja como bitcoin: su precio en dólares se mantiene estable.
+USDT (Tether) es una **stablecoin** ([qué son las stablecoins](/guias/que-son-las-stablecoins-usdt-usdc)): una criptomoneda diseñada para valer siempre un dólar estadounidense. La emite la empresa Tether, que dice respaldar cada USDT con reservas en dólares y otros activos. No sube ni baja como bitcoin: su precio en dólares se mantiene estable.
 
 ## ¿Por qué se le dice "dólar cripto"?
 
@@ -185,6 +185,7 @@ ${DYOR}`,
       { href: "/dolar-cripto", label: "Dólar cripto hoy" },
       { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
       { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
+      { href: "/guias/que-son-las-stablecoins-usdt-usdc", label: "Qué son las stablecoins: USDT, USDC y DAI" },
     ],
   },
   {
@@ -1131,6 +1132,121 @@ ${DYOR}`,
     related: [
       { href: "/guias/halving-bitcoin-que-es-proximo", label: "Halving de Bitcoin: qué es y cuándo es el próximo" },
       { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
+      { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas con criptomonedas: cómo detectarlas" },
+    ],
+  },
+  {
+    slug: "que-son-las-stablecoins-usdt-usdc",
+    title: "Qué son las stablecoins: USDT, USDC y DAI explicados para Argentina",
+    shortTitle: "Qué son las stablecoins",
+    description:
+      "Qué es una stablecoin, cómo mantiene el valor de un dólar, en qué se diferencian USDT, USDC y DAI, qué riesgos tienen (reservas, desanclaje, congelamientos, redes) y cómo se usan en Argentina para ahorrar, cobrar o mandar plata.",
+    updated: "2026-12-28",
+    body: `Las **stablecoins** (monedas estables) son criptomonedas diseñadas para valer siempre lo mismo que otra moneda, casi siempre **un dólar estadounidense**. En Argentina son, por lejos, la cripto más usada: es lo que la gente compra cuando quiere dolarizarse desde el celular, cobrar un trabajo del exterior o mandar plata a otro país sin pasar por un banco. Esta guía explica qué son, cómo hacen para no moverse de precio, en qué se diferencian las más conocidas (USDT, USDC y DAI) y qué riesgos conviene entender antes de guardar ahorros en una de ellas.
+
+## ¿Qué es una stablecoin?
+
+Una stablecoin es un token que circula en una red blockchain, igual que bitcoin o ether, pero con una diferencia clave: **no busca subir ni bajar**. Su objetivo es copiar el valor de un activo de referencia. Si es una stablecoin en dólares, la idea es que 1 token valga 1 dólar hoy, mañana y dentro de un año.
+
+Eso las vuelve útiles para cosas que con bitcoin son incómodas: pagar, ahorrar en dólares, mover plata entre plataformas o tener un "refugio" dentro del mundo cripto sin salir a pesos. Si querés entender primero cómo funciona una red como la de Bitcoin, arrancá por [qué es Bitcoin y cómo funciona](/guias/que-es-bitcoin-como-funciona).
+
+## ¿Cómo mantienen el valor de un dólar?
+
+No todas las stablecoins usan el mismo mecanismo. Hay tres grandes familias:
+
+### 1. Respaldadas por reservas (las más usadas)
+
+Una empresa emite un token por cada dólar que recibe y guarda reservas equivalentes: efectivo, depósitos y, sobre todo, letras del Tesoro de Estados Unidos de corto plazo. Cuando alguien devuelve tokens, la empresa los "quema" y entrega los dólares. Ese ida y vuelta (*emisión y rescate*) es lo que mantiene el precio cerca de 1: si en el mercado cotiza por debajo, a los grandes operadores les conviene comprarlo barato y rescatarlo a 1 dólar, y viceversa.
+
+**USDT** (de la empresa Tether) y **USDC** (de Circle) funcionan así. La clave de este modelo es la confianza en el emisor: que las reservas existan, que sean de calidad y que se pueda rescatar cuando haga falta.
+
+### 2. Respaldadas por otras criptomonedas
+
+En lugar de dólares en un banco, el respaldo son otras criptos depositadas en contratos inteligentes, y en general **por más valor** que lo emitido (sobrecolateralización), para aguantar las bajas de precio. Si el respaldo cae demasiado, el sistema liquida posiciones en forma automática. El ejemplo clásico es **DAI**, creada por el proyecto MakerDAO sobre Ethereum (el proyecto pasó a llamarse Sky y lanzó una versión nueva llamada USDS, aunque DAI sigue circulando). Para entender los contratos inteligentes, mirá [qué es Ethereum y cómo funciona](/guias/que-es-ethereum-como-funciona).
+
+### 3. Algorítmicas
+
+Intentan sostener el precio solo con reglas de oferta y demanda, sin un respaldo equivalente. Son las más frágiles. El caso más recordado es **UST**, la stablecoin de Terra, que en mayo de 2022 perdió el anclaje y en pocos días pasó a valer centavos, arrastrando a miles de ahorristas en todo el mundo, también en Argentina. Desde entonces, la mayoría de las regulaciones no reconocen a este tipo como stablecoin "de pago".
+
+## USDT, USDC y DAI: diferencias
+
+| | USDT | USDC | DAI |
+|---|---|---|---|
+| Emisor | Tether (empresa privada) | Circle (empresa estadounidense) | Protocolo descentralizado (Maker / Sky) |
+| Respaldo | Reservas: Tesoro de EE.UU., efectivo, otros activos | Reservas: efectivo y Tesoro de EE.UU. | Otras criptos depositadas en contratos |
+| Transparencia | Informes periódicos de reservas | Informes mensuales de reservas | Datos públicos en la blockchain |
+| Uso en Argentina | El más usado: lo que se llama "dólar cripto" | Muy usado, menos que USDT | Uso más chico, sobre todo en finanzas descentralizadas |
+
+Tether publica sus informes de reservas en su [página de transparencia](https://tether.to/en/transparency/) y Circle hace lo mismo en la suya ([circle.com/transparency](https://www.circle.com/transparency)). Son informes de auditores contratados por las propias empresas: dan información útil, pero no equivalen a la garantía de un depósito bancario.
+
+## ¿Qué riesgos tienen?
+
+"Estable" no quiere decir "sin riesgo". Los principales:
+
+- **Riesgo del emisor.** En las respaldadas por reservas dependés de que la empresa tenga lo que dice tener y de que pueda devolverlo. No hay un seguro de depósitos como en un banco.
+- **Desanclaje.** Por momentos una stablecoin puede cotizar por debajo de 1 dólar. En marzo de 2023, cuando quebró el Silicon Valley Bank, USDC llegó a cotizar alrededor de 0,88 dólares durante un fin de semana porque parte de sus reservas estaba depositada ahí; volvió a 1 cuando se aclaró que esos fondos estaban a salvo.
+- **Congelamientos.** Tether y Circle pueden **congelar** tokens en direcciones vinculadas a delitos o a pedido de autoridades. Es una herramienta contra el lavado y las estafas, pero también muestra que no son dinero "imparable" como bitcoin.
+- **Red equivocada.** USDT y USDC existen en varias blockchains (Ethereum, Tron, Solana, BNB Chain, Polygon y otras). Si mandás por una red que la billetera o el exchange de destino no acepta, la plata se puede perder. Siempre confirmá la red antes de enviar.
+- **Riesgo de la plataforma.** Si tus stablecoins están en un exchange, dependés también de ese exchange. Por eso conviene usar uno inscripto ante la CNV y saber [cómo guardar tus cripto de forma segura](/guias/billetera-bitcoin-como-guardar-cripto).
+- **Inflación del dólar.** Una stablecoin en dólares conserva el valor en dólares, no el poder de compra: si el dólar pierde valor, la stablecoin también.
+
+## Promesas de rendimiento: cuidado
+
+Muchas plataformas ofrecen "intereses" por dejar stablecoins depositadas. Ese rendimiento sale de prestar tus fondos a otros o de invertirlos, y eso tiene riesgo: en 2022 varias plataformas internacionales que pagaban intereses en stablecoins quebraron y congelaron los retiros de sus clientes. Si alguien te promete una tasa fija alta en dólares "sin riesgo", desconfiá. Las señales de alerta están en [estafas con criptomonedas: cómo detectarlas](/guias/estafas-cripto-como-detectarlas).
+
+## Cómo se usan las stablecoins en Argentina
+
+En Argentina las stablecoins cumplen varios papeles a la vez:
+
+- **Ahorro en dólares.** Se compran con pesos, a cualquier hora y en montos chicos. El precio en pesos de USDT funciona como un tipo de cambio más; lo seguís en vivo en [dólar cripto hoy](/dolar-cripto).
+- **Cobros del exterior.** Freelancers y trabajadores remotos cobran en USDT o USDC y después deciden cuándo y cuánto pasar a pesos.
+- **Envíos de plata.** Mandar stablecoins a otro país cuesta, según la red, centavos o pocos dólares, y llega en minutos.
+- **Puerta de entrada a otras cripto.** Muchos compran USDT primero y desde ahí pasan a bitcoin u otras monedas.
+
+Para comprar con pesos, lo más seguro es hacerlo en una plataforma inscripta como Proveedor de Servicios de Activos Virtuales (PSAV) ante la [CNV](${CNV_PSAV_URL}). El paso a paso está en [cómo comprar USDT en Argentina](/guias/como-comprar-usdt-en-argentina), la lista de plataformas en [exchanges registrados en la CNV](/guias/exchanges-registrados-cnv), y para volver a pesos tenés [cómo vender cripto y pasar a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
+
+**Impuestos.** Las stablecoins son criptoactivos y siguen las mismas reglas generales que el resto: la tenencia puede tener que declararse y las ganancias por compraventa pueden estar gravadas. Los criterios están en la [página de ARCA sobre criptoactivos y Ganancias](${ARCA_GANANCIAS_URL}) y en la de [Bienes Personales](${ARCA_BIENES_URL}); los explicamos en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca).
+
+## Cómo se regulan en el mundo
+
+Las stablecoins pasaron de ser un nicho a un tema de política monetaria. En la Unión Europea, el reglamento **MiCA** fija desde 2024 reglas para los emisores de stablecoins (reservas, autorización, derecho de rescate). En Estados Unidos, la ley **GENIUS**, firmada en julio de 2025, creó un marco federal para las stablecoins de pago: exige reservas líquidas uno a uno y controles sobre los emisores. Esas reglas importan también en Argentina, porque USDT y USDC son productos globales: cambios en sus emisores o en dónde pueden operar llegan rápido a las plataformas locales. Las novedades las cubrimos en la sección de [noticias sobre stablecoins](/categories/stablecoins).
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Qué es una stablecoin en pocas palabras?",
+        answer:
+          "Es una criptomoneda diseñada para valer siempre lo mismo que otra moneda, casi siempre un dólar estadounidense. A diferencia de bitcoin, no busca subir de precio: sirve para ahorrar en dólares, pagar o mover plata dentro del mundo cripto.",
+      },
+      {
+        question: "¿Cuál es la diferencia entre USDT y USDC?",
+        answer:
+          "Las dos valen un dólar y están respaldadas por reservas, pero las emiten empresas distintas: USDT lo emite Tether y USDC lo emite Circle, una empresa estadounidense que publica informes mensuales de sus reservas. En Argentina USDT es el más usado y el que se toma como referencia del dólar cripto.",
+      },
+      {
+        question: "¿Una stablecoin puede perder su valor?",
+        answer:
+          "Sí. Puede desanclarse por un tiempo, como USDC en marzo de 2023, o colapsar si su mecanismo falla, como UST de Terra en 2022. Las respaldadas por reservas de calidad son más estables, pero dependen de que el emisor tenga los fondos y pueda devolverlos.",
+      },
+      {
+        question: "¿Es seguro ahorrar en USDT en Argentina?",
+        answer:
+          "Tiene riesgos distintos a los de un plazo fijo o dólares en el banco: depende del emisor, de la plataforma donde lo guardes y de no equivocarte de red al enviarlo. No tiene seguro de depósitos. Conviene usar plataformas inscriptas ante la CNV y no dejar todo en un solo lugar.",
+      },
+      {
+        question: "¿Hay que declarar las stablecoins ante ARCA?",
+        answer:
+          "Son criptoactivos y siguen las reglas generales: la tenencia puede tener que declararse y las ganancias por compraventa pueden estar gravadas. Los criterios están en las páginas de ARCA sobre criptoactivos; si tenés dudas sobre tu caso, consultá con un contador.",
+      },
+      {
+        question: "¿Qué red conviene usar para mandar USDT?",
+        answer:
+          "La que acepten tanto la plataforma de origen como la de destino. Las más usadas en Argentina son Tron y BNB Chain por sus comisiones bajas, y Ethereum, que es más cara. Si mandás por una red que el destino no acepta, la plata se puede perder.",
+      },
+    ],
+    related: [
+      { href: "/guias/como-comprar-usdt-en-argentina", label: "Cómo comprar USDT en Argentina" },
+      { href: "/dolar-cripto", label: "Dólar cripto hoy" },
       { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas con criptomonedas: cómo detectarlas" },
     ],
   },
