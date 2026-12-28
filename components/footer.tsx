@@ -73,6 +73,9 @@ export function Footer() {
             <Link href="/guias/como-comprar-usdt-en-argentina" className="text-muted-foreground hover:text-primary transition-colors">
               Cómo comprar USDT
             </Link>
+            <Link href="/guias/que-son-las-stablecoins-usdt-usdc" className="text-muted-foreground hover:text-primary transition-colors">
+              Qué son las stablecoins
+            </Link>
             <Link href="/guias/estafas-cripto-como-detectarlas" className="text-muted-foreground hover:text-primary transition-colors">
               Estafas cripto
             </Link>

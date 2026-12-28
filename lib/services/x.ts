@@ -86,6 +86,12 @@ async function alertProxyFailure(status: number, detail: string): Promise<void> 
   }
 }
 
+/**
+ * Último motivo por el que un tweet no salió, para el resumen de la ingesta: los logs [x]
+ * solo se ven en Vercel, y desde el 25/12 el resumen decía "no salió" sin saber por qué.
+ */
+let lastXError = '';
+
 // ponytail: una página de 100 posts de la cuenta (todas las redes) alcanza para
 // cubrir 24 h; si algún día se publican más de 100 por día hay que paginar.
 async function tweetsUsed(): Promise<number | null> {
@@ -100,6 +106,7 @@ async function tweetsUsed(): Promise<number | null> {
       console.error(
         `[x] PostProxy respondió ${response.status} al leer la cuota (server=${response.headers.get('server')}): ${detail}`,
       );
+      lastXError = `cuota: PostProxy ${response.status}`;
       await alertProxyFailure(response.status, detail);
       return null;
     }
@@ -108,6 +115,7 @@ async function tweetsUsed(): Promise<number | null> {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error('[x] no se pudo leer la cuota:', message);
+    lastXError = `cuota: ${message.slice(0, 80)}`;
     return null;
   }
 }
@@ -223,6 +231,7 @@ async function notifyXNow(post: NotifiablePost): Promise<boolean> {
   const used = await tweetsUsed();
   if (used === null) return false;
   if (used + 1 + tweet.thread.length > X_DAILY_QUOTA) {
+    lastXError = `cuota llena ${used}/${X_DAILY_QUOTA}`;
     console.warn(`[x] cuota de X llena (${used}/${X_DAILY_QUOTA} tweets en 24 h) — se omite el post ${post.id}`);
     return false;
   }
@@ -240,6 +249,7 @@ async function notifyXNow(post: NotifiablePost): Promise<boolean> {
     if (!response.ok) {
       const detail = await response.text().catch(() => '');
       console.error(`[x] PostProxy respondió ${response.status}: ${detail.slice(0, 200)}`);
+      lastXError = `envío: PostProxy ${response.status}`;
       await alertProxyFailure(response.status, detail);
       return false;
     }
@@ -250,6 +260,7 @@ async function notifyXNow(post: NotifiablePost): Promise<boolean> {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error('[x] fallo al enviar:', message);
+    lastXError = `envío: ${message.slice(0, 80)}`;
     return false;
   }
 
@@ -302,6 +313,7 @@ async function postPendingToXNow(): Promise<{ postId: number | null; result: str
   const pending = [...candidates].sort((a, b) => (score.get(b.id) ?? 80) - (score.get(a.id) ?? 80))[0];
   // Altcoins de nicho y datos sin movimiento rinden poco y diluyen la cuenta: no salen.
   if ((score.get(pending.id) ?? 80) < 50) return { postId: null, result: 'nada fuerte pendiente' };
+  lastXError = '';
   const ok = await notifyXNow(pending);
-  return { postId: pending.id, result: ok ? 'publicada' : 'no salió (ver logs [x])' };
+  return { postId: pending.id, result: ok ? 'publicada' : `no salió (${lastXError || 'ver logs [x]'})` };
 }
