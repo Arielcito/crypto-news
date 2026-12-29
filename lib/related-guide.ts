@@ -12,6 +12,7 @@ const RULES: { slug: string; pattern: RegExp }[] = [
   { slug: "como-declarar-cripto-arca", pattern: /\bARCA\b|\bAFIP\b|impuesto|ganancias|bienes personales|blanqueo|tributa/gi },
   { slug: "exchanges-registrados-cnv", pattern: /\bCNV\b|\bPSAV\b|Comisión Nacional de Valores/gi },
   { slug: "como-vender-bitcoin-y-pasar-a-pesos", pattern: /pasar a pesos|vender (?:bitcoin|btc|usdt|cripto)|retirar (?:a|al) (?:tu )?banco/gi },
+  { slug: "como-enviar-usdt-redes-trc20-bep20-erc20", pattern: /\bTRC-?20\b|\bBEP-?20\b|\bERC-?20\b|red equivocada|envenenamiento de direcciones|address poisoning|enviar (?:usdt|cripto|bitcoin)/gi },
   { slug: "que-son-las-stablecoins-usdt-usdc", pattern: /stablecoins?|monedas? estables?|\bUSDC\b|\bDAI\b|\bGENIUS\b|\bMiCA\b|desanclaje|depeg/gi },
   { slug: "como-comprar-usdt-en-argentina", pattern: /\bUSDT\b|tether|dólar cripto|comprar usdt/gi },
   { slug: "que-es-ethereum-como-funciona", pattern: /ethereum|\bETH\b|\bether\b|staking|contratos? inteligentes?|smart contracts?|vitalik/gi },

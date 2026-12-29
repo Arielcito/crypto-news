@@ -151,7 +151,7 @@ Si después querés volver a pesos, mirá [cómo vender USDT y retirar a tu banc
 
 USDT circula en varias blockchains (Tron, [Ethereum](/guias/que-es-ethereum-como-funciona) y otras). Cuando lo mandás de una billetera a otra, **las dos tienen que usar la misma red**. Si la elegís mal, podés perder los fondos.
 
-Antes de enviar un monto grande, mandá primero uno chico de prueba. Y revisá la comisión de la red: según cuál uses, puede costar desde centavos hasta varios dólares.
+Antes de enviar un monto grande, mandá primero uno chico de prueba. Y revisá la comisión de la red: según cuál uses, puede costar desde centavos hasta varios dólares. Las diferencias entre TRC20, BEP20 y ERC20, el memo y qué hacer si te equivocaste están en [cómo enviar USDT sin perderlo](/guias/como-enviar-usdt-redes-trc20-bep20-erc20).
 
 ## ¿Qué riesgos tiene USDT?
 
@@ -186,6 +186,7 @@ ${DYOR}`,
       { href: "/guias/exchanges-registrados-cnv", label: "Exchanges y billeteras registrados en la CNV" },
       { href: "/guias/como-comprar-bitcoin-en-argentina", label: "Cómo comprar bitcoin en Argentina" },
       { href: "/guias/que-son-las-stablecoins-usdt-usdc", label: "Qué son las stablecoins: USDT, USDC y DAI" },
+      { href: "/guias/como-enviar-usdt-redes-trc20-bep20-erc20", label: "Cómo enviar USDT: redes TRC20, BEP20 y ERC20" },
     ],
   },
   {
@@ -1186,7 +1187,7 @@ Tether publica sus informes de reservas en su [página de transparencia](https:/
 - **Riesgo del emisor.** En las respaldadas por reservas dependés de que la empresa tenga lo que dice tener y de que pueda devolverlo. No hay un seguro de depósitos como en un banco.
 - **Desanclaje.** Por momentos una stablecoin puede cotizar por debajo de 1 dólar. En marzo de 2023, cuando quebró el Silicon Valley Bank, USDC llegó a cotizar alrededor de 0,88 dólares durante un fin de semana porque parte de sus reservas estaba depositada ahí; volvió a 1 cuando se aclaró que esos fondos estaban a salvo.
 - **Congelamientos.** Tether y Circle pueden **congelar** tokens en direcciones vinculadas a delitos o a pedido de autoridades. Es una herramienta contra el lavado y las estafas, pero también muestra que no son dinero "imparable" como bitcoin.
-- **Red equivocada.** USDT y USDC existen en varias blockchains (Ethereum, Tron, Solana, BNB Chain, Polygon y otras). Si mandás por una red que la billetera o el exchange de destino no acepta, la plata se puede perder. Siempre confirmá la red antes de enviar.
+- **Red equivocada.** USDT y USDC existen en varias blockchains (Ethereum, Tron, Solana, BNB Chain, Polygon y otras). Si mandás por una red que la billetera o el exchange de destino no acepta, la plata se puede perder. Siempre confirmá la red antes de enviar: te lo explicamos paso a paso en [cómo enviar USDT sin perderlo](/guias/como-enviar-usdt-redes-trc20-bep20-erc20).
 - **Riesgo de la plataforma.** Si tus stablecoins están en un exchange, dependés también de ese exchange. Por eso conviene usar uno inscripto ante la CNV y saber [cómo guardar tus cripto de forma segura](/guias/billetera-bitcoin-como-guardar-cripto).
 - **Inflación del dólar.** Una stablecoin en dólares conserva el valor en dólares, no el poder de compra: si el dólar pierde valor, la stablecoin también.
 
@@ -1247,6 +1248,135 @@ ${DYOR}`,
     related: [
       { href: "/guias/como-comprar-usdt-en-argentina", label: "Cómo comprar USDT en Argentina" },
       { href: "/dolar-cripto", label: "Dólar cripto hoy" },
+      { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas con criptomonedas: cómo detectarlas" },
+    ],
+  },
+  {
+    slug: "como-enviar-usdt-redes-trc20-bep20-erc20",
+    title: "Cómo enviar USDT y cripto sin perderlos: redes TRC20, BEP20 y ERC20 explicadas",
+    shortTitle: "Cómo enviar USDT: redes",
+    description:
+      "Qué red elegir para enviar USDT o bitcoin (TRC20, BEP20, ERC20, Lightning), cómo revisar la dirección, el memo y la comisión, cómo hacer un envío de prueba y qué hacer si te equivocaste de red.",
+    updated: "2026-12-29",
+    body: `Mandar USDT o bitcoin de una plataforma a otra es una de las operaciones más comunes en Argentina: de un exchange a una billetera propia, de una app a otra para conseguir mejor precio, o a alguien que te paga o te cobra. También es donde más plata se pierde por errores que no tienen vuelta atrás. La mayoría no son estafas: son envíos por la **red equivocada**, a una dirección mal copiada o sin el **memo** que pedía el destino. Esta guía explica qué es una red, en qué se diferencian TRC20, BEP20 y ERC20, y una rutina simple para que cada envío llegue.
+
+## ¿Qué es la "red" cuando mandás cripto?
+
+Una criptomoneda vive en una **blockchain** (cadena de bloques), un registro público donde quedan anotadas todas las transferencias. Bitcoin tiene la suya. Con las stablecoins es distinto: **USDT y USDC existen en varias blockchains a la vez**. El USDT de Tron, el de BNB Chain y el de Ethereum valen lo mismo (un dólar), pero son registros separados que no se hablan entre sí.
+
+Por eso, cuando una plataforma te pregunta "¿por qué red querés enviar?", te está preguntando en qué registro se va a anotar la transferencia. La regla de oro es una sola: **la red de envío tiene que ser una que el destino acepte para esa moneda**. Si el destino solo recibe USDT por Tron y vos lo mandás por Ethereum, la plata sale de tu cuenta pero no aparece del otro lado.
+
+Si querés entender cómo funciona una blockchain desde cero, arrancá por [qué es Bitcoin y cómo funciona](/guias/que-es-bitcoin-como-funciona); para las redes con contratos inteligentes, como Ethereum o BNB Chain, mirá [qué es Ethereum](/guias/que-es-ethereum-como-funciona).
+
+## Los nombres que vas a ver: TRC20, BEP20, ERC20 y otros
+
+Las plataformas suelen nombrar la red por el **estándar del token**, que es el formato técnico que usa cada blockchain:
+
+| Nombre que ves | Blockchain | Cómo empieza la dirección | Comisión para pagar el envío |
+|---|---|---|---|
+| **TRC20** | Tron | Con la letra **T** | Se paga en TRX (o con "energía" de Tron) |
+| **BEP20** (o BSC) | BNB Smart Chain | Con **0x** | Se paga en BNB |
+| **ERC20** | Ethereum | Con **0x** | Se paga en ETH; suele ser la más cara |
+| **Polygon**, **Arbitrum**, **Base** y otras | Redes compatibles con Ethereum | Con **0x** | Se paga en la moneda propia de cada red |
+| **SOL / SPL** | Solana | Letras y números, sin 0x | Se paga en SOL |
+
+Fijate en un detalle de la tabla que causa muchos errores: **BEP20, ERC20, Polygon, Arbitrum y Base usan direcciones con el mismo formato (0x…)**. Que la plataforma acepte la dirección no significa que la red sea la correcta. Una dirección de Tron, en cambio, empieza con T, así que si te pasan una dirección que empieza con T y vos elegiste ERC20, la mayoría de las apps te frenan antes.
+
+Las comisiones cambian todo el tiempo según lo congestionada que esté cada red y lo que cobre cada plataforma por el retiro. Antes de confirmar, mirá **la comisión total y el monto que llega** en la pantalla de envío, no un número que leíste en otro lado.
+
+## ¿Qué red conviene usar?
+
+No hay una red "mejor" para todo. El orden para decidir es este:
+
+1. **La que acepta el destino.** Es lo único innegociable. Mirá la pantalla de "depositar" o "recibir" de la plataforma o billetera de destino: ahí dice qué redes acepta para esa moneda.
+2. **Entre las que coinciden, la más barata.** En Argentina, para USDT se usan mucho Tron (TRC20) y BNB Chain (BEP20) porque suelen tener comisiones bajas. Ethereum (ERC20) es la más establecida pero la más cara para montos chicos.
+3. **La que vas a poder volver a mover.** Si mandás a una billetera propia (autocustodia), vas a necesitar un poco de la moneda de esa red para pagar el próximo envío: TRX en Tron, BNB en BNB Chain, ETH en Ethereum. Mucha gente recibe USDT en su billetera y después descubre que no lo puede mover porque no tiene con qué pagar la comisión.
+
+Para guardar tus cripto fuera de un exchange, la guía de [billeteras y autocustodia](/guias/billetera-bitcoin-como-guardar-cripto) explica cómo elegir una y cuidar la frase de recuperación.
+
+## Rutina de 6 pasos para que el envío llegue
+
+1. **Copiá la dirección desde el destino, nunca de memoria ni de un chat viejo.** Abrí la pantalla de "recibir" o "depositar" de la plataforma de destino, elegí la moneda y la red, y copiá la dirección que te da para **esa red**.
+2. **Elegí en el origen la misma red.** En la pantalla de retiro, la red tiene que coincidir exactamente con la que elegiste en el destino.
+3. **Revisá el memo, tag o etiqueta.** Algunas monedas y algunas plataformas piden un dato extra además de la dirección (en XRP, XLM, TON o ciertas cuentas de exchanges se llama memo, tag o comentario). Si el destino lo pide y no lo ponés, el dinero llega a la cuenta general de la plataforma y recuperarlo depende de su soporte.
+4. **Compará la dirección pegada con la original.** Mirá al menos los primeros y los últimos 4 a 6 caracteres. Hay programas maliciosos que cambian la dirección del portapapeles por la de un estafador.
+5. **Mandá primero un monto chico de prueba.** Cuesta una comisión extra, pero si algo está mal perdés poco. Cuando la prueba aparece acreditada en el destino, mandá el resto.
+6. **Guardá el identificador de la transacción (TxID o hash).** Con ese código podés seguir el envío en un explorador público de la red y es lo primero que te va a pedir el soporte si hay un problema.
+
+## ¿Cuánto tarda en llegar?
+
+Depende de la red y de cuántas **confirmaciones** exija el destino antes de acreditarte. En Tron o BNB Chain suele ser cuestión de minutos; en Ethereum también, aunque puede demorarse si la red está congestionada; en Bitcoin cada bloque sale cada 10 minutos en promedio y muchas plataformas piden varias confirmaciones, así que puede tardar de 10 minutos a más de una hora. A eso se suma el tiempo que tarde la plataforma de origen en procesar el retiro: algunas lo hacen al instante y otras revisan los retiros a mano.
+
+Si pasó mucho más de lo normal, buscá el TxID en el explorador de la red: si figura como confirmado, el envío ya llegó a la dirección y la demora es del destino.
+
+## ¿Y para mandar bitcoin?
+
+Con bitcoin la confusión de redes es menor, pero existe:
+
+- **Red Bitcoin (on-chain).** Las direcciones actuales suelen empezar con **bc1**, aunque también hay más viejas que empiezan con 1 o 3. Todas son válidas en la red Bitcoin.
+- **Lightning Network.** Es una red de pagos rápida y barata que funciona sobre Bitcoin, pensada para montos chicos. En lugar de una dirección se usa una **factura** (empieza con *lnbc*) o una dirección con formato de mail. Solo podés pagar por Lightning si el origen y el destino lo soportan.
+- **"Bitcoin" en otras redes.** Algunas plataformas ofrecen retirar BTC por BNB Chain u otras redes: ahí no viaja bitcoin real sino un token que lo representa. Si el destino espera bitcoin en su red original, no lo va a recibir.
+
+## Me equivoqué de red: ¿qué hago?
+
+Primero, no mandes más plata para "probar". Después, depende de adónde fue:
+
+- **Si mandaste a un exchange o billetera de una empresa** por una red que no acepta, escribile al soporte con el TxID, la moneda, la red usada y la dirección. Algunas plataformas pueden recuperar los fondos (a veces cobrando una comisión) y otras no; no tienen obligación de hacerlo.
+- **Si mandaste a tu propia billetera** por una red compatible con Ethereum (BEP20 en lugar de ERC20, por ejemplo), muchas veces los fondos están a salvo: la misma frase de recuperación controla la dirección en todas esas redes, y alcanza con agregar la red correcta en la billetera para verlos.
+- **Si mandaste a una dirección que no es de nadie o que tipeaste mal**, en general no hay forma de recuperarlo. Las transacciones en blockchain no se pueden revertir.
+
+Desconfiá de cualquiera que te escriba ofreciendo "recuperar" fondos perdidos a cambio de un pago por adelantado: es una de las estafas más comunes después de un error. Las señales de alerta están en [estafas con criptomonedas: cómo detectarlas](/guias/estafas-cripto-como-detectarlas).
+
+## Estafas que aprovechan los envíos
+
+- **Envenenamiento de direcciones.** El estafador te manda una transferencia mínima desde una dirección que empieza y termina igual que una que usás seguido. Si después copiás la dirección desde tu historial, le mandás la plata a él. Por eso el paso 1 dice: siempre desde la pantalla de recibir del destino.
+- **Comprobantes falsos.** En operaciones entre personas, nunca liberes cripto por una captura de pantalla: verificá que la plata esté acreditada en tu cuenta. Lo explicamos en [cómo vender cripto y pasar a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
+- **"Soporte" falso.** Nadie del soporte de una plataforma te va a pedir tu frase de recuperación ni que mandes cripto a una dirección para "validar" tu cuenta.
+
+## Envíos y plataformas reguladas en Argentina
+
+Si enviás desde o hacia una plataforma que opera en Argentina, conviene que esté inscripta como Proveedor de Servicios de Activos Virtuales (PSAV) ante la [CNV](${CNV_PSAV_URL}); podés verificarlo en el [registro oficial](${CNV_REGISTRO_URL}) y en nuestra guía de [exchanges registrados en la CNV](/guias/exchanges-registrados-cnv). Las plataformas reguladas tienen que cumplir normas contra el lavado de dinero, por eso es normal que te pidan identificar el destino de un retiro grande o que demoren un envío para revisarlo.
+
+Mover cripto entre tus propias cuentas no es en sí una venta, pero tener cripto y ganar con su compraventa puede tener consecuencias impositivas. Los criterios están en la [página de ARCA sobre criptoactivos y Ganancias](${ARCA_GANANCIAS_URL}) y los resumimos en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca).
+
+Si todavía no tenés USDT, el paso anterior es [cómo comprar USDT en Argentina](/guias/como-comprar-usdt-en-argentina); para entender en qué se diferencian USDT, USDC y DAI, mirá [qué son las stablecoins](/guias/que-son-las-stablecoins-usdt-usdc). El precio en pesos lo seguís en vivo en [dólar cripto hoy](/dolar-cripto).
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Qué red conviene para enviar USDT, TRC20 o BEP20?",
+        answer:
+          "La que acepte el destino para USDT. Si acepta las dos, elegí la que tenga menor comisión total en la pantalla de retiro. TRC20 (Tron) y BEP20 (BNB Chain) suelen ser más baratas que ERC20 (Ethereum), pero las comisiones cambian según la plataforma y el momento.",
+      },
+      {
+        question: "¿Qué pasa si mando USDT por la red equivocada?",
+        answer:
+          "La plata sale de tu cuenta pero no se acredita en el destino. Si fue a un exchange, escribile al soporte con el TxID: algunas plataformas pueden recuperarlo y otras no. Si fue a tu propia billetera por una red compatible con Ethereum, muchas veces alcanza con agregar esa red en la billetera para ver los fondos.",
+      },
+      {
+        question: "¿La dirección de BEP20 y ERC20 es la misma?",
+        answer:
+          "Tienen el mismo formato (empiezan con 0x) y en una billetera propia suele ser la misma dirección en las dos redes. Pero en un exchange no siempre: copiá la dirección de depósito para la red exacta que vas a usar y no asumas que sirve para otra.",
+      },
+      {
+        question: "¿Qué es el memo o tag y cuándo hay que ponerlo?",
+        answer:
+          "Es un dato extra que algunas plataformas y monedas (como XRP, XLM o TON) usan para saber a qué cuenta acreditar el envío. Si la pantalla de depósito del destino muestra un memo o tag, tenés que copiarlo junto con la dirección; si no lo pide, se deja vacío.",
+      },
+      {
+        question: "¿Por qué no puedo mover el USDT de mi billetera?",
+        answer:
+          "Porque cada envío paga una comisión en la moneda propia de la red: TRX en Tron, BNB en BNB Chain, ETH en Ethereum. Si tu billetera tiene USDT pero no tiene nada de esa moneda, no puede pagar el envío. Hay que conseguir un poco de esa moneda primero.",
+      },
+      {
+        question: "¿Cuánto tarda un envío de cripto?",
+        answer:
+          "En Tron o BNB Chain suelen ser minutos; en Bitcoin, de 10 minutos a más de una hora según las confirmaciones que pida el destino. A eso se suma lo que tarde la plataforma de origen en procesar el retiro. Con el TxID podés seguirlo en un explorador público de la red.",
+      },
+    ],
+    related: [
+      { href: "/guias/que-son-las-stablecoins-usdt-usdc", label: "Qué son las stablecoins: USDT, USDC y DAI" },
+      { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Billeteras: cómo guardar tus cripto" },
       { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas con criptomonedas: cómo detectarlas" },
     ],
   },

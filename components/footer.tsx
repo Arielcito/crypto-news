@@ -76,6 +76,9 @@ export function Footer() {
             <Link href="/guias/que-son-las-stablecoins-usdt-usdc" className="text-muted-foreground hover:text-primary transition-colors">
               Qué son las stablecoins
             </Link>
+            <Link href="/guias/como-enviar-usdt-redes-trc20-bep20-erc20" className="text-muted-foreground hover:text-primary transition-colors">
+              Cómo enviar USDT: redes
+            </Link>
             <Link href="/guias/estafas-cripto-como-detectarlas" className="text-muted-foreground hover:text-primary transition-colors">
               Estafas cripto
             </Link>
