@@ -198,5 +198,15 @@
     "metrica": "Search Console: impresiones y clics de /guias/que-son-las-stablecoins-usdt-usdc a 14 y 28 días (consultas stablecoin/usdc/dai); Analytics: visitas a la guía desde notas y desde /dolar-cripto.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-enviar-usdt-redes",
+    "fecha": "2026-12-29",
+    "area": "web",
+    "hipotesis": "'qué red usar para enviar USDT', 'TRC20 o BEP20' y 'mandé USDT por la red equivocada' son dudas muy frecuentes en Argentina y el sitio solo las respondía en un párrafo y una pregunta frecuente de la guía de USDT. Una guía propia y práctica (tabla de redes, rutina de 6 pasos, memo, qué hacer ante un error, envenenamiento de direcciones) enlazada desde /dolar-cripto, las guías de USDT y stablecoins, el footer y las notas que hablan de redes debería sumar impresiones y clics orgánicos con consultas long tail.",
+    "cambio": "Nueva guía /guias/como-enviar-usdt-redes-trc20-bep20-erc20 en lib/guides.ts (~1.700 palabras, 6 preguntas frecuentes, fuentes CNV y ARCA); enlaces desde /dolar-cripto, la guía de comprar USDT (cuerpo y relacionadas), la de stablecoins y el footer; regla nueva en lib/related-guide.ts (TRC20, BEP20, ERC20, red equivocada, envenenamiento de direcciones, enviar usdt/cripto/bitcoin).",
+    "metrica": "Search Console: impresiones y clics de la guía a 14 y 28 días (consultas trc20/bep20/erc20/red/enviar usdt); que la guía de USDT no pierda clics; Analytics: visitas a la guía desde notas, /dolar-cripto y otras guías.",
+    "resultado": null,
+    "conclusion": null
   }
 ]
