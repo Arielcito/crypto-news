@@ -208,5 +208,15 @@
     "metrica": "Search Console: impresiones y clics de la guía a 14 y 28 días (consultas trc20/bep20/erc20/red/enviar usdt); que la guía de USDT no pierda clics; Analytics: visitas a la guía desde notas, /dolar-cripto y otras guías.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-lightning",
+    "fecha": "2026-12-30",
+    "area": "web",
+    "hipotesis": "'qué es lightning network', 'cómo usar lightning' y 'qué son los sats' son búsquedas evergreen en español y el sitio solo mencionaba Lightning en una línea de 'Qué es Bitcoin' y un párrafo de la guía de envíos. Una guía propia y original (canales, facturas lnbc, custodia vs autocustodia, pasos para enviar y recibir, estafas, ARCA/CNV), enlazada desde /precio-bitcoin, el footer, dos guías y las notas que hablan de Lightning, debería captar impresiones y clics orgánicos nuevos.",
+    "cambio": "Nueva guía /guias/lightning-network-que-es-como-usarla (más de 1.500 palabras + 6 FAQ con datos estructurados) y enlaces internos desde /precio-bitcoin, footer, guías 'Qué es Bitcoin' y 'Cómo enviar USDT', y regla en lib/related-guide.ts para notas sobre Lightning/sats.",
+    "metrica": "Search Console: impresiones y clics de la URL de la guía y consultas con 'lightning' a 14 y 28 días; Analytics: vistas de la guía y clics desde notas.",
+    "resultado": null,
+    "conclusion": null
   }
 ]

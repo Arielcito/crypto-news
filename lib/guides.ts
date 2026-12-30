@@ -30,6 +30,7 @@ const CNV_URL = "https://www.argentina.gob.ar/cnv";
 const UFECI_URL = "https://www.mpf.gob.ar/ufeci/";
 
 const BITCOIN_WHITEPAPER_URL = "https://bitcoin.org/bitcoin.pdf";
+const LIGHTNING_PAPER_URL = "https://lightning.network/lightning-network-paper.pdf";
 
 const DYOR =
   "*Esta guía es informativa y no es asesoramiento financiero, legal ni impositivo. Investigá por tu cuenta (DYOR) y, si tenés dudas sobre tu caso, consultá con un profesional.*";
@@ -589,7 +590,7 @@ No hace falta comprar un bitcoin entero. Cada bitcoin se divide en 100 millones 
 
 - **Ahorro de largo plazo.** Hay quienes lo ven como una reserva de valor por su emisión limitada. Es un uso que convive con una volatilidad muy alta: en su historia, bitcoin tuvo caídas de más del 70 % desde sus máximos.
 - **Enviar dinero entre países.** Se puede mandar a cualquier parte del mundo sin intermediarios bancarios, con comisiones que dependen de la congestión de la red.
-- **Pagos.** La **red Lightning**, que funciona por encima de Bitcoin, permite pagos chicos casi instantáneos y muy baratos.
+- **Pagos.** La **red Lightning**, que funciona por encima de Bitcoin, permite pagos chicos casi instantáneos y muy baratos (lo explicamos en [qué es Lightning Network](/guias/lightning-network-que-es-como-usarla)).
 - **Resguardo frente a controles.** En países con restricciones cambiarias o bancarias, una billetera propia no depende de que un banco autorice el movimiento.
 
 ## Bitcoin no es lo mismo que "cripto"
@@ -1314,7 +1315,7 @@ Si pasó mucho más de lo normal, buscá el TxID en el explorador de la red: si 
 Con bitcoin la confusión de redes es menor, pero existe:
 
 - **Red Bitcoin (on-chain).** Las direcciones actuales suelen empezar con **bc1**, aunque también hay más viejas que empiezan con 1 o 3. Todas son válidas en la red Bitcoin.
-- **Lightning Network.** Es una red de pagos rápida y barata que funciona sobre Bitcoin, pensada para montos chicos. En lugar de una dirección se usa una **factura** (empieza con *lnbc*) o una dirección con formato de mail. Solo podés pagar por Lightning si el origen y el destino lo soportan.
+- **Lightning Network.** Es una red de pagos rápida y barata que funciona sobre Bitcoin, pensada para montos chicos. En lugar de una dirección se usa una **factura** (empieza con *lnbc*) o una dirección con formato de mail. Solo podés pagar por Lightning si el origen y el destino lo soportan. Cómo funciona y cómo usarla está en [qué es Lightning Network](/guias/lightning-network-que-es-como-usarla).
 - **"Bitcoin" en otras redes.** Algunas plataformas ofrecen retirar BTC por BNB Chain u otras redes: ahí no viaja bitcoin real sino un token que lo representa. Si el destino espera bitcoin en su red original, no lo va a recibir.
 
 ## Me equivoqué de red: ¿qué hago?
@@ -1378,6 +1379,142 @@ ${DYOR}`,
       { href: "/guias/que-son-las-stablecoins-usdt-usdc", label: "Qué son las stablecoins: USDT, USDC y DAI" },
       { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Billeteras: cómo guardar tus cripto" },
       { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas con criptomonedas: cómo detectarlas" },
+    ],
+  },
+  {
+    slug: "lightning-network-que-es-como-usarla",
+    title: "Qué es Lightning Network y cómo usarla en Argentina: pagos con bitcoin rápidos y baratos",
+    shortTitle: "Qué es Lightning Network",
+    description:
+      "Qué es la red Lightning de Bitcoin, cómo funcionan los canales de pago, qué son los sats y las facturas lnbc, cómo enviar y recibir paso a paso, qué billetera elegir, límites, riesgos y qué tener en cuenta en Argentina.",
+    updated: "2026-12-30",
+    body: `Mandar bitcoin "de verdad", en la red principal, puede tardar de 10 minutos a más de una hora y cuesta una comisión que en momentos de congestión no tiene sentido para un pago de unos pocos miles de pesos. **Lightning Network** nació para resolver eso: es una red de pagos que funciona **por encima de Bitcoin** y permite mandar montos chicos en segundos, con comisiones que suelen ser de centavos. En Argentina se usa para pagar entre personas, cobrar propinas, mover bitcoin entre una app y otra sin esperar confirmaciones y, en algunos comercios, para pagar con un código QR. Esta guía explica cómo funciona, cómo empezar a usarla y qué cuidados tener.
+
+## ¿Qué es Lightning Network?
+
+Lightning es una **segunda capa** de Bitcoin. La primera capa es la blockchain de Bitcoin, donde cada transacción queda anotada para siempre y la verifican miles de nodos en todo el mundo (si querés repasar cómo funciona, mirá [qué es Bitcoin y cómo funciona](/guias/que-es-bitcoin-como-funciona)). Esa seguridad tiene un costo: la red procesa una cantidad limitada de transacciones por bloque y cada una paga una comisión.
+
+La idea de Lightning, propuesta en el [documento técnico de Joseph Poon y Thaddeus Dryja](${LIGHTNING_PAPER_URL}) y en funcionamiento desde 2018, es que no hace falta anotar cada pago en la blockchain. Dos personas (o una persona y un proveedor) pueden abrir un **canal de pago**, moverse saldo entre ellos todas las veces que quieran fuera de la cadena, y anotar en la blockchain solo el resultado final cuando cierran el canal. Lo que viaja por Lightning es **bitcoin real**, no un token que lo representa.
+
+## ¿Cómo funcionan los canales de pago?
+
+Pensalo como una cuenta compartida con reglas que nadie puede romper:
+
+1. **Apertura.** Dos partes bloquean bitcoin en una dirección especial de la blockchain que solo se puede gastar con la firma de las dos. Esa es una transacción común de Bitcoin, con su comisión y su espera.
+2. **Pagos dentro del canal.** Cada vez que una parte le paga a la otra, firman un nuevo reparto del saldo ("ahora vos tenés 60.000 sats y yo 40.000"). Eso no se publica: se intercambia al instante entre los dos.
+3. **Cierre.** Cuando quieren terminar, publican en la blockchain el último reparto y cada uno recibe su parte. Si alguien intenta hacer trampa publicando un reparto viejo, el protocolo permite que la otra parte lo castigue quedándose con todo el saldo del canal.
+
+Lo potente es que **no necesitás un canal directo con cada persona**. Los canales se conectan entre sí formando una red, y un pago puede saltar por varios nodos intermedios hasta llegar al destino. Cada salto está asegurado con un mecanismo criptográfico que hace que el pago llegue completo o no se mueva nada: un nodo intermedio no puede quedarse con la plata a mitad de camino. Por ese servicio, los nodos cobran una comisión muy chica.
+
+## Sats, facturas y direcciones: el vocabulario que vas a ver
+
+- **Sats (satoshis).** Es la unidad mínima de bitcoin: **1 bitcoin = 100.000.000 sats**. En Lightning casi todo se expresa en sats porque los montos son chicos. Podés ver cuánto vale un bitcoin en pesos en [precio de bitcoin hoy](/precio-bitcoin).
+- **Factura (invoice).** Para cobrar, tu billetera genera una factura: un texto largo que empieza con **lnbc** (o un QR) que indica el monto, a quién se paga y un vencimiento. Quien paga la escanea y confirma. Cada factura sirve para un solo pago y suele vencer a los pocos minutos u horas.
+- **Lightning Address.** Es una dirección con formato de mail (por ejemplo, nombre@dominio.com) que genera facturas automáticamente. Sirve para recibir sin tener que mandar una factura nueva cada vez.
+- **Canal y liquidez.** Para **enviar** necesitás saldo de tu lado del canal; para **recibir**, necesitás que haya saldo del otro lado (lo que se llama "liquidez entrante"). Las billeteras modernas resuelven esto solas, a veces cobrando un cargo al recibir el primer pago.
+
+## ¿Qué billetera usar? Custodia o autocustodia
+
+Hay dos grandes tipos, y la diferencia importa más que la marca:
+
+| | Billetera custodial | Billetera de autocustodia |
+|---|---|---|
+| ¿Quién controla el bitcoin? | La empresa que da el servicio | Vos, con tu frase de recuperación |
+| Facilidad | Muy fácil: abrís la app y listo | Fácil, pero hay que guardar bien la frase |
+| Canales | Los maneja la empresa | La billetera los abre por vos, a veces con un proveedor de liquidez |
+| Riesgo principal | Que la empresa quiebre, congele cuentas o sea hackeada | Perder la frase de recuperación |
+| Para qué conviene | Montos chicos, para probar o pagar seguido | Montos que no podés perder |
+
+Muchos exchanges y apps que operan en Argentina permiten **depositar o retirar bitcoin por Lightning**: en ese caso usás Lightning en modo custodial, como si fuera una cuenta. Antes de usar una plataforma, verificá que esté inscripta como Proveedor de Servicios de Activos Virtuales en el [registro de la CNV](${CNV_REGISTRO_URL}); lo explicamos en [exchanges registrados en la CNV](/guias/exchanges-registrados-cnv).
+
+La regla práctica es la misma que con cualquier cripto: **en una billetera custodial dejá solo lo que usás para pagar**, y lo que querés guardar a largo plazo, en autocustodia. Cómo elegir y cuidar una billetera está en [billeteras: cómo guardar tus cripto](/guias/billetera-bitcoin-como-guardar-cripto).
+
+## Cómo recibir y enviar por Lightning, paso a paso
+
+**Para recibir:**
+
+1. Abrí tu billetera y tocá "Recibir". Si te da a elegir, elegí **Lightning** (no "Bitcoin on-chain").
+2. Escribí el monto en sats o en pesos (la billetera convierte) y, si querés, una descripción.
+3. Compartí el QR o el texto que empieza con *lnbc*, o pasá tu Lightning Address.
+4. El pago aparece en segundos. Si la billetera avisa un cargo por "liquidez" o "apertura de canal" en el primer cobro, revisalo antes de aceptar: con montos muy chicos puede comerse una parte grande.
+
+**Para enviar:**
+
+1. Pedile al destinatario una factura Lightning o su Lightning Address.
+2. En tu billetera, tocá "Enviar" y escaneá el QR o pegá el texto.
+3. Revisá **el monto, la comisión y el vencimiento** antes de confirmar. Si la factura venció, pedí una nueva: no se puede pagar.
+4. Confirmá. Si el pago no encuentra camino, falla y el saldo vuelve a tu billetera; no queda "perdido en el aire".
+
+Un detalle clave: **una factura Lightning no es una dirección de Bitcoin**. Si una plataforma solo acepta depósitos on-chain (direcciones que empiezan con bc1, 1 o 3), no le podés mandar por Lightning, y al revés. Las diferencias entre redes y la rutina para no equivocarte están en [cómo enviar USDT y cripto sin perderlos](/guias/como-enviar-usdt-redes-trc20-bep20-erc20).
+
+## Ventajas y límites
+
+**Ventajas:**
+
+- Pagos en segundos, sin esperar confirmaciones de bloques.
+- Comisiones muy bajas, ideales para montos chicos.
+- Más privacidad que on-chain: los pagos dentro de la red no quedan publicados uno por uno en la blockchain.
+- Es bitcoin: lo podés pasar a la red principal cuando quieras (con su comisión).
+
+**Límites:**
+
+- **No es para montos grandes.** Cuanto más grande el pago, más difícil es encontrar canales con saldo suficiente. Para guardar o mover sumas importantes sigue siendo mejor la red principal.
+- **Las billeteras de autocustodia piden más atención** que una app custodial: guardar la frase de recuperación y, en algunas, hacer copias de respaldo de los canales.
+- **Abrir y cerrar canales cuesta** una comisión on-chain, que la billetera a veces te cobra de forma indirecta.
+- **No todo el mundo la acepta.** Antes de pagar o cobrar, confirmá que las dos puntas soporten Lightning.
+
+## Estafas y errores comunes
+
+- **"Corré un nodo y ganá rendimientos fijos".** Operar un nodo Lightning genera comisiones de ruteo muy chicas y exige poner capital y conocimiento técnico. Quien te promete una ganancia fija por "alquilar tu liquidez" o "invertir en nodos" probablemente te está estafando. Las señales están en [estafas con criptomonedas: cómo detectarlas](/guias/estafas-cripto-como-detectarlas).
+- **"Tokens Lightning" o "bitcoin Lightning" en otras redes.** Lightning no tiene token propio: lo que se mueve son sats de bitcoin. Desconfiá de cualquier moneda que se venda con ese nombre.
+- **Facturas manipuladas.** Si cobrás o pagás por chat, revisá que el monto que muestra tu billetera al escanear sea el acordado. En ventas entre personas, nunca liberes nada hasta ver el pago acreditado.
+- **Soporte falso.** Nadie del soporte de una billetera te va a pedir la frase de recuperación.
+
+## Impuestos y regulación en Argentina
+
+Usar Lightning no cambia la naturaleza de lo que tenés: siguen siendo bitcoin. Para ARCA, la tenencia y la ganancia por la venta de criptoactivos tienen el mismo tratamiento que si los movieras on-chain; los criterios están en la [página de ARCA sobre criptoactivos y Ganancias](${ARCA_GANANCIAS_URL}) y en la de [Bienes Personales](${ARCA_BIENES_URL}), y los resumimos en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca). Si cobrás por tu trabajo o vendés productos en bitcoin, esos ingresos también pueden tener consecuencias impositivas: consultá con un contador.
+
+Las plataformas que ofrecen Lightning en el país están alcanzadas por las normas de la [CNV](${CNV_PSAV_URL}) para proveedores de activos virtuales, incluidas las reglas contra el lavado de dinero. Por eso es normal que te pidan identidad o que limiten montos.
+
+Si todavía no tenés bitcoin, el primer paso es [cómo comprar bitcoin en Argentina](/guias/como-comprar-bitcoin-en-argentina); y si querés salir a pesos, mirá [cómo vender bitcoin y pasar a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Qué es Lightning Network en pocas palabras?",
+        answer:
+          "Es una red de pagos que funciona sobre Bitcoin y permite mandar bitcoin en segundos y con comisiones muy bajas. En lugar de anotar cada pago en la blockchain, usa canales de pago entre usuarios y solo anota en la cadena la apertura y el cierre de esos canales.",
+      },
+      {
+        question: "¿Lightning es bitcoin de verdad o un token?",
+        answer:
+          "Es bitcoin de verdad. Los canales se abren con bitcoin bloqueado en la red principal y los pagos mueven ese saldo. No existe un token propio de Lightning: desconfiá de cualquier moneda que se ofrezca con ese nombre.",
+      },
+      {
+        question: "¿Cuánto cuesta mandar un pago por Lightning?",
+        answer:
+          "Las comisiones de ruteo suelen ser de pocos sats, mucho menos que una transacción on-chain. Lo que sí puede costar más es la apertura de un canal o el primer cobro en algunas billeteras, que cobran un cargo por darte liquidez. Mirá siempre la comisión que muestra la billetera antes de confirmar.",
+      },
+      {
+        question: "¿Puedo mandar por Lightning a una dirección que empieza con bc1?",
+        answer:
+          "No directamente. Una dirección bc1 es de la red principal de Bitcoin y Lightning usa facturas (que empiezan con lnbc) o Lightning Address. Algunas billeteras hacen la conversión por vos con un intercambio interno, pero cobran la comisión on-chain correspondiente.",
+      },
+      {
+        question: "¿Es segura una billetera Lightning?",
+        answer:
+          "Depende del tipo. En una custodial, la seguridad depende de la empresa que guarda los fondos, así que conviene dejar solo montos chicos. En una de autocustodia, el bitcoin es tuyo y lo crítico es guardar bien la frase de recuperación. Para montos grandes sigue siendo mejor la red principal y una billetera en frío.",
+      },
+      {
+        question: "¿Hay que declarar lo que tengo en Lightning ante ARCA?",
+        answer:
+          "Sí, con los mismos criterios que cualquier tenencia de bitcoin: Lightning es solo otra forma de moverlo. Los detalles están en las páginas de ARCA sobre criptoactivos y en nuestra guía de cómo declarar cripto; si tenés dudas sobre tu caso, consultá con un contador.",
+      },
+    ],
+    related: [
+      { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
+      { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Billeteras: cómo guardar tus cripto" },
+      { href: "/guias/como-enviar-usdt-redes-trc20-bep20-erc20", label: "Cómo enviar cripto sin perderla: redes" },
     ],
   },
 ];
