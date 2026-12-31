@@ -564,7 +564,7 @@ Bitcoin lo presentó en octubre de 2008 una persona o un grupo que firmó como *
 
 ## Cómo funciona: la cadena de bloques
 
-Cada vez que alguien manda bitcoin, la operación se difunde a la red. Las operaciones se agrupan en **bloques**, y cada bloque nuevo queda encadenado al anterior. Por eso se habla de **cadena de bloques** o *blockchain*: un libro contable público donde se ve cada movimiento desde 2009.
+Cada vez que alguien manda bitcoin, la operación se difunde a la red. Las operaciones se agrupan en **bloques**, y cada bloque nuevo queda encadenado al anterior. Por eso se habla de **cadena de bloques** o *blockchain*: un libro contable público donde se ve cada movimiento desde 2009. Cómo funciona por dentro (hash, nodos y consenso) lo explicamos en [qué es blockchain](/guias/que-es-blockchain-como-funciona).
 
 Ese registro es público, pero no muestra nombres: muestra **direcciones**, que son cadenas de letras y números. Por eso se dice que Bitcoin es *seudónimo*, no anónimo. Si una dirección queda asociada a tu identidad (por ejemplo, porque retiraste desde un exchange donde te registraste con DNI), se puede seguir el rastro de esos fondos.
 
@@ -1515,6 +1515,138 @@ ${DYOR}`,
       { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
       { href: "/guias/billetera-bitcoin-como-guardar-cripto", label: "Billeteras: cómo guardar tus cripto" },
       { href: "/guias/como-enviar-usdt-redes-trc20-bep20-erc20", label: "Cómo enviar cripto sin perderla: redes" },
+    ],
+  },
+  {
+    slug: "que-es-blockchain-como-funciona",
+    title: "Qué es blockchain y cómo funciona: la cadena de bloques explicada simple",
+    shortTitle: "Qué es blockchain",
+    description:
+      "Qué es una blockchain o cadena de bloques, cómo funciona por dentro (bloques, hash, nodos y consenso), diferencias entre prueba de trabajo y de participación, cómo ver una transacción, usos reales, mitos y estafas en Argentina.",
+    updated: "2026-12-31",
+    body: `"Blockchain" se usa para todo: para explicar Bitcoin, para vender proyectos de inversión, para hablar de tokenizar inmuebles o de votar por internet. Detrás de la palabra hay una idea concreta y bastante simple: **un registro de movimientos que comparten miles de computadoras, que nadie controla solo y que no se puede borrar ni editar hacia atrás**. Esta guía explica cómo funciona, por qué es difícil de falsificar, para qué sirve de verdad y qué promesas conviene mirar con desconfianza.
+
+## ¿Qué es una blockchain?
+
+Una blockchain (en castellano, **cadena de bloques**) es una base de datos con tres características que la distinguen de una planilla o del sistema de un banco:
+
+1. **Es compartida.** No hay un servidor central: cada participante de la red (cada **nodo**) guarda una copia completa o parcial del registro.
+2. **Solo se agrega, no se borra.** Los datos nuevos se anotan en **bloques** que se pegan al final de la cadena. Lo que ya quedó anotado no se puede modificar sin que el resto de la red lo note.
+3. **Las reglas las aplica el software.** Quién puede anotar, qué es válido y qué no lo deciden reglas públicas que todos los nodos verifican, no una empresa.
+
+La primera blockchain que funcionó en la práctica es la de Bitcoin, descripta en el [documento de Satoshi Nakamoto](${BITCOIN_WHITEPAPER_URL}) y en marcha desde enero de 2009. Si querés el panorama de Bitcoin como moneda, mirá [qué es Bitcoin y cómo funciona](/guias/que-es-bitcoin-como-funciona); acá nos concentramos en la tecnología.
+
+## ¿Cómo funciona, paso a paso?
+
+Tomemos como ejemplo una transferencia de bitcoin:
+
+1. **Firmás la operación.** Tu billetera arma un mensaje ("mando tanto de esta dirección a esta otra") y lo firma con tu **clave privada**. La firma prueba que sos el dueño sin revelar la clave.
+2. **La operación se difunde.** Los nodos la reciben, verifican que la firma sea válida y que el saldo exista, y la dejan en una sala de espera (la *mempool*).
+3. **Se arma un bloque.** Un participante agrupa operaciones pendientes en un bloque nuevo. En Bitcoin eso pasa, en promedio, cada 10 minutos.
+4. **La red acepta el bloque.** El resto de los nodos lo revisa con las reglas del protocolo y, si todo está bien, lo suma al final de su copia de la cadena.
+5. **Confirmaciones.** Cada bloque nuevo que se agrega después del tuyo es una "confirmación". Cuantas más, más difícil es revertir la operación. Por eso los exchanges esperan cierta cantidad antes de acreditarte un depósito.
+
+## El "candado": hash y bloques encadenados
+
+La pieza que hace que la cadena sea difícil de falsificar es el **hash**: una función matemática que toma cualquier dato y devuelve una huella de largo fijo. Si cambiás una sola coma del dato, la huella cambia por completo, y no hay forma práctica de fabricar un dato a medida para una huella dada.
+
+Cada bloque guarda, además de sus operaciones, **el hash del bloque anterior**. Eso los encadena: si alguien quisiera retocar una operación vieja, cambiaría el hash de ese bloque, que ya no coincidiría con el que guarda el bloque siguiente, y así hasta el final. Para que el cambio "pase", tendría que rehacer todos los bloques posteriores y convencer a la mayoría de la red, que tiene otra copia. En una red grande y distribuida, eso es carísimo o directamente impracticable.
+
+## ¿Quién decide qué bloque vale? Los mecanismos de consenso
+
+Como no hay un administrador, la red necesita una regla para ponerse de acuerdo sobre quién agrega el próximo bloque. Las dos más usadas son:
+
+| | Prueba de trabajo (*proof of work*) | Prueba de participación (*proof of stake*) |
+|---|---|---|
+| Ejemplo | Bitcoin | Ethereum (desde 2022) |
+| Quién agrega bloques | Los mineros, que compiten con poder de cómputo | Los validadores, que dejan cripto en garantía |
+| Qué arriesgan | Electricidad y equipos | La cripto que depositaron, que pueden perder si hacen trampa |
+| Consumo de energía | Alto | Muy bajo |
+| Crítica habitual | El gasto energético | Que quien tiene más monedas tiene más peso |
+
+La prueba de trabajo es lo que se llama **minería**; la explicamos en detalle en [minería de Bitcoin: cómo funciona](/guias/mineria-de-bitcoin-como-funciona). La prueba de participación y el *staking* aparecen en [qué es Ethereum](/guias/que-es-ethereum-como-funciona).
+
+## Blockchains públicas y privadas
+
+- **Públicas (sin permiso).** Cualquiera puede leer el registro, mandar operaciones y sumar un nodo. Bitcoin, Ethereum, Tron o Solana son de este tipo. Son las que importan para las criptomonedas.
+- **Privadas o "permisionadas".** Solo participan entidades autorizadas, por ejemplo un grupo de empresas o bancos. Sirven para coordinar registros entre organizaciones, pero no tienen la resistencia a la censura de una red pública: si los participantes se ponen de acuerdo, pueden cambiar las reglas.
+
+Cuando un proyecto dice que "usa blockchain", vale la pena preguntar cuál y quién la controla.
+
+## Cómo ver una transacción con tus propios ojos
+
+Una ventaja concreta de las blockchains públicas es que **cualquiera puede verificar un movimiento** sin pedirle permiso a nadie. Para eso existen los exploradores de bloques: mempool.space o blockstream.info para Bitcoin, Etherscan para Ethereum, Tronscan para Tron, entre otros.
+
+1. Copiá el **identificador de la transacción** (TxID o *hash*) que te muestra tu billetera o el exchange.
+2. Pegalo en el buscador del explorador de **la misma red** por la que se envió.
+3. Vas a ver el monto, las direcciones, la comisión, el bloque donde quedó y la cantidad de confirmaciones.
+
+Es útil cuando un exchange dice que "no le llegó" un depósito o cuando alguien te asegura que ya te pagó: el explorador muestra si la operación existe y si está confirmada. Si mandaste por una red y buscás en otra, no la vas a encontrar; las diferencias entre redes están en [cómo enviar USDT y cripto sin perderlos](/guias/como-enviar-usdt-redes-trc20-bep20-erc20).
+
+## ¿Para qué sirve, más allá de Bitcoin?
+
+- **Dinero digital sin intermediarios:** bitcoin y otras criptomonedas.
+- **Dólares digitales:** las stablecoins como USDT o USDC circulan en blockchains públicas; lo explicamos en [qué son las stablecoins](/guias/que-son-las-stablecoins-usdt-usdc).
+- **Contratos inteligentes:** programas que se ejecutan solos en la cadena, base de las finanzas descentralizadas (DeFi), los NFT y muchos tokens.
+- **Tokenización:** representar en un token un activo del mundo real, como un bono, una acción o una parte de un inmueble. Que exista el token no garantiza que el activo de respaldo exista o sea tuyo: eso depende de la empresa emisora y del marco legal.
+- **Pagos rápidos sobre otra red:** las "segundas capas", como [Lightning Network](/guias/lightning-network-que-es-como-usarla), usan la blockchain como base y mueven pagos chicos por fuera.
+
+## Mitos y verdades
+
+- **"Blockchain es anónima."** Falso en la mayoría de los casos. Las redes públicas son **seudónimas**: las direcciones no tienen nombre, pero todos los movimientos son visibles para siempre. Cuando una dirección se vincula con una persona (por ejemplo, al retirar de un exchange que pidió tu documento), su historial se puede rastrear.
+- **"Lo que está en la blockchain es verdad."** La cadena garantiza que el registro no se alteró, no que el dato sea cierto. Si alguien anota información falsa, queda anotada falsa para siempre.
+- **"Blockchain no se puede hackear."** La cadena de una red grande es muy difícil de atacar, pero las billeteras, los exchanges, los puentes entre redes y los contratos mal programados sí se hackean. La mayoría de las pérdidas pasan ahí, no en el protocolo.
+- **"Si algo usa blockchain, es una buena inversión."** La tecnología no dice nada sobre si un proyecto tiene valor.
+
+## Estafas que usan la palabra "blockchain"
+
+En Argentina se repiten ofertas de "inversión en blockchain" o "plataformas de *trading* con inteligencia artificial y blockchain" que prometen rendimientos fijos. La tecnología no genera ganancias por sí sola: **cualquier promesa de rentabilidad garantizada es una señal de alarma**. Otras señales: presión para entrar rápido, pagos por sumar referidos y retiros que se traban. Las reconocemos en detalle en [estafas con criptomonedas: cómo detectarlas](/guias/estafas-cripto-como-detectarlas), y si fuiste víctima podés denunciar ante la [UFECI del Ministerio Público Fiscal](${UFECI_URL}).
+
+Antes de operar con cualquier empresa, verificá que esté inscripta como Proveedor de Servicios de Activos Virtuales en el [registro de la CNV](${CNV_REGISTRO_URL}); lo explicamos en [exchanges registrados en la CNV](/guias/exchanges-registrados-cnv). La [CNV](${CNV_URL}) también publica alertas sobre entidades no autorizadas.
+
+## Blockchain e impuestos en Argentina
+
+Que un movimiento esté en una blockchain no cambia cómo se declara: la tenencia y la venta de criptoactivos tienen el tratamiento que explica ARCA en sus páginas de [Ganancias](${ARCA_GANANCIAS_URL}) y [Bienes Personales](${ARCA_BIENES_URL}), resumido en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca). Y como los registros son públicos y los exchanges locales informan a las autoridades, pensar que una operación "no se ve" por estar en la cadena es un error.
+
+Si querés dar el primer paso práctico, mirá [cómo comprar bitcoin en Argentina](/guias/como-comprar-bitcoin-en-argentina) y, después, [cómo guardar tus cripto en una billetera segura](/guias/billetera-bitcoin-como-guardar-cripto).
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Qué es blockchain en palabras simples?",
+        answer:
+          "Es un registro de movimientos compartido entre miles de computadoras, donde los datos se agrupan en bloques encadenados que no se pueden borrar ni modificar hacia atrás. Nadie lo controla solo: las reglas las aplica el software y las verifican todos los participantes.",
+      },
+      {
+        question: "¿Blockchain y Bitcoin son lo mismo?",
+        answer:
+          "No. Blockchain es la tecnología de registro y Bitcoin es la primera criptomoneda que la usó, con su propia cadena desde 2009. Hoy hay muchas otras blockchains, como Ethereum, Tron o Solana, con reglas y usos distintos.",
+      },
+      {
+        question: "¿Por qué no se puede modificar una blockchain?",
+        answer:
+          "Porque cada bloque guarda la huella digital (hash) del anterior. Cambiar un dato viejo altera esa huella y rompe todos los bloques que siguen, y además habría que imponer el cambio sobre la copia que tiene el resto de la red. En una red grande eso es carísimo o impracticable.",
+      },
+      {
+        question: "¿Las transacciones en blockchain son anónimas?",
+        answer:
+          "En general no. En las redes públicas las direcciones no tienen nombre, pero todos los movimientos quedan visibles para siempre. Si una dirección se vincula con una persona, por ejemplo a través de un exchange que pidió su documento, su historial se puede seguir.",
+      },
+      {
+        question: "¿Cómo puedo ver si una transacción se hizo?",
+        answer:
+          "Con un explorador de bloques de la misma red por la que se envió: mempool.space para Bitcoin, Etherscan para Ethereum o Tronscan para Tron, por ejemplo. Pegás el identificador de la transacción (TxID) y ves el monto, las direcciones, la comisión y las confirmaciones.",
+      },
+      {
+        question: "¿Invertir en un proyecto blockchain es seguro?",
+        answer:
+          "Que un proyecto use blockchain no dice nada sobre su calidad ni su riesgo. Desconfiá de cualquier promesa de rendimiento fijo o garantizado y verificá que la empresa esté registrada como PSAV en la CNV antes de operar. Esta guía no es asesoramiento financiero.",
+      },
+    ],
+    related: [
+      { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
+      { href: "/guias/que-es-ethereum-como-funciona", label: "Qué es Ethereum y cómo funciona" },
+      { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas cripto: cómo detectarlas" },
     ],
   },
 ];

@@ -218,5 +218,15 @@
     "metrica": "Search Console: impresiones y clics de la URL de la guía y consultas con 'lightning' a 14 y 28 días; Analytics: vistas de la guía y clics desde notas.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-blockchain",
+    "fecha": "2026-12-31",
+    "area": "web",
+    "hipotesis": "'qué es blockchain', 'cómo funciona blockchain' y 'qué es la cadena de bloques' son búsquedas evergreen de mucho volumen en español y el sitio solo las respondía en una oración de 'Qué es Bitcoin'. Además, notas sobre tokenización y blockchain no tenían guía relacionada propia. Una guía original (hash, nodos, consenso PoW/PoS, cómo usar un explorador de bloques, mitos y estafas en Argentina, ARCA/CNV), enlazada desde /precio-bitcoin, el footer, 'Qué es Bitcoin' y la regla de guía relacionada de las notas, debería empezar a recibir impresiones y clics orgánicos y repartir tráfico hacia las otras guías.",
+    "cambio": "Nueva guía /guias/que-es-blockchain-como-funciona (~1.500 palabras + 6 FAQ) en lib/guides.ts; enlaces internos desde /precio-bitcoin, footer, guía 'Qué es Bitcoin' y lib/related-guide.ts (blockchain, cadena de bloques, tokenización, nodos). Hoy no se pudieron leer /api/busquedas ni /api/seo-informe (la sesión no tuvo acceso a bitcoinarg.news), así que se eligió por demanda evergreen conocida.",
+    "metrica": "Impresiones y clics en Search Console de la página nueva y de consultas con 'blockchain' a 14 y 28 días; vistas en GA4 de la guía y clics salientes hacia otras guías.",
+    "resultado": null,
+    "conclusion": null
   }
 ]
