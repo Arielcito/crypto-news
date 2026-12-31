@@ -209,6 +209,7 @@ export default async function PrecioBitcoinPage() {
           <RelatedLinks
             links={[
               { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
+              { href: "/guias/que-es-blockchain-como-funciona", label: "Qué es blockchain y cómo funciona" },
               { href: "/guias/halving-bitcoin-que-es-proximo", label: "Halving de Bitcoin: cuándo es el próximo" },
               { href: "/guias/lightning-network-que-es-como-usarla", label: "Lightning Network: pagos con bitcoin rápidos y baratos" },
               { href: "/guias/mineria-de-bitcoin-como-funciona", label: "Minería de Bitcoin: cómo funciona y si conviene en Argentina" },

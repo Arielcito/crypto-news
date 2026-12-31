@@ -20,6 +20,7 @@ const RULES: { slug: string; pattern: RegExp }[] = [
   { slug: "billetera-bitcoin-como-guardar-cripto", pattern: /billetera|wallet|autocustodia|clave privada|frase de recuperación/gi },
   { slug: "halving-bitcoin-que-es-proximo", pattern: /halving|recompensa por bloque/gi },
   { slug: "mineria-de-bitcoin-como-funciona", pattern: /miner[íi]a (?:de )?(?:bitcoin|btc|cripto)|mineros? (?:de )?(?:bitcoin|btc|cripto)|minar (?:bitcoin|btc|cripto)|hashrate|\bASICs?\b|prueba de trabajo|proof of work/gi },
+  { slug: "que-es-blockchain-como-funciona", pattern: /blockchain|cadena de bloques|tokeniza(?:ción|r|do|da)|explorador de bloques|libro contable distribuido/gi },
   { slug: "como-comprar-bitcoin-en-argentina", pattern: /comprar bitcoin|compra de bitcoin|comprar btc/gi },
 ];
 
