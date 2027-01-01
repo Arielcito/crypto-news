@@ -228,5 +228,15 @@
     "metrica": "Impresiones y clics en Search Console de la página nueva y de consultas con 'blockchain' a 14 y 28 días; vistas en GA4 de la guía y clics salientes hacia otras guías.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-cripto-inflacion",
+    "fecha": "2027-01-01",
+    "area": "web",
+    "hipotesis": "'inflación' es la única tendencia que registró la investigación de búsquedas del 01/01 (searchResearch del cron de ingesta) y es una búsqueda permanente en Argentina, pero el sitio no tenía ninguna página que uniera inflación, stablecoins y bitcoin. Una guía educativa y original (cómo se mide con el IPC del INDEC, qué cubre cada opción, cómo calcular el rendimiento real, riesgos, estafas con el gancho de la inflación e impuestos) enlazada desde /dolar-cripto, el footer y las notas que hablan de inflación debería sumar impresiones y clics orgánicos nuevos.",
+    "cambio": "Nueva guía /guias/cripto-e-inflacion-argentina (unas 1.450 palabras, 6 preguntas frecuentes, fuentes INDEC, BCRA, CNV, ARCA y UFECI, sin recomendaciones de inversión ni cifras inventadas) + enlaces desde /dolar-cripto, el footer y la regla de guía relacionada (inflación, IPC, poder de compra, reserva de valor).",
+    "metrica": "Impresiones y clics en Search Console de /guias/cripto-e-inflacion-argentina y de consultas con 'inflación' + cripto/bitcoin/usdt a 14 y 28 días; clics internos desde /dolar-cripto y las notas en GA4.",
+    "resultado": null,
+    "conclusion": null
   }
 ]

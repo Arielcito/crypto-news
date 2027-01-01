@@ -28,6 +28,8 @@ const ARCA_BIENES_URL =
 
 const CNV_URL = "https://www.argentina.gob.ar/cnv";
 const UFECI_URL = "https://www.mpf.gob.ar/ufeci/";
+const INDEC_URL = "https://www.indec.gob.ar/";
+const BCRA_URL = "https://www.bcra.gob.ar/";
 
 const BITCOIN_WHITEPAPER_URL = "https://bitcoin.org/bitcoin.pdf";
 const LIGHTNING_PAPER_URL = "https://lightning.network/lightning-network-paper.pdf";
@@ -1646,6 +1648,140 @@ ${DYOR}`,
     related: [
       { href: "/guias/que-es-bitcoin-como-funciona", label: "Qué es Bitcoin y cómo funciona" },
       { href: "/guias/que-es-ethereum-como-funciona", label: "Qué es Ethereum y cómo funciona" },
+      { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas cripto: cómo detectarlas" },
+    ],
+  },
+  {
+    slug: "cripto-e-inflacion-argentina",
+    title: "Cripto e inflación en Argentina: qué protege, qué no y cómo medirlo",
+    shortTitle: "Cripto e inflación",
+    description:
+      "Cómo se relacionan la inflación en pesos, las stablecoins y bitcoin: qué cubre cada uno, cómo calcular si le ganaste a la inflación con datos del INDEC, riesgos reales, impuestos y estafas que usan la inflación como gancho.",
+    updated: "2027-01-01",
+    body: `En Argentina la inflación no es un tema de economistas: es la razón por la que mucha gente se acercó a las criptomonedas. La pregunta "¿sirve la cripto para cuidarme de la inflación?" no tiene una respuesta única, porque depende de **qué cripto**, **por cuánto tiempo** y **contra qué moneda medís**. Esta guía ordena esas piezas, explica cómo hacer la cuenta con datos oficiales y marca los riesgos que casi nunca aparecen en las publicidades.
+
+## ¿Qué es la inflación y cómo se mide?
+
+La inflación es la suba generalizada y sostenida de los precios. Dicho al revés: es la **pérdida de poder de compra de la moneda**. Si los precios suben, con la misma cantidad de pesos comprás menos cosas.
+
+En Argentina el dato oficial es el **Índice de Precios al Consumidor (IPC)** que publica el [INDEC](${INDEC_URL}) todos los meses. Ese índice sigue el precio de una canasta de bienes y servicios (alimentos, alquileres, transporte, salud, educación, etc.) y es la referencia que usan contratos, jubilaciones, bonos y créditos ajustables. La política monetaria y las tasas de referencia las define el [Banco Central (BCRA)](${BCRA_URL}).
+
+Dos ideas para no confundirse:
+
+- **Inflación mensual vs. anual.** Las tasas mensuales se *componen*: un 3 % por mes durante doce meses no da 36 % anual sino alrededor de 42,6 %, porque cada mes el aumento se aplica sobre precios que ya subieron.
+- **Inflación en pesos vs. en dólares.** Los precios en Argentina se miden en pesos. Si el dólar sube menos que la inflación, algo que vale en dólares puede perder poder de compra en pesos aunque "no haya bajado".
+
+## ¿Por qué los argentinos miran la cripto cuando sube la inflación?
+
+Por tres motivos prácticos, más que ideológicos:
+
+1. **Acceso al dólar digital.** Las **stablecoins** como USDT o USDC siguen el valor del dólar estadounidense y se compran desde el celular, en montos chicos y a cualquier hora. Por eso existe el "dólar cripto" que seguimos en [nuestra cotización en vivo](/dolar-cripto). Cómo funcionan por dentro está en [qué son las stablecoins](/guias/que-son-las-stablecoins-usdt-usdc).
+2. **Emisión fija de bitcoin.** Bitcoin tiene un tope de 21 millones de unidades y un ritmo de emisión que baja a la mitad cada cuatro años aproximadamente (el [halving](/guias/halving-bitcoin-que-es-proximo)). Nadie puede imprimir más. Esa regla es la base del argumento de "reserva de valor".
+3. **Costumbre de ahorrar fuera del peso.** Con décadas de inflación alta, muchas familias ya piensan sus ahorros en dólares. La cripto es, para muchos, una vía más para hacer eso.
+
+## ¿Qué cubre y qué no cubre cada opción?
+
+No es lo mismo tener pesos, stablecoins o bitcoin. Cada uno responde a un riesgo distinto y expone a otros:
+
+| | Qué te cubre | A qué te expone |
+|---|---|---|
+| **Pesos sin rendimiento** | Nada frente a la inflación | Pérdida de poder de compra todos los meses |
+| **Stablecoins (USDT, USDC)** | La devaluación del peso frente al dólar | La inflación *en dólares*, el riesgo del emisor y el de la plataforma donde las tengas |
+| **Bitcoin** | A largo plazo, la emisión de cualquier moneda estatal (según el argumento de sus defensores) | Caídas fuertes de precio en semanas o meses, también medido en dólares |
+
+Puntos clave:
+
+- **Una stablecoin no le gana a la inflación argentina por sí sola.** Te protege de la suba del dólar, no de que los precios en pesos suban más rápido que el dólar. En períodos de "atraso cambiario", los precios en pesos pueden subir más que el dólar y una stablecoin pierde poder de compra local.
+- **El dólar también tiene inflación.** Es mucho más baja que la argentina, pero existe: un dólar de hoy compra menos que uno de hace diez años.
+- **Bitcoin es volátil.** Tuvo años de subas enormes y también caídas de más del 50 % desde máximos. Si necesitás la plata en pocos meses, podés tener que vender en un mal momento. Que haya protegido en un período no garantiza que lo haga en el próximo.
+
+## ¿Cómo saber si le ganaste a la inflación? La cuenta paso a paso
+
+La pregunta correcta no es "¿subió en pesos?" sino "¿hoy compro más o menos cosas que cuando empecé?". Para eso se compara con el IPC:
+
+1. **Anotá cuántos pesos pusiste y cuándo.** Por ejemplo, el monto que usaste para comprar USDT o bitcoin.
+2. **Anotá cuántos pesos vale hoy.** Tomá el precio de venta real (el que te paga la plataforma, con comisiones), no la cotización de referencia. En [precio de bitcoin hoy](/precio-bitcoin) y [dólar cripto](/dolar-cripto) se ven las puntas de compra y venta de varios exchanges.
+3. **Buscá la inflación acumulada del período** en las series del IPC del INDEC.
+4. **Calculá el rendimiento real:** (1 + rendimiento en pesos) ÷ (1 + inflación del período) − 1.
+
+**Ejemplo con números inventados para ilustrar:** pusiste $100.000 y hoy, al vender, recibirías $130.000 (un 30 % más). Si la inflación del período fue del 25 %, el rendimiento real es 1,30 ÷ 1,25 − 1 = **4 %**. Si la inflación hubiera sido del 40 %, el resultado sería 1,30 ÷ 1,40 − 1 = **−7 %**: tendrías más pesos, pero comprarías menos.
+
+Errores comunes al hacer la cuenta:
+
+- Usar la cotización "de pantalla" en lugar de lo que realmente recibís al vender.
+- Olvidarse de las comisiones de compra, venta, retiro y transferencia entre redes.
+- Comparar períodos distintos (por ejemplo, rendimiento de un año contra inflación de once meses).
+- Sacar conclusiones de un solo mes: con activos volátiles, el resultado cambia mucho según la fecha que elijas.
+
+## Riesgos que la publicidad no cuenta
+
+Protegerse de la inflación no sirve de nada si perdés el capital por otro lado. Los riesgos más concretos:
+
+- **Riesgo de plataforma.** Si tus cripto están en un exchange, dependés de que esa empresa siga operando y respete los retiros. Antes de operar, verificá que esté inscripta como Proveedor de Servicios de Activos Virtuales (PSAV) en el [registro de la CNV](${CNV_REGISTRO_URL}). Lo explicamos en [exchanges registrados en la CNV](/guias/exchanges-registrados-cnv).
+- **Riesgo del emisor de la stablecoin.** Una stablecoin vale un dólar mientras el emisor mantenga reservas y la gente confíe en que puede canjearla. Ya hubo monedas "estables" que perdieron la paridad.
+- **Riesgo de custodia propia.** Si guardás tus cripto en una billetera propia, nadie te las congela, pero si perdés la frase de recuperación nadie te las devuelve. Ver [billeteras: cómo guardar tus cripto](/guias/billetera-bitcoin-como-guardar-cripto).
+- **Riesgo operativo.** Mandar por la red equivocada o a una dirección mal copiada puede hacer perder los fondos: repasá [cómo enviar USDT sin perderlo](/guias/como-enviar-usdt-redes-trc20-bep20-erc20).
+- **Liquidez y spread.** Al convertir a pesos, la diferencia entre precio de compra y de venta puede comerse una parte del resultado, sobre todo en montos chicos o en momentos de tensión cambiaria. Cómo hacerlo paso a paso, en [cómo vender bitcoin y pasar a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
+
+## La inflación como gancho de estafas
+
+Como la inflación preocupa a todos, es el argumento favorito de los esquemas fraudulentos. Señales de alarma:
+
+- Promesas de **rendimiento fijo mensual** "para ganarle a la inflación", sobre todo si es alto y sin riesgo.
+- Pedidos de sumar gente para cobrar comisiones (estructura piramidal).
+- Plataformas que no aparecen en el registro de la CNV o que solo atienden por WhatsApp o Telegram.
+- Urgencia: "cupos limitados", "solo hoy", "antes del próximo dato de inflación".
+
+Si algo de esto te pasa, revisá [estafas cripto: cómo detectarlas](/guias/estafas-cripto-como-detectarlas) y, si ya hubo una pérdida, podés denunciar ante la [UFECI del Ministerio Público Fiscal](${UFECI_URL}).
+
+## ¿Qué pasa con los impuestos?
+
+Tener o vender cripto tiene consecuencias impositivas en Argentina. La ganancia por la venta puede estar alcanzada por el [impuesto a las ganancias](${ARCA_GANANCIAS_URL}) y las tenencias al cierre del año pueden entrar en [bienes personales](${ARCA_BIENES_URL}), según tu situación y los montos. Un detalle importante para quien busca cubrirse de la inflación: **la ganancia impositiva se calcula en pesos nominales**, así que podés tener una "ganancia" para el fisco aunque en términos reales apenas hayas empatado. Los pasos generales están en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca); para tu caso puntual, consultá con un contador.
+
+## En resumen
+
+- La inflación se mide con el IPC del INDEC; cualquier comparación seria tiene que usar ese dato.
+- Las stablecoins cubren la devaluación del peso, no necesariamente la inflación en pesos.
+- Bitcoin tiene emisión fija pero precio muy volátil: el plazo importa tanto como el activo.
+- El resultado real se calcula descontando la inflación y las comisiones, con lo que efectivamente recibís al vender.
+- Ninguna cripto elimina el riesgo de plataforma, de custodia o de estafa.
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Las criptomonedas protegen de la inflación en Argentina?",
+        answer:
+          "Depende de cuál y por cuánto tiempo. Las stablecoins como USDT siguen al dólar, así que cubren la devaluación del peso pero no necesariamente la inflación en pesos. Bitcoin tiene emisión fija, pero su precio es muy volátil y puede caer fuerte en meses. Ninguna garantiza ganarle a la inflación.",
+      },
+      {
+        question: "¿Tener USDT es lo mismo que tener dólares?",
+        answer:
+          "Se parece en el valor, pero no en el riesgo. Un USDT sigue al dólar mientras su emisor mantenga reservas y la gente confíe en el canje, y además dependés de la plataforma o billetera donde lo guardes. No es un depósito bancario ni tiene garantía estatal.",
+      },
+      {
+        question: "¿Cómo calculo si mi inversión en cripto le ganó a la inflación?",
+        answer:
+          "Dividí (1 + rendimiento en pesos) por (1 + inflación del período según el IPC del INDEC) y restá 1. Usá lo que realmente recibirías al vender, con comisiones incluidas, y el mismo período para ambos datos. Si el resultado es negativo, perdiste poder de compra aunque tengas más pesos.",
+      },
+      {
+        question: "¿Dónde veo el dato oficial de inflación?",
+        answer:
+          "El INDEC publica todos los meses el Índice de Precios al Consumidor (IPC), con la variación mensual, interanual y acumulada del año, y series históricas para hacer tus propios cálculos.",
+      },
+      {
+        question: "¿Bitcoin es una reserva de valor?",
+        answer:
+          "Es el argumento de sus defensores, basado en su oferta fija de 21 millones. Sus críticos señalan que su precio cae con frecuencia más del 50 % desde máximos, lo que lo hace poco confiable para plazos cortos. Es un debate abierto; esta guía no es asesoramiento financiero.",
+      },
+      {
+        question: "¿Me ofrecen un rendimiento fijo en cripto para ganarle a la inflación, es confiable?",
+        answer:
+          "Desconfiá. Los rendimientos fijos y altos sin riesgo son la señal típica de estafas piramidales. Verificá que la empresa esté registrada como PSAV en la CNV y no sumes a otras personas a cambio de comisiones.",
+      },
+    ],
+    related: [
+      { href: "/guias/que-son-las-stablecoins-usdt-usdc", label: "Qué son las stablecoins: USDT, USDC y DAI" },
+      { href: "/dolar-cripto", label: "Dólar cripto hoy" },
       { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas cripto: cómo detectarlas" },
     ],
   },
