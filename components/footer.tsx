@@ -85,6 +85,9 @@ export function Footer() {
             <Link href="/guias/que-es-blockchain-como-funciona" className="text-muted-foreground hover:text-primary transition-colors">
               Qué es blockchain
             </Link>
+            <Link href="/guias/cripto-e-inflacion-argentina" className="text-muted-foreground hover:text-primary transition-colors">
+              Cripto e inflación
+            </Link>
             <Link href="/guias/estafas-cripto-como-detectarlas" className="text-muted-foreground hover:text-primary transition-colors">
               Estafas cripto
             </Link>
