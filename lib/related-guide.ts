@@ -21,6 +21,7 @@ const RULES: { slug: string; pattern: RegExp }[] = [
   { slug: "halving-bitcoin-que-es-proximo", pattern: /halving|recompensa por bloque/gi },
   { slug: "mineria-de-bitcoin-como-funciona", pattern: /miner[íi]a (?:de )?(?:bitcoin|btc|cripto)|mineros? (?:de )?(?:bitcoin|btc|cripto)|minar (?:bitcoin|btc|cripto)|hashrate|\bASICs?\b|prueba de trabajo|proof of work/gi },
   { slug: "que-es-blockchain-como-funciona", pattern: /blockchain|cadena de bloques|tokeniza(?:ción|r|do|da)|explorador de bloques|libro contable distribuido/gi },
+  { slug: "cobrar-en-cripto-desde-el-exterior-freelancer", pattern: /freelancers?|trabajo remoto|trabajadores? remotos?|cobrar (?:del|desde el) exterior|cobros? (?:del|desde el) exterior|exportaci[óo]n de servicios/gi },
   { slug: "cripto-e-inflacion-argentina", pattern: /inflaci[óo]n|\bIPC\b|poder de compra|reserva de valor/gi },
   { slug: "como-comprar-bitcoin-en-argentina", pattern: /comprar bitcoin|compra de bitcoin|comprar btc/gi },
 ];

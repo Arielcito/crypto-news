@@ -238,5 +238,15 @@
     "metrica": "Impresiones y clics en Search Console de /guias/cripto-e-inflacion-argentina y de consultas con 'inflación' + cripto/bitcoin/usdt a 14 y 28 días; clics internos desde /dolar-cripto y las notas en GA4.",
     "resultado": null,
     "conclusion": null
+  },
+  {
+    "id": "web-guia-cobrar-cripto-exterior",
+    "fecha": "2027-01-02",
+    "area": "web",
+    "hipotesis": "'cobrar en USDT', 'cobrar del exterior en cripto' y 'freelancer cobrar en cripto Argentina' son dudas frecuentes de trabajadores remotos argentinos y el sitio solo las mencionaba en una línea de la guía de stablecoins. Una guía práctica y original (acuerdo con el cliente, red y prueba, errores, estafas contra freelancers, paso a pesos, factura E y ARCA sin cifras inventadas), enlazada desde /dolar-cripto, el footer, la guía de stablecoins y las notas que hablen de freelancers o trabajo remoto, debería sumar impresiones y clics orgánicos nuevos.",
+    "cambio": "Nueva guía /guias/cobrar-en-cripto-desde-el-exterior-freelancer (~1.300 palabras, 6 preguntas frecuentes, fuentes CNV, ARCA, UFECI) + enlaces internos y regla de guía relacionada.",
+    "metrica": "Impresiones y clics de Search Console de la URL nueva a 14 y 28 días; vistas en Analytics.",
+    "resultado": null,
+    "conclusion": null
   }
 ]

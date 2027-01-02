@@ -1203,7 +1203,7 @@ Muchas plataformas ofrecen "intereses" por dejar stablecoins depositadas. Ese re
 En Argentina las stablecoins cumplen varios papeles a la vez:
 
 - **Ahorro en dólares.** Se compran con pesos, a cualquier hora y en montos chicos. El precio en pesos de USDT funciona como un tipo de cambio más; lo seguís en vivo en [dólar cripto hoy](/dolar-cripto).
-- **Cobros del exterior.** Freelancers y trabajadores remotos cobran en USDT o USDC y después deciden cuándo y cuánto pasar a pesos.
+- **Cobros del exterior.** Freelancers y trabajadores remotos cobran en USDT o USDC y después deciden cuándo y cuánto pasar a pesos. Cómo hacerlo sin errores, en [cobrar en cripto desde el exterior](/guias/cobrar-en-cripto-desde-el-exterior-freelancer).
 - **Envíos de plata.** Mandar stablecoins a otro país cuesta, según la red, centavos o pocos dólares, y llega en minutos.
 - **Puerta de entrada a otras cripto.** Muchos compran USDT primero y desde ahí pasan a bitcoin u otras monedas.
 
@@ -1783,6 +1783,133 @@ ${DYOR}`,
       { href: "/guias/que-son-las-stablecoins-usdt-usdc", label: "Qué son las stablecoins: USDT, USDC y DAI" },
       { href: "/dolar-cripto", label: "Dólar cripto hoy" },
       { href: "/guias/estafas-cripto-como-detectarlas", label: "Estafas cripto: cómo detectarlas" },
+    ],
+  },
+  {
+    slug: "cobrar-en-cripto-desde-el-exterior-freelancer",
+    title: "Cobrar en cripto desde el exterior siendo freelancer en Argentina",
+    shortTitle: "Cobrar en cripto del exterior",
+    description:
+      "Cómo cobrar en USDT, USDC o bitcoin un trabajo para un cliente del exterior desde Argentina: qué pedirle al cliente, qué red usar, cómo evitar errores y estafas, cómo pasar a pesos y qué mirar con ARCA.",
+    updated: "2027-01-02",
+    body: `Cada vez más argentinos trabajan para clientes de otros países: programación, diseño, traducción, soporte, marketing, edición de video. Y muchos de esos clientes ofrecen pagar en **stablecoins** (USDT o USDC) o, menos seguido, en bitcoin. Para el freelancer tiene ventajas claras: el pago llega en minutos, cuesta poco y queda en dólares digitales hasta que decide qué hacer. Pero también tiene trampas propias: redes equivocadas, clientes falsos, plataformas sin registro y obligaciones impositivas que no desaparecen por cobrar en cripto. Esta guía ordena el proceso de punta a punta.
+
+## ¿Por qué tantos freelancers cobran en cripto?
+
+Los motivos más comunes son prácticos:
+
+- **Velocidad.** Una transferencia de USDT por una red barata llega en minutos, también un domingo a la noche. Una transferencia bancaria internacional puede tardar días.
+- **Costo.** La comisión de red suele ser de centavos o de pocos dólares, según la red. Las transferencias internacionales tradicionales y algunas plataformas de pago cobran bastante más entre comisiones y tipo de cambio.
+- **Control.** La plata queda en dólares digitales y vos decidís cuándo y cuánto pasar a pesos, en lugar de que te conviertan automáticamente al recibir.
+- **Clientes que ya operan así.** Muchas empresas del mundo cripto, y también startups de otros rubros, pagan directamente en stablecoins.
+
+Si todavía no tenés claro qué es una stablecoin y qué riesgos tiene, empezá por [qué son las stablecoins: USDT, USDC y DAI](/guias/que-son-las-stablecoins-usdt-usdc).
+
+## Antes del primer cobro: qué tenés que tener listo
+
+1. **Un lugar donde recibir.** Puede ser una cuenta en un exchange o billetera local, o una billetera propia (autocustodia). Si vas a pasar a pesos seguido, conviene una plataforma inscripta como Proveedor de Servicios de Activos Virtuales (PSAV) en el [registro de la CNV](${CNV_REGISTRO_URL}); te lo explicamos en [exchanges registrados en la CNV](/guias/exchanges-registrados-cnv).
+2. **Tu identidad validada.** Las plataformas registradas piden DNI y selfie por las normas contra el lavado de dinero. Hacelo antes de necesitar la plata, no el día del cobro.
+3. **Seguridad activada.** Verificación en dos pasos con una app de autenticación (no SMS), contraseña única y, si la plataforma lo permite, lista blanca de direcciones para retiros.
+4. **Un acuerdo escrito con el cliente.** Monto, moneda exacta (USDT no es lo mismo que USDC), red, fecha de pago y quién paga la comisión de envío. Un mail o un contrato simple alcanza, pero que esté por escrito.
+
+## Paso a paso para cobrar sin errores
+
+1. **Elegí la moneda y la red.** Confirmá con el cliente qué stablecoin manda y por qué red (por ejemplo TRC20, BEP20, ERC20, Polygon, Solana). La red tiene que ser **la misma** en la que tu plataforma acepta depósitos de esa moneda.
+2. **Generá la dirección de depósito** en tu plataforma, eligiendo esa moneda y esa red. Cada red tiene su propio formato de dirección.
+3. **Mandá la dirección por un canal confiable** y, si es la primera vez, pedí una **transferencia de prueba** chica. Recién cuando llegue, que envíe el resto.
+4. **Esperá las confirmaciones.** Tu plataforma muestra el depósito como pendiente hasta que la red lo confirma. El cliente puede darte el identificador de la transacción (hash) para seguirla en un explorador de bloques.
+5. **Guardá el comprobante.** Anotá fecha, monto, moneda, red, hash y a qué trabajo corresponde. Te va a servir para tus registros y para ARCA.
+
+Si tenés dudas con las redes, el memo o qué hacer ante un envío equivocado, la guía [cómo enviar USDT: TRC20, BEP20 y ERC20](/guias/como-enviar-usdt-redes-trc20-bep20-erc20) lo explica con una tabla y ejemplos.
+
+### ¿Y si el cliente quiere pagar en bitcoin?
+
+Se puede, con dos diferencias importantes. Primero, **el precio de bitcoin se mueve**: si acordaste USD 500 y te llegan en bitcoin, lo que valga al pasar a pesos puede ser más o menos. Conviene acordar el monto en dólares y el precio de referencia al momento del envío. Segundo, para montos chicos la red principal puede ser cara o lenta; ahí se usa [Lightning Network](/guias/lightning-network-que-es-como-usarla), que permite cobrar en segundos con una factura.
+
+## Errores que hacen perder plata
+
+- **Red equivocada.** Es el error más común. Si el cliente manda por una red que tu plataforma no soporta para esa moneda, los fondos pueden quedar trabados o perderse. Siempre confirmá la red por escrito.
+- **Dirección mal copiada o "envenenada".** Algunos estafadores mandan transferencias mínimas desde direcciones parecidas a las tuyas para que las copies del historial por error. Copiá siempre desde la pantalla de depósito, nunca del historial.
+- **Confundir la moneda.** USDT y USDC son distintas; y hay tokens falsos con el mismo nombre. Verificá que el depósito aparezca acreditado en tu plataforma, no solo en una captura del cliente.
+- **Dejar todo en una sola plataforma.** Si juntás meses de cobros en un solo lugar, dependés por completo de esa empresa. Evaluá mover una parte a una [billetera propia](/guias/billetera-bitcoin-como-guardar-cripto), entendiendo que ahí la responsabilidad de la frase de recuperación es tuya.
+
+## Estafas típicas contra freelancers
+
+El cobro en cripto atrae a estafadores que se hacen pasar por clientes. Señales de alarma:
+
+- **Te pagan de más y piden que devuelvas la diferencia.** El pago original resulta falso o se revierte, y lo que devolviste sí sale de tu bolsillo.
+- **Te piden instalar un programa o abrir un archivo** para "ver el proyecto" o "cobrar el adelanto". Puede ser software que roba contraseñas y billeteras.
+- **Te piden tu frase de recuperación o tu clave** para "verificar la billetera". Ningún cliente legítimo la necesita: con la dirección de depósito alcanza.
+- **"Plataformas de pago" desconocidas** que muestran un saldo a tu favor pero exigen que pagues una comisión para liberarlo.
+- **Urgencia y presión** para aceptar condiciones antes de que puedas revisarlas.
+
+Más casos y cómo verificar una plataforma, en [estafas cripto: cómo detectarlas](/guias/estafas-cripto-como-detectarlas). Si ya te pasó, podés denunciar ante la [UFECI del Ministerio Público Fiscal](${UFECI_URL}).
+
+## Cómo pasar a pesos lo que cobraste
+
+No hace falta convertir todo apenas llega. Muchos freelancers dejan una parte en stablecoins y venden lo que necesitan para gastos del mes. Para vender:
+
+- **En la misma plataforma**, vendiendo USDT por pesos y retirando a una cuenta bancaria o billetera virtual **a tu nombre**.
+- **Por P2P**, donde otra persona te transfiere los pesos. Suele pagar algo mejor, pero exige más cuidado: confirmá en tu banco que la plata llegó antes de liberar.
+
+Compará el precio de venta real, con comisiones, en la [cotización del dólar cripto en vivo](/dolar-cripto). El paso a paso completo está en [cómo vender bitcoin o USDT y pasar a pesos](/guias/como-vender-bitcoin-y-pasar-a-pesos).
+
+## ¿Qué pasa con los impuestos y ARCA?
+
+Cobrar en cripto **no cambia** que estés prestando un servicio y obteniendo un ingreso. En general:
+
+- **El trabajo se factura.** Si sos monotributista o responsable inscripto, un servicio prestado a un cliente del exterior se documenta como exportación de servicios (con factura electrónica de tipo "E"). Cómo encaja un cobro en cripto con tu categoría y con las normas cambiarias vigentes es algo que tiene que ver un contador con tu caso concreto.
+- **La venta de la cripto también puede tener efectos.** Si la cripto sube entre que la cobrás y la vendés, esa diferencia puede estar alcanzada por el [impuesto a las ganancias](${ARCA_GANANCIAS_URL}).
+- **Lo que tengas al cierre del año** puede entrar en [bienes personales](${ARCA_BIENES_URL}), según los montos y tu situación.
+- **Los exchanges registrados informan** operaciones a los organismos de control. Llevar tus registros en orden te evita problemas.
+
+Los pasos generales para declarar están en [cómo declarar cripto ante ARCA](/guias/como-declarar-cripto-arca). Las normas cambian seguido, así que confirmá siempre con fuentes oficiales y con un profesional.
+
+## En resumen
+
+- Acordá por escrito moneda, red, monto y fecha antes de trabajar.
+- Recibí en una plataforma inscripta en la CNV o en una billetera propia que sepas manejar.
+- Hacé una transferencia de prueba la primera vez y copiá la dirección siempre desde la pantalla de depósito.
+- Nadie necesita tu frase de recuperación para pagarte.
+- Guardá cada comprobante y consultá con un contador cómo facturar y declarar.
+
+${DYOR}`,
+    faq: [
+      {
+        question: "¿Es legal cobrar en cripto un trabajo del exterior desde Argentina?",
+        answer:
+          "Tener y usar criptomonedas no está prohibido en Argentina, pero el ingreso por tu trabajo sigue teniendo las mismas obligaciones: facturar el servicio y declarar ante ARCA. Cómo encaja el cobro en cripto con tu situación fiscal y cambiaria conviene revisarlo con un contador.",
+      },
+      {
+        question: "¿Conviene cobrar en USDT o en USDC?",
+        answer:
+          "Las dos siguen al dólar y se usan para cobros. Lo importante es que tu plataforma acepte esa moneda en la red que usa el cliente y que puedas venderla fácil cuando necesites pesos. En Argentina USDT tiene más liquidez en la mayoría de las plataformas locales.",
+      },
+      {
+        question: "¿Qué red le digo al cliente que use?",
+        answer:
+          "La que tu plataforma acepte para depósitos de esa moneda y que tenga comisiones bajas, por ejemplo TRC20, BEP20, Polygon o Solana si están disponibles. Confirmala por escrito y pedí una transferencia de prueba la primera vez.",
+      },
+      {
+        question: "¿Tengo que facturar si me pagan en cripto?",
+        answer:
+          "Sí. Cobrar en cripto no cambia que estés prestando un servicio. Un servicio a un cliente del exterior se documenta en general como exportación de servicios con factura E. Los detalles dependen de si sos monotributista o responsable inscripto: consultá con un contador.",
+      },
+      {
+        question: "Un cliente me pagó de más y me pide que le devuelva la diferencia, ¿qué hago?",
+        answer:
+          "Es una estafa típica. No devuelvas nada hasta verificar en tu plataforma que el depósito esté acreditado y confirmado, y desconfiá si el cliente insiste con urgencia. Ante la duda, cortá la relación y, si hubo pérdida, denunciá ante la UFECI.",
+      },
+      {
+        question: "¿Cómo paso a pesos lo que cobré en USDT?",
+        answer:
+          "Vendiéndolo en una plataforma registrada y retirando a una cuenta a tu nombre, o por P2P. Compará el precio de venta real con comisiones incluidas antes de confirmar. No hace falta vender todo junto: podés hacerlo a medida que necesites pesos.",
+      },
+    ],
+    related: [
+      { href: "/guias/como-enviar-usdt-redes-trc20-bep20-erc20", label: "Cómo enviar USDT sin perderlo: TRC20, BEP20 y ERC20" },
+      { href: "/guias/como-vender-bitcoin-y-pasar-a-pesos", label: "Cómo vender USDT o bitcoin y pasar a pesos" },
+      { href: "/guias/como-declarar-cripto-arca", label: "Cómo declarar cripto ante ARCA" },
     ],
   },
 ];
